@@ -1,0 +1,42 @@
+APP NAME
+Crumb Bench
+
+SUBTITLE
+Bread & bake memory, offline
+
+KEYWORDS
+bread,bake,sourdough,flashcard,recipe,study,hydration,proof,oven,quiz,cards,learn,loaf
+
+PROMOTION
+Build batches of bake facts, pin each one to a picture you can't forget, then oven your weakest cards first. Grade yourself. Private, offline.
+
+DESCRIPTION
+Crumb Bench is an offline memory-training bench for home bakers and bakery students.
+
+Everything starts with a batch — one topic you actually need to know. Country loaf hydration. Laminated doughs. Preferments. Give it a code, pick a track, and set how many cards you are aiming for.
+
+Inside a batch you file cards. The front of a card is what you get asked; the anchor is the strange picture that answers it — a jam jar three-quarters full for 75% hydration, a teakettle roaring in a closed oven for steam. Add a photo, tag it, and it is ready to train.
+
+The oven queues your weakest cards first: collapsed, then proof, then mix. Flip a card, say the answer out loud, and grade yourself honestly — Missed, Slack, Got it, or Crumb. Every grade updates the card's recall level, bumps its rep count, and feeds the progress bars on your bench.
+
+WHAT YOU GET
+
+• Batches grouped by track — lean, enriched, laminated, preferment, flour, heat, scoring
+• Cards with an anchor, a photo, tags and twelve card types (ratio, story, image, number, acronym and more)
+• An oven with weakest-first or starred-only runs, in blocks of 5, 10, 20 or 40
+• Five recall levels — Mix, Proof, Bake, Crumb, Collapsed — with a run score at the end of every session
+• A starred oven queue for the cards you want in tonight's bake
+• Yield page with recall spread, breakdown by track and by card type, and total reps
+• Shift log recording every time a card is reassigned to another batch, with your note
+• Search across card fronts, anchors, tags and types
+• Light and dark appearance, or match your phone
+• Export everything to a single JSON file and restore it whenever you want
+
+PRIVATE BY DESIGN
+
+There is no account and no sign-in. Crumb Bench makes no network calls at all — batches, cards, photos and oven history live in this app's own storage on your phone. Camera and photo library access are optional and used only when you attach a picture to a card.
+
+Good for bakery students revising formulas, home bakers locking in ratios, and anyone who wants their bake facts to stick.
+
+UI
+Warm bakery ticket layout on flour-paper cream. Fraunces for headings, Figtree for body. Terracotta crust, butter gold, sage and cocoa ink. A grounded baker's-shelf tab bar with five labelled tabs (Bench, Batches, Oven, Yield, Pantry) instead of a floating pill. Cards are baker's slips with a left colour stripe and squared corners. Background is flour speckle with soft oval washes. Progress uses a horseshoe gauge and flat meters. Light and dark appearance.
