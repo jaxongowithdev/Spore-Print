@@ -1,4 +1,4 @@
-/// Crumb Bench — offline memory-training bench for bakers.
+/// Quarry Card — offline memory-training notebook for geology class.
 library;
 
 export 'src/screens/user_screen.dart';

@@ -1,7 +1,7 @@
-// A Batch — one themed set of cards the baker is training on.
-// `room`  -> track (Lean, Enriched, Laminated ...)
-// `shelf` -> stage (Mix, Bulk, Shape, Proof, Bake)
-// `capacity` -> target number of cards
+// A Site — one themed set of chips the fieldhand is training on.
+// `room`  -> track (Igneous, Sedimentary, Metamorphic ...)
+// `shelf` -> stage (Survey, Sample, Cut, Polish, Label)
+// `capacity` -> target number of chips
 class ContainerModel {
   final int? id;
   final String name;

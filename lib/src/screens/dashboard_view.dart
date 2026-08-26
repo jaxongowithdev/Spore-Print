@@ -35,7 +35,7 @@ class DashboardViewState extends State<DashboardView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      extendBody: true,
+      extendBody: false,
       body: StarDust(
         child: Column(
           children: [

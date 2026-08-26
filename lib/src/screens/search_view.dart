@@ -20,7 +20,7 @@ class _SearchViewState extends State<SearchView> {
   Map<int, ContainerModel> _missions = {};
   bool _isSearching = false;
 
-  static const _suggestions = ['hydration', 'salt', 'autolyse', 'steam', 'week 1', 'ratio'];
+  static const _suggestions = ['granite', 'mohs', 'fossil', 'basalt', 'week 1', 'sketch'];
 
   @override
   void dispose() {
@@ -102,7 +102,7 @@ class _SearchViewState extends State<SearchView> {
                                   enabledBorder: InputBorder.none,
                                   focusedBorder: InputBorder.none,
                                   contentPadding: EdgeInsets.zero,
-                                  hintText: 'card, anchor, tag…',
+                                  hintText: 'chip, anchor, tag…',
                                   hintStyle: VisualTheme.body(15,
                                       color: VisualTheme.mutedOf(context)),
                                 ),
@@ -170,7 +170,7 @@ class _SearchViewState extends State<SearchView> {
           BentoTile(
             fill: VisualTheme.veilOf(context),
             child: Text(
-              'Search looks inside card fronts, anchors, tags and card types.',
+              'Search looks inside chip fronts, anchors, tags and chip types.',
               style: VisualTheme.body(14, color: VisualTheme.mutedOf(context)),
             ),
           ),
@@ -183,7 +183,7 @@ class _SearchViewState extends State<SearchView> {
         icon: Icons.travel_explore_rounded,
         tint: VisualTheme.plum,
         title: 'Nothing matched',
-        body: 'Try a shorter word, or search by card type instead.',
+        body: 'Try a shorter word, or search by chip type instead.',
       );
     }
 

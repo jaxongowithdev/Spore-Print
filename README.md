@@ -1,34 +1,34 @@
-# Crumb Bench
+# Quarry Card
 
-An offline memory-training bench for bakers. Build **batches** around one topic, file **cards** with an anchor picture, then run the **oven** that queues your weakest cards first.
+An offline memory-training notebook for geology class. Build **sites** around one topic, file **chips** with an anchor picture, then run a **split** that queues your weakest chips first.
 
-**App Name:** Crumb Bench
-**Subtitle:** Bread & bake memory, offline
+**App Name:** Quarry Card
+**Subtitle:** Rock & mineral memory, offline
 **Category:** Education
-**Bundle ID:** com.app.crumbbench.build
-**Database:** `crumb_bench.db`
+**Bundle ID:** com.app.quarrycard.build
+**Database:** `quarry_card.db`
 
 ## Shape of the app
 
-A grounded baker's-shelf tab bar with five labelled tabs. Content is laid out as ticket-style slips with a colour stripe on a flour-paper background — Fraunces for headings, Figtree for body.
+A flush granite tab bar with five labelled tabs. Content is laid out as stratum slips with a colour band on a field-notebook grid — Syne for headings, IBM Plex Sans for body.
 
-- **Bench** — dashboard: cards-on-bench hero, stat tickets, batch strip, oven call-to-action, baker’s note
-- **Batches** — grid of batch tickets with fill meters, filterable by track
-- **Oven** — pick a source and run length, flip cards, grade yourself, get a run score
-- **Yield** — recall spread, breakdown by track and card type, total reps
-- **Pantry** — appearance, JSON export/restore, recall-level glossary, privacy
+- **Field** — dashboard: chips-in-notebook hero, stat blocks, site strip, split call-to-action, field note
+- **Sites** — grid of site tickets with fill meters, filterable by track
+- **Split** — pick a source and run length, flip chips, grade yourself, get a run score
+- **Assay** — recall spread, breakdown by track and chip type, total reps
+- **Shed** — appearance, JSON export/restore, recall-level glossary, privacy
 
-Secondary screens: oven queue (starred cards), shift log (reassign timeline), search, card detail, batch detail, forms, onboarding.
+Secondary screens: split queue (starred chips), shift log (reassign timeline), search, chip detail, site detail, forms, onboarding.
 
 ## Domain
 
 | Concept | Meaning |
 | --- | --- |
-| Batch | One themed set of cards (code, track, stage, target count) |
-| Card | One slip: front question, anchor answer, type, tags, photo |
-| Recall level | Mix → Proof → Bake → Crumb, or Collapsed when missed |
-| Reps | How many times the card has been graded in the oven |
-| Shift log | Every reassign of a card between batches |
+| Site | One themed set of chips (code, track, stage, target count) |
+| Chip | One slip: front question, anchor answer, type, tags, photo |
+| Recall level | Chip → Split → Face → Core, or Shatter when missed |
+| Reps | How many times the chip has been graded in a split |
+| Shift log | Every reassign of a chip between sites |
 
 Listing copy lives in `meta-data-apple-store.txt`.
 

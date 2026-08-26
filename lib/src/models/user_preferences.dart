@@ -1,16 +1,16 @@
-// Crumb Bench — local preferences
+// Quarry Card — local preferences
 class UserPreferences {
   final String theme; // 'light', 'dark', 'system'
   final String language; // 'en', 'vi', etc.
-  final String capacityUnit; // label for a batch slot
-  final String defaultBoxPrefix; // batch code prefix
+  final String capacityUnit; // label for a site slot
+  final String defaultBoxPrefix; // site code prefix
   final bool showOnboarding;
 
   UserPreferences({
     this.theme = 'system',
     this.language = 'en',
-    this.capacityUnit = 'cards',
-    this.defaultBoxPrefix = 'BCH',
+    this.capacityUnit = 'chips',
+    this.defaultBoxPrefix = 'QRY',
     this.showOnboarding = true,
   });
 
@@ -28,8 +28,8 @@ class UserPreferences {
     return UserPreferences(
       theme: map['theme'] as String? ?? 'system',
       language: map['language'] as String? ?? 'en',
-      capacityUnit: map['capacityUnit'] as String? ?? 'cards',
-      defaultBoxPrefix: map['defaultBoxPrefix'] as String? ?? 'BCH',
+      capacityUnit: map['capacityUnit'] as String? ?? 'chips',
+      defaultBoxPrefix: map['defaultBoxPrefix'] as String? ?? 'QRY',
       showOnboarding: (map['showOnboarding'] as int? ?? 1) == 1,
     );
   }

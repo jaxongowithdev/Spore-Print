@@ -2,4 +2,4 @@
 
 ## 1.0.0
 
-* First release of Crumb Bench: batches, cards with anchors, flip-card oven with weakest-first queueing, recall levels, yield stats, shift log, JSON backup — fully offline.
+* First release of Quarry Card: sites, chips with anchors, flip-card split room with weakest-first queueing, recall levels, assay stats, shift log, JSON backup — fully offline.

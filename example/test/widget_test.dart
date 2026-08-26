@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:user_screen/user_screen.dart';
 
 void main() {
-  testWidgets('the shelf shows five tabs and reports taps', (tester) async {
+  testWidgets('the granite bar shows five tabs and reports taps', (tester) async {
     var picked = -1;
     await tester.pumpWidget(MaterialApp(
       theme: VisualTheme.lightTheme,
@@ -15,35 +15,35 @@ void main() {
       ),
     ));
 
-    expect(find.byIcon(Icons.bakery_dining_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.inventory_2_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.local_fire_department_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.equalizer_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.kitchen_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.terrain_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.layers_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.hardware_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.analytics_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.warehouse_rounded), findsOneWidget);
 
-    expect(find.text('Bench'), findsOneWidget);
-    expect(find.text('Batches'), findsOneWidget);
+    expect(find.text('Field'), findsOneWidget);
+    expect(find.text('Sites'), findsOneWidget);
 
-    await tester.tap(find.byIcon(Icons.local_fire_department_rounded));
+    await tester.tap(find.byIcon(Icons.hardware_rounded));
     expect(picked, 2);
   });
 
-  testWidgets('a card tile renders its recall level', (tester) async {
+  testWidgets('a chip tile renders its recall level', (tester) async {
     await tester.pumpWidget(MaterialApp(
       theme: VisualTheme.lightTheme,
       home: Scaffold(
         body: CueTile(
-          kind: 'Ratio',
-          title: 'Typical hydration for a country loaf',
-          meta: 'Ratio · 3 reps',
-          recall: 'Proof',
+          kind: 'Image',
+          title: 'Coarse crystals, salt-and-pepper look',
+          meta: 'Image · 3 reps',
+          recall: 'Split',
           accent: VisualTheme.flare,
           onTap: () {},
         ),
       ),
     ));
 
-    expect(find.text('Typical hydration for a country loaf'), findsOneWidget);
-    expect(find.text('Proof'), findsOneWidget);
+    expect(find.text('Coarse crystals, salt-and-pepper look'), findsOneWidget);
+    expect(find.text('Split'), findsOneWidget);
   });
 }

@@ -1,5 +1,5 @@
 name: user_screen
-description: "Crumb Bench - Build batches of bake facts, pin each card to a picture, then oven the weakest ones first. Completely offline."
+description: "Quarry Card - Build sites of rock facts, pin each chip to a picture, then split the weakest ones first. Completely offline."
 version: 1.0.0+2
 
 environment:

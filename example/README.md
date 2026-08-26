@@ -1,4 +1,4 @@
-# Crumb Bench — example app
+# Quarry Card — example app
 
 Run the Flutter host:
 

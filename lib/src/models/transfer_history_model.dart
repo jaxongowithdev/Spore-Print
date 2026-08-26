@@ -1,4 +1,4 @@
-// Reassign log — a card moving from one batch to another
+// Reassign log — a chip moving from one site to another
 class TransferHistoryModel {
   final int? id;
   final int itemId;

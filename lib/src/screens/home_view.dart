@@ -42,11 +42,11 @@ class _HomeViewState extends State<HomeView> {
   ];
 
   static const _briefings = [
-    'Say the formula out loud before you flip the card. Recall beats reread.',
-    'Anchor every ratio to a spot in your kitchen — scale, bowl, oven door.',
-    'Three short oven runs across a week beat one long one on Sunday night.',
-    'A card that keeps slipping needs a stranger picture, not another reread.',
-    'Mark a card Crumb only after you recall it cold, twice, on different days.',
+    'Say the mineral out loud before you flip the chip. Recall beats reread.',
+    'Anchor every rock to a place you already walk — sidewalk, riverbank, quarry wall.',
+    'Three short split runs across a week beat one long one on Sunday night.',
+    'A chip that keeps slipping needs a stranger picture, not another reread.',
+    'Mark a chip Core only after you recall it cold, twice, on different days.',
   ];
 
   @override
@@ -87,9 +87,9 @@ class _HomeViewState extends State<HomeView> {
 
   String get _greeting {
     final h = DateTime.now().hour;
-    if (h < 12) return 'Morning, baker';
-    if (h < 18) return 'Afternoon, baker';
-    return 'Evening, baker';
+    if (h < 12) return 'Morning, fieldhand';
+    if (h < 18) return 'Afternoon, fieldhand';
+    return 'Evening, fieldhand';
   }
 
   @override
@@ -121,7 +121,7 @@ class _HomeViewState extends State<HomeView> {
                                   style: VisualTheme.body(13.5,
                                       color: VisualTheme.mutedOf(context), w: FontWeight.w700)),
                               const SizedBox(height: 2),
-                              Text('The bench',
+                              Text('The field',
                                   style: VisualTheme.display(32, color: VisualTheme.inkOf(context))),
                             ],
                           ),
@@ -154,7 +154,7 @@ class _HomeViewState extends State<HomeView> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('CARDS ON THE BENCH',
+                                Text('CHIPS IN THE NOTEBOOK',
                                     style: VisualTheme.tag(11,
                                         color: Colors.white.withValues(alpha: 0.72))),
                                 const SizedBox(height: 8),
@@ -162,8 +162,8 @@ class _HomeViewState extends State<HomeView> {
                                     style: VisualTheme.display(46, color: Colors.white)),
                                 Text(
                                   total == 0
-                                      ? 'no cards filed yet'
-                                      : 'cards across $missionCount ${missionCount == 1 ? 'batch' : 'batches'}',
+                                      ? 'no chips filed yet'
+                                      : 'chips across $missionCount ${missionCount == 1 ? 'site' : 'sites'}',
                                   style: VisualTheme.body(13.5,
                                       color: Colors.white.withValues(alpha: 0.85)),
                                 ),
@@ -187,7 +187,7 @@ class _HomeViewState extends State<HomeView> {
                               children: [
                                 Text('${(mastery * 100).round()}%',
                                     style: VisualTheme.display(20, color: Colors.white)),
-                                Text('crumb',
+                                Text('core',
                                     style: VisualTheme.tag(9,
                                         color: Colors.white.withValues(alpha: 0.75))),
                               ],
@@ -205,9 +205,9 @@ class _HomeViewState extends State<HomeView> {
                         Expanded(
                           child: StatBento(
                             value: '${_deck.length}',
-                            label: 'In the oven queue',
-                            caption: _deck.isEmpty ? 'star a card' : 'ready to run',
-                            icon: Icons.local_fire_department_rounded,
+                            label: 'In the split queue',
+                            caption: _deck.isEmpty ? 'star a chip' : 'ready to run',
+                            icon: Icons.hardware_rounded,
                             tint: VisualTheme.flare,
                             onTap: () => widget.onJump?.call(2),
                           ),
@@ -216,9 +216,9 @@ class _HomeViewState extends State<HomeView> {
                         Expanded(
                           child: StatBento(
                             value: '$missionCount',
-                            label: 'Batches',
+                            label: 'Sites',
                             caption: '${_stats?['emptyContainers'] ?? 0} still empty',
-                            icon: Icons.inventory_2_rounded,
+                            icon: Icons.layers_rounded,
                             tint: VisualTheme.sky,
                             onTap: () => widget.onJump?.call(1),
                           ),
@@ -232,7 +232,7 @@ class _HomeViewState extends State<HomeView> {
                         Expanded(
                           child: StatBento(
                             value: '$_locked',
-                            label: 'Crumb cards',
+                            label: 'Core chips',
                             caption: 'recalled cold',
                             icon: Icons.check_circle_rounded,
                             tint: VisualTheme.mint,
@@ -255,7 +255,7 @@ class _HomeViewState extends State<HomeView> {
 
                     // ---------- missions strip ----------
                     SectionHead(
-                      title: 'Batches on the shelf',
+                      title: 'Sites in the notebook',
                       action: 'All',
                       onAction: () => widget.onJump?.call(1),
                     ),
@@ -283,10 +283,10 @@ class _HomeViewState extends State<HomeView> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text('Open your first batch',
+                                  Text('Open your first site',
                                       style: VisualTheme.heading(16,
                                           color: VisualTheme.inkOf(context), w: FontWeight.w700)),
-                                  Text('Country loaves, laminated doughs, preferments…',
+                                  Text('Igneous rocks, Mohs minerals, coastal landforms…',
                                       style: VisualTheme.body(12.5,
                                           color: VisualTheme.mutedOf(context))),
                                 ],
@@ -349,7 +349,7 @@ class _HomeViewState extends State<HomeView> {
                                     const Spacer(),
                                     MeterBar(value: pct, color: accent, height: 6),
                                     const SizedBox(height: 6),
-                                    Text('$count / ${m.capacity} cards',
+                                    Text('$count / ${m.capacity} chips',
                                         style: VisualTheme.body(11.5,
                                             color: VisualTheme.mutedOf(context))),
                                   ],
@@ -361,9 +361,9 @@ class _HomeViewState extends State<HomeView> {
                       ),
 
                     // ---------- drill call to action ----------
-                    const SectionHead(title: 'Tonight’s bake'),
+                    const SectionHead(title: 'Tonight’s split'),
                     BentoTile(
-                      fill: VisualTheme.getConditionColor('Proof').withValues(alpha: 0.12),
+                      fill: VisualTheme.getConditionColor('Split').withValues(alpha: 0.12),
                       onTap: () => widget.onJump?.call(2),
                       child: Row(
                         children: [
@@ -382,14 +382,14 @@ class _HomeViewState extends State<HomeView> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('Start an oven run',
+                                Text('Start a split run',
                                     style: VisualTheme.heading(17,
                                         color: VisualTheme.inkOf(context), w: FontWeight.w700)),
                                 const SizedBox(height: 2),
                                 Text(
                                   total == 0
-                                      ? 'Add a few cards and the queue fills itself.'
-                                      : 'Weakest cards first — flip, answer, grade.',
+                                      ? 'Add a few chips and the queue fills itself.'
+                                      : 'Weakest chips first — flip, answer, grade.',
                                   style: VisualTheme.body(13,
                                       color: VisualTheme.mutedOf(context)),
                                 ),
@@ -427,7 +427,7 @@ class _HomeViewState extends State<HomeView> {
                     ],
 
                     // ---------- briefing ----------
-                    const SectionHead(title: 'Baker’s note'),
+                    const SectionHead(title: 'Field note'),
                     BentoTile(
                       fill: VisualTheme.veilOf(context),
                       child: Row(
@@ -457,7 +457,7 @@ class _HomeViewState extends State<HomeView> {
           if (r == true) _loadData();
         },
         icon: const Icon(Icons.add_rounded),
-        label: const Text('New card'),
+        label: const Text('New chip'),
       ),
     );
   }

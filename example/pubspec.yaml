@@ -1,5 +1,5 @@
-name: crumb_bench_example
-description: "Crumb Bench - Bread & bake memory"
+name: quarry_card_example
+description: "Quarry Card - Rock & mineral memory"
 publish_to: 'none'
 version: 1.0.0+1
 environment:

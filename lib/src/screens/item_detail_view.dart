@@ -46,7 +46,7 @@ class _ItemDetailViewState extends State<ItemDetailView> {
         setState(() => _isLoading = false);
       }
     } catch (e) {
-      debugPrint('Error loading card: $e');
+      debugPrint('Error loading chip: $e');
       if (mounted) setState(() => _isLoading = false);
     }
   }
@@ -58,7 +58,7 @@ class _ItemDetailViewState extends State<ItemDetailView> {
     setState(() => _cue = updated);
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(updated.isFavorite ? 'Added to the oven queue' : 'Removed from the oven queue'),
+        content: Text(updated.isFavorite ? 'Added to the split queue' : 'Removed from the split queue'),
         duration: const Duration(seconds: 1),
       ));
     }
@@ -78,8 +78,8 @@ class _ItemDetailViewState extends State<ItemDetailView> {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text('Drop this card?'),
-        content: const Text('It leaves the batch and the oven queue.'),
+        title: const Text('Drop this chip?'),
+        content: const Text('It leaves the site and the split queue.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Keep')),
           FilledButton(
@@ -102,7 +102,7 @@ class _ItemDetailViewState extends State<ItemDetailView> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     if (_cue == null) {
-      return Scaffold(appBar: AppBar(), body: const Center(child: Text('Card not found')));
+      return Scaffold(appBar: AppBar(), body: const Center(child: Text('Chip not found')));
     }
 
     final cue = _cue!;
@@ -137,9 +137,9 @@ class _ItemDetailViewState extends State<ItemDetailView> {
                   PopupMenuButton<String>(
                     icon: const Icon(Icons.more_horiz_rounded),
                     itemBuilder: (_) => const [
-                      PopupMenuItem(value: 'move', child: Text('Reassign to a batch')),
-                      PopupMenuItem(value: 'edit', child: Text('Edit card')),
-                      PopupMenuItem(value: 'delete', child: Text('Drop card')),
+                      PopupMenuItem(value: 'move', child: Text('Reassign to a site')),
+                      PopupMenuItem(value: 'edit', child: Text('Edit chip')),
+                      PopupMenuItem(value: 'delete', child: Text('Drop chip')),
                     ],
                     onSelected: (v) {
                       if (v == 'move') {
@@ -295,7 +295,7 @@ class _ItemDetailViewState extends State<ItemDetailView> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(_mission?.name ?? 'Unknown batch',
+                          Text(_mission?.name ?? 'Unknown site',
                               style: VisualTheme.heading(16,
                                   color: VisualTheme.inkOf(context), w: FontWeight.w700)),
                           Text(

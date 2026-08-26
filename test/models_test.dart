@@ -4,51 +4,51 @@ import 'package:user_screen/src/models/inventory_item_model.dart';
 import 'package:user_screen/src/models/user_preferences.dart';
 
 void main() {
-  test('batch survives a map round trip', () {
-    final batch = ContainerModel(
+  test('site survives a map round trip', () {
+    final site = ContainerModel(
       id: 3,
-      name: 'Country loaf basics',
-      code: 'BCH-01',
-      room: 'Lean',
-      shelf: 'Bulk',
+      name: 'Common rock types',
+      code: 'QRY-01',
+      room: 'Igneous',
+      shelf: 'Sample',
       capacity: 8,
     );
-    final back = ContainerModel.fromMap(batch.toMap());
-    expect(back.name, batch.name);
-    expect(back.code, batch.code);
-    expect(back.room, batch.room);
+    final back = ContainerModel.fromMap(site.toMap());
+    expect(back.name, site.name);
+    expect(back.code, site.code);
+    expect(back.room, site.room);
     expect(back.capacity, 8);
   });
 
-  test('card defaults to Mix and survives a map round trip', () {
-    final card = InventoryItemModel(
+  test('chip defaults to Chip and survives a map round trip', () {
+    final chip = InventoryItemModel(
       id: 9,
       containerId: 3,
-      name: 'Typical hydration for a country loaf',
-      category: 'Ratio',
-      notes: 'Seventy-five — a jam jar three-quarters full.',
+      name: 'Coarse crystals, salt-and-pepper look',
+      category: 'Image',
+      notes: 'Granite — a kitchen counter of black specks.',
     );
-    expect(card.condition, 'Mix');
+    expect(chip.condition, 'Chip');
 
-    final back = InventoryItemModel.fromMap(card.toMap());
-    expect(back.name, card.name);
-    expect(back.category, 'Ratio');
-    expect(back.condition, 'Mix');
+    final back = InventoryItemModel.fromMap(chip.toMap());
+    expect(back.name, chip.name);
+    expect(back.category, 'Image');
+    expect(back.condition, 'Chip');
     expect(back.isFavorite, isFalse);
   });
 
   test('copyWith bumps reps without losing the rest', () {
-    final card = InventoryItemModel(containerId: 1, name: 'x', category: 'Ratio');
-    final drilled = card.copyWith(quantity: card.quantity + 1, condition: 'Crumb');
-    expect(drilled.quantity, card.quantity + 1);
-    expect(drilled.condition, 'Crumb');
+    final chip = InventoryItemModel(containerId: 1, name: 'x', category: 'Sketch');
+    final drilled = chip.copyWith(quantity: chip.quantity + 1, condition: 'Core');
+    expect(drilled.quantity, chip.quantity + 1);
+    expect(drilled.condition, 'Core');
     expect(drilled.name, 'x');
   });
 
-  test('preferences default to the batch prefix', () {
+  test('preferences default to the site prefix', () {
     final prefs = UserPreferences();
-    expect(prefs.defaultBoxPrefix, 'BCH');
-    expect(prefs.capacityUnit, 'cards');
+    expect(prefs.defaultBoxPrefix, 'QRY');
+    expect(prefs.capacityUnit, 'chips');
     expect(prefs.showOnboarding, isTrue);
     expect(UserPreferences.fromMap(prefs.toMap()).theme, 'system');
   });

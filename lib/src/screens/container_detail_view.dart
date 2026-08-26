@@ -40,7 +40,7 @@ class _ContainerDetailViewState extends State<ContainerDetailView> {
         _isLoading = false;
       });
     } catch (e) {
-      debugPrint('Error loading batch: $e');
+      debugPrint('Error loading site: $e');
       if (mounted) setState(() => _isLoading = false);
     }
   }
@@ -49,8 +49,8 @@ class _ContainerDetailViewState extends State<ContainerDetailView> {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text('Toss this batch?'),
-        content: const Text('Every card filed under it is removed with it.'),
+        title: const Text('Toss this site?'),
+        content: const Text('Every chip filed under it is removed with it.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Keep')),
           FilledButton(
@@ -73,12 +73,12 @@ class _ContainerDetailViewState extends State<ContainerDetailView> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     if (_mission == null) {
-      return Scaffold(appBar: AppBar(), body: const Center(child: Text('Batch not found')));
+      return Scaffold(appBar: AppBar(), body: const Center(child: Text('Site not found')));
     }
 
     final m = _mission!;
     final cues = _cues ?? [];
-    final locked = cues.where((c) => c.condition == 'Crumb').length;
+    final locked = cues.where((c) => c.condition == 'Core').length;
     final pct = m.capacity == 0 ? 0.0 : (cues.length / m.capacity).clamp(0.0, 1.0);
 
     return Scaffold(
@@ -100,8 +100,8 @@ class _ContainerDetailViewState extends State<ContainerDetailView> {
                     PopupMenuButton<String>(
                       icon: const Icon(Icons.more_horiz_rounded),
                       itemBuilder: (_) => const [
-                        PopupMenuItem(value: 'edit', child: Text('Edit batch')),
-                        PopupMenuItem(value: 'delete', child: Text('Toss batch')),
+                        PopupMenuItem(value: 'edit', child: Text('Edit site')),
+                        PopupMenuItem(value: 'delete', child: Text('Toss site')),
                       ],
                       onSelected: (v) {
                         if (v == 'edit') {
@@ -167,7 +167,7 @@ class _ContainerDetailViewState extends State<ContainerDetailView> {
                     Expanded(
                       child: StatBento(
                         value: '$locked',
-                        label: 'Crumb',
+                        label: 'Core',
                         icon: Icons.check_circle_rounded,
                         tint: VisualTheme.mint,
                       ),
@@ -184,7 +184,7 @@ class _ContainerDetailViewState extends State<ContainerDetailView> {
                   ],
                 ),
                 SectionHead(
-                  title: 'Cards (${cues.length})',
+                  title: 'Chips (${cues.length})',
                   action: 'Add',
                   onAction: () async {
                     final r = await Navigator.push(
@@ -200,7 +200,7 @@ class _ContainerDetailViewState extends State<ContainerDetailView> {
                   BentoTile(
                     fill: VisualTheme.veilOf(context),
                     child: Text(
-                      'Nothing filed here yet. A card is one fact plus the picture that makes it stick.',
+                      'Nothing filed here yet. A chip is one fact plus the picture that makes it stick.',
                       style: VisualTheme.body(14, color: VisualTheme.mutedOf(context)),
                     ),
                   )
@@ -224,7 +224,7 @@ class _ContainerDetailViewState extends State<ContainerDetailView> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         key: const ValueKey('add_item_button'),
-        heroTag: 'fab_batch_detail',
+        heroTag: 'fab_site_detail',
         onPressed: () async {
           final r = await Navigator.push(
             context,
@@ -235,7 +235,7 @@ class _ContainerDetailViewState extends State<ContainerDetailView> {
           if (r == true) _load();
         },
         icon: const Icon(Icons.add_rounded),
-        label: const Text('Card'),
+        label: const Text('Chip'),
       ),
     );
   }

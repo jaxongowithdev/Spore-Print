@@ -25,7 +25,7 @@ class _UserScreenState extends State<UserScreen> {
 
   Future<void> _initializeApp() async {
     try {
-      debugPrint('Crumb Bench warming…');
+      debugPrint('Quarry Card surveying…');
       await _storage.database;
       final prefs = await _storage.getPreferences();
       setState(() {
@@ -68,7 +68,7 @@ class _UserScreenState extends State<UserScreen> {
     }
 
     return MaterialApp(
-      title: 'Crumb Bench',
+      title: 'Quarry Card',
       debugShowCheckedModeBanner: false,
       theme: VisualTheme.lightTheme,
       darkTheme: VisualTheme.darkTheme,
@@ -106,15 +106,15 @@ class _BootScreen extends StatelessWidget {
               height: 88,
               decoration: BoxDecoration(
                 color: Colors.white.withValues(alpha: 0.16),
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(8),
               ),
-              child: const Icon(Icons.bakery_dining_rounded, size: 44, color: Colors.white),
+              child: const Icon(Icons.hexagon_rounded, size: 44, color: Colors.white),
             ),
             const SizedBox(height: 22),
-            Text('Crumb Bench', style: VisualTheme.display(34, color: Colors.white)),
+            Text('Quarry Card', style: VisualTheme.display(34, color: Colors.white)),
             const SizedBox(height: 6),
             Text(
-              'Preheating the bench…',
+              'Opening the field notebook…',
               style: VisualTheme.body(15, color: Colors.white.withValues(alpha: 0.8)),
             ),
           ],

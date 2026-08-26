@@ -13,7 +13,7 @@ class StorageManager {
 
   Future<Database> get database async {
     if (_database != null) return _database!;
-    _database = await _initDB('crumb_bench.db');
+    _database = await _initDB('quarry_card.db');
     return _database!;
   }
 
@@ -52,7 +52,7 @@ class StorageManager {
         name TEXT NOT NULL,
         category TEXT NOT NULL,
         quantity INTEGER NOT NULL DEFAULT 1,
-        condition TEXT NOT NULL DEFAULT 'Mix',
+        condition TEXT NOT NULL DEFAULT 'Chip',
         purchaseDate TEXT,
         estimatedValue REAL,
         notes TEXT,
@@ -84,8 +84,8 @@ class StorageManager {
         id INTEGER PRIMARY KEY CHECK (id = 1),
         theme TEXT NOT NULL DEFAULT 'system',
         language TEXT NOT NULL DEFAULT 'en',
-        capacityUnit TEXT NOT NULL DEFAULT 'cards',
-        defaultBoxPrefix TEXT NOT NULL DEFAULT 'BCH',
+        capacityUnit TEXT NOT NULL DEFAULT 'chips',
+        defaultBoxPrefix TEXT NOT NULL DEFAULT 'QRY',
         showOnboarding INTEGER NOT NULL DEFAULT 1
       )
     ''');
@@ -356,7 +356,7 @@ class StorageManager {
 
   // ============ Drill helpers ============
 
-  /// Cards that need work first: Collapsed, then Proof, then Mix.
+  /// Chips that need work first: Shatter, then Split, then Chip.
   Future<List<InventoryItemModel>> getWeakCues({int limit = 30, int? containerId}) async {
     final db = await database;
     final where = containerId == null ? '' : 'WHERE containerId = $containerId';
@@ -364,10 +364,10 @@ class StorageManager {
       SELECT * FROM items
       $where
       ORDER BY CASE condition
-        WHEN 'Collapsed' THEN 0
-        WHEN 'Proof' THEN 1
-        WHEN 'Mix' THEN 2
-        WHEN 'Bake' THEN 3
+        WHEN 'Shatter' THEN 0
+        WHEN 'Split' THEN 1
+        WHEN 'Chip' THEN 2
+        WHEN 'Face' THEN 3
         ELSE 4 END, updatedAt ASC
       LIMIT $limit
     ''');
@@ -388,7 +388,7 @@ class StorageManager {
   Future<int> getLockedCount() async {
     final db = await database;
     return Sqflite.firstIntValue(await db.rawQuery(
-          "SELECT COUNT(*) FROM items WHERE condition = 'Crumb'",
+          "SELECT COUNT(*) FROM items WHERE condition = 'Core'",
         )) ??
         0;
   }

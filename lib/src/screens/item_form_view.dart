@@ -29,8 +29,8 @@ class _ItemFormViewState extends State<ItemFormView> {
 
   List<ContainerModel>? _missions;
   int? _missionId;
-  String _category = 'Ratio';
-  String _recall = 'Mix';
+  String _category = 'Sketch';
+  String _recall = 'Chip';
   String? _photoPath;
   bool _starred = false;
 
@@ -40,10 +40,10 @@ class _ItemFormViewState extends State<ItemFormView> {
     _nameController = TextEditingController(text: widget.item?.name);
     _notesController = TextEditingController(text: widget.item?.notes);
     _tagsController = TextEditingController(text: widget.item?.keywords);
-    _category = widget.item?.category ?? 'Ratio';
+    _category = widget.item?.category ?? 'Sketch';
     if (!VisualTheme.cueTypes.contains(_category)) _category = 'Other';
-    _recall = widget.item?.condition ?? 'Mix';
-    if (!VisualTheme.recallLevels.contains(_recall)) _recall = 'Mix';
+    _recall = widget.item?.condition ?? 'Chip';
+    if (!VisualTheme.recallLevels.contains(_recall)) _recall = 'Chip';
     _missionId = widget.item?.containerId ?? widget.preselectedContainerId;
     _photoPath = widget.item?.photoPath;
     _starred = widget.item?.isFavorite ?? false;
@@ -67,7 +67,7 @@ class _ItemFormViewState extends State<ItemFormView> {
         if (_missionId == null && missions.isNotEmpty) _missionId = missions.first.id;
       });
     } catch (e) {
-      debugPrint('Error loading batches: $e');
+      debugPrint('Error loading sites: $e');
     }
   }
 
@@ -78,7 +78,7 @@ class _ItemFormViewState extends State<ItemFormView> {
       if (photo == null) return;
       final appDir = await getApplicationDocumentsDirectory();
       final fileName =
-          'card_${DateTime.now().millisecondsSinceEpoch}${path_pkg.extension(photo.path)}';
+          'chip_${DateTime.now().millisecondsSinceEpoch}${path_pkg.extension(photo.path)}';
       final savedPath = path_pkg.join(appDir.path, 'photos', fileName);
       await Directory(path_pkg.join(appDir.path, 'photos')).create(recursive: true);
       await File(photo.path).copy(savedPath);
@@ -107,7 +107,7 @@ class _ItemFormViewState extends State<ItemFormView> {
     if (!_formKey.currentState!.validate()) return;
     if (_missionId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Create a batch first, then file the card into it.')),
+        const SnackBar(content: Text('Create a site first, then file the chip into it.')),
       );
       return;
     }
@@ -154,7 +154,7 @@ class _ItemFormViewState extends State<ItemFormView> {
                     ),
                   ],
                 ),
-                Text(isEditing ? 'Edit card' : 'New card',
+                Text(isEditing ? 'Edit chip' : 'New chip',
                     style: VisualTheme.display(30, color: VisualTheme.inkOf(context))),
                 const SizedBox(height: 6),
                 Text('The front is what you are asked. The anchor is the picture that answers it.',
@@ -211,11 +211,11 @@ class _ItemFormViewState extends State<ItemFormView> {
                         key: const ValueKey('item_name_field'),
                         controller: _nameController,
                         decoration: const InputDecoration(
-                          labelText: 'Card front',
-                          hintText: 'e.g. Typical hydration for a country loaf',
+                          labelText: 'Chip front',
+                          hintText: 'e.g. Coarse crystals, salt-and-pepper look',
                         ),
                         validator: (v) =>
-                            (v == null || v.trim().isEmpty) ? 'Write the card front' : null,
+                            (v == null || v.trim().isEmpty) ? 'Write the chip front' : null,
                       ),
                       const SizedBox(height: 14),
                       TextFormField(
@@ -224,7 +224,7 @@ class _ItemFormViewState extends State<ItemFormView> {
                         maxLines: 4,
                         decoration: const InputDecoration(
                           labelText: 'The anchor (answer + picture)',
-                          hintText: 'Seventy-five — a jam jar three-quarters full on the counter',
+                          hintText: 'Granite — a kitchen counter of black specks in pale stone',
                         ),
                       ),
                       const SizedBox(height: 14),
@@ -233,14 +233,14 @@ class _ItemFormViewState extends State<ItemFormView> {
                         controller: _tagsController,
                         decoration: const InputDecoration(
                           labelText: 'Tags (comma separated)',
-                          hintText: 'sourdough, hydration, week 3',
+                          hintText: 'igneous, mohs, week 3',
                         ),
                       ),
                     ],
                   ),
                 ),
 
-                const SectionHead(title: 'Batch'),
+                const SectionHead(title: 'Site'),
                 if (_missions == null)
                   const Padding(
                     padding: EdgeInsets.symmetric(vertical: 10),
@@ -249,7 +249,7 @@ class _ItemFormViewState extends State<ItemFormView> {
                 else if (_missions!.isEmpty)
                   BentoTile(
                     fill: VisualTheme.veilOf(context),
-                    child: Text('No batches yet — create one from the Batches tab first.',
+                    child: Text('No sites yet — create one from the Sites tab first.',
                         style: VisualTheme.body(14, color: VisualTheme.mutedOf(context))),
                   )
                 else
@@ -267,7 +267,7 @@ class _ItemFormViewState extends State<ItemFormView> {
                         .toList(),
                   ),
 
-                const SectionHead(title: 'Card type'),
+                const SectionHead(title: 'Chip type'),
                 Wrap(
                   spacing: 8,
                   runSpacing: 8,
@@ -302,7 +302,7 @@ class _ItemFormViewState extends State<ItemFormView> {
                       const Icon(Icons.star_rounded, color: VisualTheme.sun),
                       const SizedBox(width: 12),
                       Expanded(
-                        child: Text('Keep in the oven queue',
+                        child: Text('Keep in the split queue',
                             style: VisualTheme.heading(15.5,
                                 color: VisualTheme.inkOf(context), w: FontWeight.w700)),
                       ),
@@ -320,7 +320,7 @@ class _ItemFormViewState extends State<ItemFormView> {
                   key: const ValueKey('save_item_button'),
                   onPressed: _save,
                   style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
-                  child: Text(isEditing ? 'Save card' : 'File the card'),
+                  child: Text(isEditing ? 'Save chip' : 'File the chip'),
                 ),
               ],
             ),

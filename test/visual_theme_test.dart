@@ -6,18 +6,18 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('recall levels', () {
-    test('strength rises from collapsed to crumb', () {
-      final collapsed = VisualTheme.recallStrength('Collapsed');
-      final mix = VisualTheme.recallStrength('Mix');
-      final proof = VisualTheme.recallStrength('Proof');
-      final bake = VisualTheme.recallStrength('Bake');
-      final crumb = VisualTheme.recallStrength('Crumb');
+    test('strength rises from shatter to core', () {
+      final shatter = VisualTheme.recallStrength('Shatter');
+      final chip = VisualTheme.recallStrength('Chip');
+      final split = VisualTheme.recallStrength('Split');
+      final face = VisualTheme.recallStrength('Face');
+      final core = VisualTheme.recallStrength('Core');
 
-      expect(collapsed, lessThan(mix));
-      expect(mix, lessThan(proof));
-      expect(proof, lessThan(bake));
-      expect(bake, lessThan(crumb));
-      expect(crumb, 1.0);
+      expect(shatter, lessThan(chip));
+      expect(chip, lessThan(split));
+      expect(split, lessThan(face));
+      expect(face, lessThan(core));
+      expect(core, 1.0);
     });
 
     test('every level has its own colour', () {
@@ -33,8 +33,8 @@ void main() {
     });
   });
 
-  group('card types and tracks', () {
-    test('every card type maps to a colour', () {
+  group('chip types and tracks', () {
+    test('every chip type maps to a colour', () {
       for (final type in VisualTheme.cueTypes) {
         expect(VisualTheme.getCategoryColor(type), isA<Color>());
       }
