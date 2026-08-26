@@ -1,16 +1,16 @@
-// Cedar Notch — local preferences
+// Hive Comb — local preferences
 class UserPreferences {
   final String theme; // 'light', 'dark', 'system'
   final String language; // 'en', 'vi', etc.
-  final String capacityUnit; // label for a rack slot
-  final String defaultBoxPrefix; // rack code prefix
+  final String capacityUnit; // label for a hive slot
+  final String defaultBoxPrefix; // hive code prefix
   final bool showOnboarding;
 
   UserPreferences({
     this.theme = 'system',
     this.language = 'en',
-    this.capacityUnit = 'marks',
-    this.defaultBoxPrefix = 'CDR',
+    this.capacityUnit = 'cells',
+    this.defaultBoxPrefix = 'HVC',
     this.showOnboarding = true,
   });
 
@@ -28,8 +28,8 @@ class UserPreferences {
     return UserPreferences(
       theme: map['theme'] as String? ?? 'system',
       language: map['language'] as String? ?? 'en',
-      capacityUnit: map['capacityUnit'] as String? ?? 'marks',
-      defaultBoxPrefix: map['defaultBoxPrefix'] as String? ?? 'CDR',
+      capacityUnit: map['capacityUnit'] as String? ?? 'cells',
+      defaultBoxPrefix: map['defaultBoxPrefix'] as String? ?? 'HVC',
       showOnboarding: (map['showOnboarding'] as int? ?? 1) == 1,
     );
   }

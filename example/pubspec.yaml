@@ -1,5 +1,5 @@
-name: cedar_notch_example
-description: "Cedar Notch - Joinery memory"
+name: hive_comb_example
+description: "Hive Comb - Apiary memory"
 publish_to: 'none'
 version: 1.0.0+1
 environment:

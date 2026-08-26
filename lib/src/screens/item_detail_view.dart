@@ -46,7 +46,7 @@ class _ItemDetailViewState extends State<ItemDetailView> {
         setState(() => _isLoading = false);
       }
     } catch (e) {
-      debugPrint('Error loading mark: $e');
+      debugPrint('Error loading cell: $e');
       if (mounted) setState(() => _isLoading = false);
     }
   }
@@ -58,7 +58,7 @@ class _ItemDetailViewState extends State<ItemDetailView> {
     setState(() => _cue = updated);
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(updated.isFavorite ? 'Added to the plane queue' : 'Removed from the plane queue'),
+        content: Text(updated.isFavorite ? 'Added to the smoke queue' : 'Removed from the smoke queue'),
         duration: const Duration(seconds: 1),
       ));
     }
@@ -78,8 +78,8 @@ class _ItemDetailViewState extends State<ItemDetailView> {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text('Drop this mark?'),
-        content: const Text('It leaves the rack and the plane queue.'),
+        title: const Text('Drop this cell?'),
+        content: const Text('It leaves the hive and the smoke queue.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Keep')),
           FilledButton(
@@ -137,9 +137,9 @@ class _ItemDetailViewState extends State<ItemDetailView> {
                   PopupMenuButton<String>(
                     icon: const Icon(Icons.more_horiz_rounded),
                     itemBuilder: (_) => const [
-                      PopupMenuItem(value: 'move', child: Text('Reassign to a rack')),
-                      PopupMenuItem(value: 'edit', child: Text('Edit mark')),
-                      PopupMenuItem(value: 'delete', child: Text('Drop mark')),
+                      PopupMenuItem(value: 'move', child: Text('Reassign to a hive')),
+                      PopupMenuItem(value: 'edit', child: Text('Edit cell')),
+                      PopupMenuItem(value: 'delete', child: Text('Drop cell')),
                     ],
                     onSelected: (v) {
                       if (v == 'move') {
@@ -295,7 +295,7 @@ class _ItemDetailViewState extends State<ItemDetailView> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(_mission?.name ?? 'Unknown rack',
+                          Text(_mission?.name ?? 'Unknown hive',
                               style: VisualTheme.heading(16,
                                   color: VisualTheme.inkOf(context), w: FontWeight.w700)),
                           Text(

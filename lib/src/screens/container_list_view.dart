@@ -51,7 +51,7 @@ class _ContainerListViewState extends State<ContainerListView> {
         _isLoading = false;
       });
     } catch (e) {
-      debugPrint('Error loading racks: $e');
+      debugPrint('Error loading hives: $e');
       if (mounted) setState(() => _isLoading = false);
     }
   }
@@ -91,7 +91,7 @@ class _ContainerListViewState extends State<ContainerListView> {
                             Row(
                               children: [
                                 Expanded(
-                                  child: Text('Racks',
+                                  child: Text('Hives',
                                       style: VisualTheme.display(32,
                                           color: VisualTheme.inkOf(context))),
                                 ),
@@ -109,7 +109,7 @@ class _ContainerListViewState extends State<ContainerListView> {
                                 ),
                               ],
                             ),
-                            Text('Each rack is one themed set of marks.',
+                            Text('Each hive is one themed set of cells.',
                                 style: VisualTheme.body(14,
                                     color: VisualTheme.mutedOf(context))),
                             const SizedBox(height: 16),
@@ -167,12 +167,12 @@ class _ContainerListViewState extends State<ContainerListView> {
                       SliverFillRemaining(
                         hasScrollBody: false,
                         child: EmptyOrbit(
-                          icon: Icons.inventory_2_rounded,
+                          icon: Icons.grid_view_rounded,
                           tint: VisualTheme.sky,
-                          title: 'No racks here',
+                          title: 'No hives here',
                           body:
-                              'A rack holds one topic — dovetails, hardwoods, finishes.',
-                          actionLabel: 'Open a rack',
+                              'A hive holds one topic — queens, forage, disease.',
+                          actionLabel: 'Open a hive',
                           onAction: () async {
                             final r = await Navigator.push(context,
                                 MaterialPageRoute(builder: (_) => const ContainerFormView()));
@@ -221,7 +221,7 @@ class _ContainerListViewState extends State<ContainerListView> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         key: const ValueKey('fab_add_container'),
-        heroTag: 'fab_racks',
+        heroTag: 'fab_hives',
         onPressed: () async {
           final r = await Navigator.push(
               context, MaterialPageRoute(builder: (_) => const ContainerFormView()));

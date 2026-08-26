@@ -6,18 +6,18 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('recall levels', () {
-    test('strength rises from slip to true', () {
-      final slip = VisualTheme.recallStrength('Slip');
-      final rough = VisualTheme.recallStrength('Rough');
-      final fair = VisualTheme.recallStrength('Fair');
-      final tight = VisualTheme.recallStrength('Tight');
-      final trueLevel = VisualTheme.recallStrength('True');
+    test('strength rises from rob to cured', () {
+      final rob = VisualTheme.recallStrength('Rob');
+      final drawn = VisualTheme.recallStrength('Drawn');
+      final nectar = VisualTheme.recallStrength('Nectar');
+      final capped = VisualTheme.recallStrength('Capped');
+      final cured = VisualTheme.recallStrength('Cured');
 
-      expect(slip, lessThan(rough));
-      expect(rough, lessThan(fair));
-      expect(fair, lessThan(tight));
-      expect(tight, lessThan(trueLevel));
-      expect(trueLevel, 1.0);
+      expect(rob, lessThan(drawn));
+      expect(drawn, lessThan(nectar));
+      expect(nectar, lessThan(capped));
+      expect(capped, lessThan(cured));
+      expect(cured, 1.0);
     });
 
     test('every level has its own colour', () {
@@ -33,8 +33,8 @@ void main() {
     });
   });
 
-  group('mark types and tracks', () {
-    test('every mark type maps to a colour', () {
+  group('cell types and tracks', () {
+    test('every cell type maps to a colour', () {
       for (final type in VisualTheme.cueTypes) {
         expect(VisualTheme.getCategoryColor(type), isA<Color>());
       }

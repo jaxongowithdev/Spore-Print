@@ -1,7 +1,7 @@
-// A Rack — one themed set of marks the joiner is training on.
-// `room`  -> track (Hardwoods, Softwoods, Joints ...)
-// `shelf` -> stage (Rough, Joint, Glue, Clamp, Finish)
-// `capacity` -> target number of marks
+// A Hive — one themed set of cells the keeper is training on.
+// `room`  -> track (Bees, Queens, Forage ...)
+// `shelf` -> stage (Egg, Brood, Super, Extract, Jar)
+// `capacity` -> target number of cells
 class ContainerModel {
   final int? id;
   final String name;

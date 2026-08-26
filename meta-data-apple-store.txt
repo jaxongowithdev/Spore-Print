@@ -1,42 +1,42 @@
 APP NAME
-Cedar Notch
+Hive Comb
 
 SUBTITLE
-Joinery memory, offline
+Apiary memory, offline
 
 KEYWORDS
-wood,joinery,joint,flashcard,oak,study,dovetail,quiz,cards,learn,chisel,grain
+bee,hive,honey,flashcard,queen,study,apiary,quiz,cards,learn,comb,nectar
 
 PROMOTION
-Build racks of joinery facts, pin each mark to a picture you can't forget, then plane your weakest marks first. Grade yourself. Private, offline.
+Build hives of bee facts, pin each cell to a picture you can't forget, then smoke your weakest cells first. Grade yourself. Private, offline.
 
 DESCRIPTION
-Cedar Notch is an offline memory-training shop for joinery.
+Hive Comb is an offline memory-training yard for the apiary.
 
-Everything starts with a rack — one topic you actually need to know. Hardwoods. Joints. Tools. Give it a code, pick a track, and set how many marks you are aiming for.
+Everything starts with a hive — one topic you actually need to know. Queens. Forage. Disease. Give it a code, pick a track, and set how many cells you are aiming for.
 
-Inside a rack you file marks. The front of a mark is what you get asked; the anchor is the strange picture that answers it — two tails locking like fingers for a dovetail, a tenon sliding into a mortise for a frame-and-panel door. Add a photo, tag it, and it is ready to train.
+Inside a hive you file cells. The front of a cell is what you get asked; the anchor is the strange picture that answers it — a long abdomen with a court of attendants for a queen, a rust-red disc between the segments for varroa. Add a photo, tag it, and it is ready to train.
 
-The plane queues your weakest marks first: slip, then fair, then rough. Flip a card, say the answer out loud, and grade yourself honestly. Every grade updates the mark's recall level, bumps its rep count, and feeds the progress diamonds on your shop notebook.
+The smoke queues your weakest cells first: rob, then nectar, then drawn. Flip a card, say the answer out loud, and grade yourself honestly. Every grade updates the cell's recall level, bumps its rep count, and feeds the progress hexes on your yard notebook.
 
 WHAT YOU GET
 
-• Racks grouped by track — hardwoods, softwoods, joints, tools, finishes, figure, hardware
-• Marks with an anchor, a photo, tags and twelve mark types (sketch, story, image, number, sound and more)
-• A plane with weakest-first or starred-only runs, in blocks of 5, 10, 20 or 40
-• Five recall levels — Rough, Fair, Tight, True, Slip — with a run score at the end of every session
-• A starred plane queue for the marks you want on tonight's bench
-• Stock page with recall spread, breakdown by track and by mark type, and total reps
-• Move log recording every time a mark is reassigned to another rack, with your note
-• Search across mark fronts, anchors, tags and types
+• Hives grouped by track — bees, queens, forage, disease, gear, honey, season
+• Cells with an anchor, a photo, tags and twelve cell types (sketch, story, image, number, sound and more)
+• A smoke with weakest-first or starred-only runs, in blocks of 5, 10, 20 or 40
+• Five recall levels — Drawn, Nectar, Capped, Cured, Rob — with a run score at the end of every session
+• A starred smoke queue for the cells you want in tonight's inspection
+• Flow page with recall spread, breakdown by track and by cell type, and total reps
+• Move log recording every time a cell is reassigned to another hive, with your note
+• Search across cell fronts, anchors, tags and types
 • Light and dark appearance, or match your phone
 • Export everything to a single JSON file and restore it whenever you want
 
 PRIVATE BY DESIGN
 
-There is no account and no sign-in. Cedar Notch makes no network calls at all — racks, marks, photos and plane history live in this app's own storage on your phone. Camera and photo library access are optional and used only when you attach a picture to a mark.
+There is no account and no sign-in. Hive Comb makes no network calls at all — hives, cells, photos and smoke history live in this app's own storage on your phone. Camera and photo library access are optional and used only when you attach a picture to a cell.
 
-Good for woodworking students revising for a joinery quiz, teachers building a class set of joint facts, and anyone who wants timber terms to stick.
+Good for beekeeping students revising for an apiary quiz, teachers building a class set of bee facts, and anyone who wants hive terms to stick.
 
 UI
-Kraft-paper layout with a diagonal wood-grain wash. Newsreader for headings, Manrope for body. Cedar stain, iron grey, pine green, slip red, sawdust gold, steel blue and walnut. A flush stained-wood dock with five labelled tabs (Shop, Racks, Plane, Stock, Loft) and a sawdust underline on the active tab. Marks are plank cards with a square letter stamp and a cedar rule along the bottom. Progress uses a diamond gauge. Empty states are a rotated diamond. The floating action button is a sharp rectangle. Tight plank radii. Light and dark appearance.
+Wax-paper layout with a honeycomb tessellation. Fraunces for headings, Nunito for body. Honey amber, hive-box brown, clover green, rob red, beeswax gold, smoke grey and propolis. A floating honeycomb pill dock with five labelled tabs (Yard, Hives, Smoke, Flow, Shed) and a hex marker on the active tab. Cells are round wax cards with a hex letter stamp and a honey rule along the right edge. Progress uses a hexagon gauge. Empty states are a honeycomb cell. The floating action button is a stadium pill. Soft wax radii. Light and dark appearance.

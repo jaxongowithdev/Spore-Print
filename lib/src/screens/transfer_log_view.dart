@@ -33,12 +33,12 @@ class _TransferLogViewState extends State<TransferLogView> {
       for (final log in logs) {
         if (!_cueNames.containsKey(log.itemId)) {
           final cue = await _storage.getItem(log.itemId);
-          _cueNames[log.itemId] = cue?.name ?? 'Dropped mark';
+          _cueNames[log.itemId] = cue?.name ?? 'Dropped cell';
         }
         for (final id in [log.fromContainerId, log.toContainerId]) {
           if (!_missionNames.containsKey(id)) {
             final m = await _storage.getContainer(id);
-            _missionNames[id] = m?.name ?? 'Tossed rack';
+            _missionNames[id] = m?.name ?? 'Tossed hive';
           }
         }
       }
@@ -85,7 +85,7 @@ class _TransferLogViewState extends State<TransferLogView> {
                             icon: Icons.route_rounded,
                             tint: VisualTheme.sky,
                             title: 'No reassigns yet',
-                            body: 'Every time a mark changes rack, the move lands here with its note.',
+                            body: 'Every time a cell changes hive, the move lands here with its note.',
                           )
                         : RefreshIndicator(
                             onRefresh: _load,

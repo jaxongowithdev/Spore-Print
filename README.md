@@ -1,34 +1,34 @@
-# Cedar Notch
+# Hive Comb
 
-An offline memory-training shop for joinery. Build **racks** around one topic, file **marks** with an anchor picture, then run a **plane** that queues your weakest marks first.
+An offline memory-training yard for the apiary. Build **hives** around one topic, file **cells** with an anchor picture, then run a **smoke** that queues your weakest cells first.
 
-**App Name:** Cedar Notch
-**Subtitle:** Joinery memory, offline
+**App Name:** Hive Comb
+**Subtitle:** Apiary memory, offline
 **Category:** Education
-**Bundle ID:** com.app.cedarnotch.build
-**Database:** `cedar_notch.db`
+**Bundle ID:** com.app.hivecomb.build
+**Database:** `hive_comb.db`
 
 ## Shape of the app
 
-A flush stained-wood dock with five labelled tabs. Content is laid out as plank cards on kraft paper with a grain wash — Newsreader for headings, Manrope for body.
+A floating honeycomb pill dock with five labelled tabs. Content is laid out as round wax cards on wax paper with a comb wash — Fraunces for headings, Nunito for body.
 
-- **Shop** — dashboard: marks-on-the-rack hero, stat stamps, rack strip, plane call-to-action, shop note
-- **Racks** — grid of rack tickets with fill diamonds, filterable by track
-- **Plane** — pick a source and run length, flip marks, grade yourself, get a run score
-- **Stock** — recall spread, breakdown by track and mark type, total reps
-- **Loft** — appearance, JSON export/restore, recall-level glossary, privacy
+- **Yard** — dashboard: cells-in-the-hive hero, stat stamps, hive strip, smoke call-to-action, yard note
+- **Hives** — grid of hive tickets with fill hexes, filterable by track
+- **Smoke** — pick a source and run length, flip cells, grade yourself, get a run score
+- **Flow** — recall spread, breakdown by track and cell type, total reps
+- **Shed** — appearance, JSON export/restore, recall-level glossary, privacy
 
-Secondary screens: plane queue (starred marks), move log (reassign timeline), search, mark detail, rack detail, forms, onboarding.
+Secondary screens: smoke queue (starred cells), move log (reassign timeline), search, cell detail, hive detail, forms, onboarding.
 
 ## Domain
 
 | Concept | Meaning |
 | --- | --- |
-| Rack | One themed set of marks (code, track, stage, target count) |
-| Mark | One slip: front question, anchor answer, type, tags, photo |
-| Recall level | Rough → Fair → Tight → True, or Slip when missed |
-| Reps | How many times the mark has been graded in a plane |
-| Move log | Every reassign of a mark between racks |
+| Hive | One themed set of cells (code, track, stage, target count) |
+| Cell | One slip: front question, anchor answer, type, tags, photo |
+| Recall level | Drawn → Nectar → Capped → Cured, or Rob when missed |
+| Reps | How many times the cell has been graded in a smoke |
+| Move log | Every reassign of a cell between hives |
 
 Listing copy lives in `meta-data-apple-store.txt`.
 

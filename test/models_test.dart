@@ -4,51 +4,51 @@ import 'package:user_screen/src/models/inventory_item_model.dart';
 import 'package:user_screen/src/models/user_preferences.dart';
 
 void main() {
-  test('rack survives a map round trip', () {
-    final rack = ContainerModel(
+  test('hive survives a map round trip', () {
+    final hive = ContainerModel(
       id: 3,
-      name: 'Shop regulars',
-      code: 'CDR-01',
-      room: 'Joints',
-      shelf: 'Joint',
+      name: 'Yard regulars',
+      code: 'HVC-01',
+      room: 'Bees',
+      shelf: 'Brood',
       capacity: 8,
     );
-    final back = ContainerModel.fromMap(rack.toMap());
-    expect(back.name, rack.name);
-    expect(back.code, rack.code);
-    expect(back.room, rack.room);
+    final back = ContainerModel.fromMap(hive.toMap());
+    expect(back.name, hive.name);
+    expect(back.code, hive.code);
+    expect(back.room, hive.room);
     expect(back.capacity, 8);
   });
 
-  test('mark defaults to Rough and survives a map round trip', () {
-    final mark = InventoryItemModel(
+  test('cell defaults to Drawn and survives a map round trip', () {
+    final cell = InventoryItemModel(
       id: 9,
       containerId: 3,
-      name: 'Two tails locking like fingers',
+      name: 'Six-sided rooms packed edge to edge',
       category: 'Image',
-      notes: 'Dovetail — interlocking pins that resist pull.',
+      notes: 'Comb — a city of wax rooms sharing walls.',
     );
-    expect(mark.condition, 'Rough');
+    expect(cell.condition, 'Drawn');
 
-    final back = InventoryItemModel.fromMap(mark.toMap());
-    expect(back.name, mark.name);
+    final back = InventoryItemModel.fromMap(cell.toMap());
+    expect(back.name, cell.name);
     expect(back.category, 'Image');
-    expect(back.condition, 'Rough');
+    expect(back.condition, 'Drawn');
     expect(back.isFavorite, isFalse);
   });
 
   test('copyWith bumps reps without losing the rest', () {
-    final mark = InventoryItemModel(containerId: 1, name: 'x', category: 'Sketch');
-    final drilled = mark.copyWith(quantity: mark.quantity + 1, condition: 'True');
-    expect(drilled.quantity, mark.quantity + 1);
-    expect(drilled.condition, 'True');
+    final cell = InventoryItemModel(containerId: 1, name: 'x', category: 'Sketch');
+    final drilled = cell.copyWith(quantity: cell.quantity + 1, condition: 'Cured');
+    expect(drilled.quantity, cell.quantity + 1);
+    expect(drilled.condition, 'Cured');
     expect(drilled.name, 'x');
   });
 
-  test('preferences default to the rack prefix', () {
+  test('preferences default to the hive prefix', () {
     final prefs = UserPreferences();
-    expect(prefs.defaultBoxPrefix, 'CDR');
-    expect(prefs.capacityUnit, 'marks');
+    expect(prefs.defaultBoxPrefix, 'HVC');
+    expect(prefs.capacityUnit, 'cells');
     expect(prefs.showOnboarding, isTrue);
     expect(UserPreferences.fromMap(prefs.toMap()).theme, 'system');
   });

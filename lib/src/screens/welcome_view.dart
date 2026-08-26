@@ -20,31 +20,31 @@ class _WelcomeViewState extends State<WelcomeView> {
 
   static const _pages = [
     (
-      'Cedar Notch',
-      'A memory-training shop for joinery. Racks hold the topic, marks hold the picture that makes a joint stick.',
-      Icons.carpenter_rounded,
+      'Hive Comb',
+      'A memory-training yard for the apiary. Hives hold the topic, cells hold the picture that makes a bee fact stick.',
+      Icons.emoji_nature_rounded,
       VisualTheme.nova,
     ),
     (
-      'Racks',
-      'One rack per topic — dovetails, hardwoods, finishes. Set a target and fill it with marks.',
-      Icons.inventory_2_rounded,
+      'Hives',
+      'One hive per topic — queens, forage, disease. Set a target and fill it with cells.',
+      Icons.grid_view_rounded,
       VisualTheme.sky,
     ),
     (
-      'Marks and anchors',
+      'Cells and anchors',
       'The front is what you get asked. The anchor is the odd picture that answers it. Add a photo if it helps.',
       Icons.edit_rounded,
       VisualTheme.flare,
     ),
     (
-      'Plane, then grade',
-      'The plane queues your weakest marks first. Flip, say the answer out loud, and grade yourself honestly.',
-      Icons.content_cut_rounded,
+      'Smoke, then grade',
+      'The smoke queues your weakest cells first. Flip, say the answer out loud, and grade yourself honestly.',
+      Icons.air_rounded,
       VisualTheme.rose,
     ),
     (
-      'Stays in the loft',
+      'Stays in the shed',
       'No account, no signal, no tracking. Everything lives on this phone and exports as one file whenever you want.',
       Icons.lock_rounded,
       VisualTheme.plum,
@@ -69,22 +69,22 @@ class _WelcomeViewState extends State<WelcomeView> {
 
   Future<void> _seedStarterPack(StorageManager storage) async {
     final missionId = await storage.createContainer(ContainerModel(
-      name: 'Shop regulars',
-      code: 'CDR-01',
-      room: 'Joints',
-      shelf: 'Joint',
+      name: 'Yard regulars',
+      code: 'HVC-01',
+      room: 'Bees',
+      shelf: 'Brood',
       capacity: 8,
     ));
 
     const seeds = [
-      ('Fan-shaped fingers that lock two boards', 'Dovetail — two hands with fingers laced, nobody lets go.', 'Image'),
-      ('A square peg sitting in a square hole', 'Mortise — a mouth cut in the timber, waiting.', 'Story'),
-      ('The tongue that fills that mouth', 'Tenon — a handshake that hides inside the wood.', 'Sketch'),
-      ('A step cut along the edge', 'Rabbet — a stair nosing planed into the board.', 'Image'),
-      ('A groove across the grain for a shelf', 'Dado — a trench the shelf sits in like a tram.', 'Story'),
-      ('A football of wood in a matching slot', 'Biscuit — a wooden almond glued between two edges.', 'Sketch'),
-      ('A screw that hides in an angled tunnel', 'Pocket hole — a rabbit burrow for a screw.', 'Image'),
-      ('Two ends meeting at forty-five', 'Miter — a picture-frame corner, no end grain showing.', 'Number'),
+      ('Six-sided rooms packed edge to edge', 'Comb — a city of wax rooms sharing walls.', 'Image'),
+      ('The only bee that lays the eggs', 'Queen — a long abdomen and a court of attendants.', 'Story'),
+      ('Fat males who never forage', 'Drone — big eyes, no stinger, born from an unfertilised egg.', 'Sketch'),
+      ('The workers’ winter food', 'Honey — nectar evaporated until it will not spoil.', 'Image'),
+      ('Yellow baskets on the hind legs', 'Pollen — protein packed on the corbicula.', 'Story'),
+      ('Sticky tree resin at the entrance', 'Propolis — the hive’s varnish and medicine.', 'Sketch'),
+      ('A cloud of bees leaving with a queen', 'Swarm — the old queen takes half the city with her.', 'Image'),
+      ('A rust-red disc riding a bee’s back', 'Varroa — a mite that sits between the segments.', 'Number'),
     ];
 
     for (final s in seeds) {
@@ -93,10 +93,10 @@ class _WelcomeViewState extends State<WelcomeView> {
         name: s.$1,
         category: s.$3,
         notes: s.$2,
-        condition: 'Rough',
+        condition: 'Drawn',
         quantity: 0,
-        keywords: 'joint, starter',
-        estimatedValue: VisualTheme.recallStrength('Rough') * 100,
+        keywords: 'bee, starter',
+        estimatedValue: VisualTheme.recallStrength('Drawn') * 100,
       ));
     }
   }
@@ -142,7 +142,7 @@ class _WelcomeViewState extends State<WelcomeView> {
                             height: 96,
                             decoration: BoxDecoration(
                               color: p.$4,
-                              borderRadius: BorderRadius.circular(VisualTheme.rL),
+                              borderRadius: BorderRadius.circular(VisualTheme.rXL),
                             ),
                             child: Icon(p.$3, size: 44, color: Colors.white),
                           ),
@@ -170,12 +170,12 @@ class _WelcomeViewState extends State<WelcomeView> {
                         duration: const Duration(milliseconds: 220),
                         margin: const EdgeInsets.only(right: 6),
                         width: i == _page ? 22 : 8,
-                        height: 4,
+                        height: 8,
                         decoration: BoxDecoration(
                           color: i == _page
                               ? _pages[_page].$4
                               : VisualTheme.mutedOf(context).withValues(alpha: 0.3),
-                          borderRadius: BorderRadius.circular(1),
+                          borderRadius: BorderRadius.circular(99),
                         ),
                       ),
                   ],
@@ -186,6 +186,7 @@ class _WelcomeViewState extends State<WelcomeView> {
                     onPressed: _seeding ? null : () => _finish(seed: true),
                     style: FilledButton.styleFrom(
                       backgroundColor: VisualTheme.mint,
+                      foregroundColor: Colors.white,
                       minimumSize: const Size.fromHeight(56),
                     ),
                     child: _seeding
@@ -195,7 +196,7 @@ class _WelcomeViewState extends State<WelcomeView> {
                             child: CircularProgressIndicator(
                                 strokeWidth: 2.4, color: Colors.white),
                           )
-                        : const Text('Start with the shop pack'),
+                        : const Text('Start with the yard pack'),
                   ),
                   const SizedBox(height: 10),
                   OutlinedButton(

@@ -1,39 +1,39 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-/// Cedar Notch — a workshop "rack" system.
-/// Kraft paper, cedar stain, plank corners, shop type.
+/// Hive Comb — an apiary "hive" system.
+/// Wax paper, honeycomb, round cells, keeper type.
 class VisualTheme {
   // ---- Core hues -------------------------------------------------------
-  static const Color nova = Color(0xFFB86A32); // cedar — primary
-  static const Color flare = Color(0xFF3D4A52); // iron — secondary
-  static const Color mint = Color(0xFF5B7A3A); // pine — true / locked
-  static const Color rose = Color(0xFFC45C4A); // slip
-  static const Color sun = Color(0xFFD4A84B); // sawdust
-  static const Color sky = Color(0xFF6A8494); // steel
-  static const Color plum = Color(0xFF5C4033); // walnut
+  static const Color nova = Color(0xFFE6A317); // honey — primary
+  static const Color flare = Color(0xFF6B4423); // hive box — secondary
+  static const Color mint = Color(0xFF3D8A52); // clover — cured / locked
+  static const Color rose = Color(0xFFC45C38); // rob
+  static const Color sun = Color(0xFFF0C45C); // beeswax
+  static const Color sky = Color(0xFF6A7B88); // smoke
+  static const Color plum = Color(0xFF5C3A2A); // propolis
 
   // ---- Neutrals --------------------------------------------------------
-  static const Color canvas = Color(0xFFEFE4D4); // kraft
-  static const Color surface = Color(0xFFF7F1E6);
-  static const Color veil = Color(0xFFE4D6C4);
-  static const Color ink = Color(0xFF2A1E14);
-  static const Color muted = Color(0xFF7A6A58);
+  static const Color canvas = Color(0xFFF6EDD8); // wax paper
+  static const Color surface = Color(0xFFFBF6EA);
+  static const Color veil = Color(0xFFEDE0C4);
+  static const Color ink = Color(0xFF2A1C10);
+  static const Color muted = Color(0xFF7A6B52);
 
-  static const Color night = Color(0xFF1A1410); // shop after hours
-  static const Color nightSurface = Color(0xFF241C16);
-  static const Color nightVeil = Color(0xFF30241C);
-  static const Color nightInk = Color(0xFFEFE4D4);
+  static const Color night = Color(0xFF16120C); // hive after dark
+  static const Color nightSurface = Color(0xFF221C14);
+  static const Color nightVeil = Color(0xFF2C241A);
+  static const Color nightInk = Color(0xFFF6EDD8);
 
-  // ---- Radii — chamfered plank corners ---------------------------------
-  static const double rXL = 8;
-  static const double rL = 6;
-  static const double rM = 4;
-  static const double rS = 3;
+  // ---- Radii — round wax cells -----------------------------------------
+  static const double rXL = 22;
+  static const double rL = 18;
+  static const double rM = 14;
+  static const double rS = 12;
 
   static List<BoxShadow> softShadow(bool dark) => dark
-      ? const [BoxShadow(color: Color(0x77000000), blurRadius: 8, offset: Offset(0, 3))]
-      : const [BoxShadow(color: Color(0x22B86A32), blurRadius: 6, offset: Offset(0, 2))];
+      ? const [BoxShadow(color: Color(0x77000000), blurRadius: 16, offset: Offset(0, 6))]
+      : const [BoxShadow(color: Color(0x28E6A317), blurRadius: 14, offset: Offset(0, 5))];
 
   static Color surfaceOf(BuildContext c) =>
       Theme.of(c).brightness == Brightness.dark ? nightSurface : surface;
@@ -50,28 +50,28 @@ class VisualTheme {
 
   // ---- Type ------------------------------------------------------------
   static TextStyle display(double size, {Color? color, FontWeight w = FontWeight.w700}) =>
-      GoogleFonts.newsreader(
+      GoogleFonts.fraunces(
         fontSize: size,
         fontWeight: w,
-        height: 1.08,
-        letterSpacing: -0.25,
+        height: 1.06,
+        letterSpacing: -0.4,
         color: color,
       );
 
   static TextStyle heading(double size, {Color? color, FontWeight w = FontWeight.w600}) =>
-      GoogleFonts.newsreader(
+      GoogleFonts.fraunces(
         fontSize: size,
         fontWeight: w,
         height: 1.22,
-        letterSpacing: -0.08,
+        letterSpacing: -0.12,
         color: color,
       );
 
   static TextStyle body(double size, {Color? color, FontWeight w = FontWeight.w500}) =>
-      GoogleFonts.manrope(fontSize: size, fontWeight: w, height: 1.48, color: color);
+      GoogleFonts.nunito(fontSize: size, fontWeight: w, height: 1.5, color: color);
 
   static TextStyle tag(double size, {Color? color, FontWeight w = FontWeight.w800}) =>
-      GoogleFonts.manrope(fontSize: size, fontWeight: w, letterSpacing: 1.3, color: color);
+      GoogleFonts.nunito(fontSize: size, fontWeight: w, letterSpacing: 1.1, color: color);
 
   // ---- Themes ----------------------------------------------------------
   static ThemeData get lightTheme {
@@ -89,9 +89,9 @@ class VisualTheme {
       brightness: Brightness.light,
       colorScheme: scheme,
       scaffoldBackgroundColor: canvas,
-      dividerColor: const Color(0x33B86A32),
+      dividerColor: const Color(0x33E6A317),
       splashFactory: InkRipple.splashFactory,
-      textTheme: GoogleFonts.manropeTextTheme(ThemeData.light().textTheme)
+      textTheme: GoogleFonts.nunitoTextTheme(ThemeData.light().textTheme)
           .apply(bodyColor: ink, displayColor: ink),
       cardTheme: CardThemeData(
         elevation: 0,
@@ -110,9 +110,9 @@ class VisualTheme {
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         elevation: 0,
         backgroundColor: nova,
-        foregroundColor: Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(rM)),
-        extendedPadding: const EdgeInsets.symmetric(horizontal: 18),
+        foregroundColor: ink,
+        shape: const StadiumBorder(),
+        extendedPadding: const EdgeInsets.symmetric(horizontal: 20),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
@@ -130,36 +130,36 @@ class VisualTheme {
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           backgroundColor: nova,
-          foregroundColor: Colors.white,
+          foregroundColor: ink,
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(rM)),
-          textStyle: GoogleFonts.manrope(fontWeight: FontWeight.w800, fontSize: 16, letterSpacing: 0.2),
+          shape: const StadiumBorder(),
+          textStyle: GoogleFonts.nunito(fontWeight: FontWeight.w800, fontSize: 16, letterSpacing: 0.2),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: nova,
+          foregroundColor: flare,
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-          side: const BorderSide(color: Color(0x44B86A32), width: 1.5),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(rM)),
-          textStyle: GoogleFonts.manrope(fontWeight: FontWeight.w800, fontSize: 15),
+          side: const BorderSide(color: Color(0x44E6A317), width: 1.5),
+          shape: const StadiumBorder(),
+          textStyle: GoogleFonts.nunito(fontWeight: FontWeight.w800, fontSize: 15),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: nova,
-          textStyle: GoogleFonts.manrope(fontWeight: FontWeight.w800, fontSize: 15),
+          foregroundColor: flare,
+          textStyle: GoogleFonts.nunito(fontWeight: FontWeight.w800, fontSize: 15),
         ),
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         backgroundColor: ink,
         contentTextStyle: body(14, color: Colors.white),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(rM)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(rXL)),
       ),
       dialogTheme: DialogThemeData(
         backgroundColor: surface,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(rL)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(rXL)),
         titleTextStyle: heading(20, color: ink, w: FontWeight.w700),
         contentTextStyle: body(15, color: muted),
       ),
@@ -171,7 +171,7 @@ class VisualTheme {
     final scheme = ColorScheme.fromSeed(
       seedColor: nova,
       brightness: Brightness.dark,
-      primary: const Color(0xFFE09A5A),
+      primary: const Color(0xFFF0B84A),
       secondary: flare,
       tertiary: mint,
       surface: nightSurface,
@@ -182,9 +182,9 @@ class VisualTheme {
       brightness: Brightness.dark,
       colorScheme: scheme,
       scaffoldBackgroundColor: night,
-      dividerColor: const Color(0x33E09A5A),
+      dividerColor: const Color(0x33F0B84A),
       splashFactory: InkRipple.splashFactory,
-      textTheme: GoogleFonts.manropeTextTheme(ThemeData.dark().textTheme)
+      textTheme: GoogleFonts.nunitoTextTheme(ThemeData.dark().textTheme)
           .apply(bodyColor: nightInk, displayColor: nightInk),
       cardTheme: CardThemeData(
         elevation: 0,
@@ -202,10 +202,10 @@ class VisualTheme {
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         elevation: 0,
-        backgroundColor: const Color(0xFFE09A5A),
-        foregroundColor: const Color(0xFF1A1410),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(rM)),
-        extendedPadding: const EdgeInsets.symmetric(horizontal: 18),
+        backgroundColor: const Color(0xFFF0B84A),
+        foregroundColor: const Color(0xFF16120C),
+        shape: const StadiumBorder(),
+        extendedPadding: const EdgeInsets.symmetric(horizontal: 20),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
@@ -216,53 +216,53 @@ class VisualTheme {
         enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(rM), borderSide: BorderSide.none),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(rM),
-          borderSide: const BorderSide(color: Color(0xFFE09A5A), width: 1.6),
+          borderSide: const BorderSide(color: Color(0xFFF0B84A), width: 1.6),
         ),
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: const Color(0xFFE09A5A),
+          backgroundColor: const Color(0xFFF0B84A),
           foregroundColor: night,
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(rM)),
-          textStyle: GoogleFonts.manrope(fontWeight: FontWeight.w800, fontSize: 16),
+          shape: const StadiumBorder(),
+          textStyle: GoogleFonts.nunito(fontWeight: FontWeight.w800, fontSize: 16),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: const Color(0xFFE09A5A),
+          foregroundColor: const Color(0xFFF0B84A),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-          side: const BorderSide(color: Color(0x55E09A5A), width: 1.5),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(rM)),
-          textStyle: GoogleFonts.manrope(fontWeight: FontWeight.w800, fontSize: 15),
+          side: const BorderSide(color: Color(0x55F0B84A), width: 1.5),
+          shape: const StadiumBorder(),
+          textStyle: GoogleFonts.nunito(fontWeight: FontWeight.w800, fontSize: 15),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: const Color(0xFFE09A5A),
-          textStyle: GoogleFonts.manrope(fontWeight: FontWeight.w800, fontSize: 15),
+          foregroundColor: const Color(0xFFF0B84A),
+          textStyle: GoogleFonts.nunito(fontWeight: FontWeight.w800, fontSize: 15),
         ),
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         backgroundColor: nightVeil,
         contentTextStyle: body(14, color: nightInk),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(rM)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(rXL)),
       ),
       dialogTheme: DialogThemeData(
         backgroundColor: nightSurface,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(rL)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(rXL)),
         titleTextStyle: heading(20, color: nightInk, w: FontWeight.w700),
         contentTextStyle: body(15, color: nightInk.withValues(alpha: 0.7)),
       ),
-      progressIndicatorTheme: const ProgressIndicatorThemeData(color: Color(0xFFE09A5A)),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(color: Color(0xFFF0B84A)),
     );
   }
 
   // ---- Domain colors ---------------------------------------------------
 
-  /// Mark types used across Cedar Notch.
+  /// Cell types used across Hive Comb.
   static const List<String> cueTypes = [
     'Sketch',
     'Story',
@@ -279,17 +279,17 @@ class VisualTheme {
   ];
 
   /// Recall levels, weakest first.
-  static const List<String> recallLevels = ['Rough', 'Fair', 'Tight', 'True', 'Slip'];
+  static const List<String> recallLevels = ['Drawn', 'Nectar', 'Capped', 'Cured', 'Rob'];
 
-  /// Rack tracks.
+  /// Hive tracks.
   static const List<String> tracks = [
-    'Hardwoods',
-    'Softwoods',
-    'Joints',
-    'Tools',
-    'Finishes',
-    'Figure',
-    'Hardware',
+    'Bees',
+    'Queens',
+    'Forage',
+    'Disease',
+    'Gear',
+    'Honey',
+    'Season',
     'General',
   ];
 
@@ -301,11 +301,11 @@ class VisualTheme {
       'Number': mint,
       'Acronym': plum,
       'Rhyme': sun,
-      'Chunk': Color(0xFF6B5A3A),
-      'Link': Color(0xFF5A6A5A),
-      'Color': Color(0xFF8A5A32),
+      'Chunk': Color(0xFF8A6A32),
+      'Link': Color(0xFF5A7A5A),
+      'Color': Color(0xFFC47A2A),
       'Sound': sky,
-      'Sequence': Color(0xFF4A5A4A),
+      'Sequence': Color(0xFF4A6A4A),
       'Other': muted,
     };
     return map[category] ?? muted;
@@ -313,15 +313,15 @@ class VisualTheme {
 
   static Color getConditionColor(String condition) {
     switch (condition.toLowerCase()) {
-      case 'rough':
+      case 'drawn':
         return sky;
-      case 'fair':
+      case 'nectar':
         return flare;
-      case 'tight':
+      case 'capped':
         return sun;
-      case 'true':
+      case 'cured':
         return mint;
-      case 'slip':
+      case 'rob':
         return rose;
       default:
         return muted;
@@ -330,15 +330,15 @@ class VisualTheme {
 
   static double recallStrength(String condition) {
     switch (condition.toLowerCase()) {
-      case 'rough':
+      case 'drawn':
         return 0.25;
-      case 'fair':
+      case 'nectar':
         return 0.40;
-      case 'tight':
+      case 'capped':
         return 0.70;
-      case 'true':
+      case 'cured':
         return 1.0;
-      case 'slip':
+      case 'rob':
         return 0.12;
       default:
         return 0.3;
@@ -347,22 +347,22 @@ class VisualTheme {
 
   static IconData trackIcon(String track) {
     switch (track) {
-      case 'Hardwoods':
-        return Icons.park_rounded;
-      case 'Softwoods':
-        return Icons.forest_rounded;
-      case 'Joints':
-        return Icons.join_full_rounded;
-      case 'Tools':
-        return Icons.handyman_rounded;
-      case 'Finishes':
-        return Icons.format_paint_rounded;
-      case 'Figure':
-        return Icons.texture_rounded;
-      case 'Hardware':
-        return Icons.settings_rounded;
+      case 'Bees':
+        return Icons.emoji_nature_rounded;
+      case 'Queens':
+        return Icons.workspace_premium_rounded;
+      case 'Forage':
+        return Icons.local_florist_rounded;
+      case 'Disease':
+        return Icons.healing_rounded;
+      case 'Gear':
+        return Icons.construction_rounded;
+      case 'Honey':
+        return Icons.water_drop_rounded;
+      case 'Season':
+        return Icons.wb_sunny_rounded;
       default:
-        return Icons.carpenter_rounded;
+        return Icons.grid_view_rounded;
     }
   }
 }

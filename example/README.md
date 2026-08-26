@@ -1,4 +1,4 @@
-# Cedar Notch — example app
+# Hive Comb — example app
 
 Run the Flutter host:
 

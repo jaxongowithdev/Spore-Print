@@ -1,5 +1,5 @@
 name: user_screen
-description: "Cedar Notch - Build racks of joinery facts, pin each mark to a picture, then plane the weakest ones first. Completely offline."
+description: "Hive Comb - Build hives of bee facts, pin each cell to a picture, then smoke the weakest ones first. Completely offline."
 version: 1.0.0+2
 
 environment:

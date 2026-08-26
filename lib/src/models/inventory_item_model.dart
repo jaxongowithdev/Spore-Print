@@ -1,4 +1,4 @@
-// A Mark — one memorised joint inside a rack.
+// A Cell — one memorised bee fact inside a hive.
 // `quantity` -> reps done, `condition` -> recall level,
 // `estimatedValue` -> mastery score 0-100, `purchaseDate` -> last drilled
 class InventoryItemModel {
@@ -7,7 +7,7 @@ class InventoryItemModel {
   final String name;
   final String category;
   final int quantity;
-  final String condition; // Rough, Fair, Tight, True, Slip
+  final String condition; // Drawn, Nectar, Capped, Cured, Rob
   final String? purchaseDate;
   final double? estimatedValue;
   final String? notes;
@@ -23,7 +23,7 @@ class InventoryItemModel {
     required this.name,
     required this.category,
     this.quantity = 1,
-    this.condition = 'Rough',
+    this.condition = 'Drawn',
     this.purchaseDate,
     this.estimatedValue,
     this.notes,
@@ -61,7 +61,7 @@ class InventoryItemModel {
       name: map['name'] as String,
       category: map['category'] as String,
       quantity: map['quantity'] as int? ?? 1,
-      condition: map['condition'] as String? ?? 'Rough',
+      condition: map['condition'] as String? ?? 'Drawn',
       purchaseDate: map['purchaseDate'] as String?,
       estimatedValue: map['estimatedValue'] as double?,
       notes: map['notes'] as String?,

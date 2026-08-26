@@ -25,7 +25,7 @@ class _UserScreenState extends State<UserScreen> {
 
   Future<void> _initializeApp() async {
     try {
-      debugPrint('Cedar Notch opening the shop…');
+      debugPrint('Hive Comb opening the yard…');
       await _storage.database;
       final prefs = await _storage.getPreferences();
       setState(() {
@@ -68,7 +68,7 @@ class _UserScreenState extends State<UserScreen> {
     }
 
     return MaterialApp(
-      title: 'Cedar Notch',
+      title: 'Hive Comb',
       debugShowCheckedModeBanner: false,
       theme: VisualTheme.lightTheme,
       darkTheme: VisualTheme.darkTheme,
@@ -106,15 +106,15 @@ class _BootScreen extends StatelessWidget {
               height: 88,
               decoration: BoxDecoration(
                 color: Colors.white.withValues(alpha: 0.16),
-                borderRadius: BorderRadius.circular(6),
+                borderRadius: BorderRadius.circular(28),
               ),
-              child: const Icon(Icons.carpenter_rounded, size: 44, color: Colors.white),
+              child: const Icon(Icons.emoji_nature_rounded, size: 44, color: Colors.white),
             ),
             const SizedBox(height: 22),
-            Text('Cedar Notch', style: VisualTheme.display(34, color: Colors.white)),
+            Text('Hive Comb', style: VisualTheme.display(34, color: Colors.white)),
             const SizedBox(height: 6),
             Text(
-              'Warming the irons…',
+              'Lighting the smoker…',
               style: VisualTheme.body(15, color: Colors.white.withValues(alpha: 0.8)),
             ),
           ],

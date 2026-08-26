@@ -52,10 +52,10 @@ class _ConfigViewState extends State<ConfigView> {
           XFile.fromData(
             Uint8List.fromList(utf8.encode(jsonString)),
             mimeType: 'application/json',
-            name: 'cedar_notch_${DateTime.now().millisecondsSinceEpoch}.json',
+            name: 'hive_comb_${DateTime.now().millisecondsSinceEpoch}.json',
           )
         ],
-        text: 'Cedar Notch backup',
+        text: 'Hive Comb backup',
       );
       if (mounted) {
         ScaffoldMessenger.of(context)
@@ -74,7 +74,7 @@ class _ConfigViewState extends State<ConfigView> {
       context: context,
       builder: (_) => AlertDialog(
         title: const Text('Restore from a backup?'),
-        content: const Text('Every rack and mark on this phone is replaced by the file you pick.'),
+        content: const Text('Every hive and cell on this phone is replaced by the file you pick.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
           FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Restore')),
@@ -110,9 +110,9 @@ class _ConfigViewState extends State<ConfigView> {
       body: SafeArea(
         bottom: false,
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(18, 6, 18, 28),
+          padding: const EdgeInsets.fromLTRB(18, 6, 18, 24),
           children: [
-            Text('Loft',
+            Text('Shed',
                 style: VisualTheme.display(32, color: VisualTheme.inkOf(context))),
             const SizedBox(height: 4),
             Text('Everything here stays on this phone.',
@@ -131,14 +131,14 @@ class _ConfigViewState extends State<ConfigView> {
                       color: Colors.white.withValues(alpha: 0.18),
                       borderRadius: BorderRadius.circular(20),
                     ),
-                    child: const Icon(Icons.carpenter_rounded, color: Colors.white, size: 30),
+                    child: const Icon(Icons.emoji_nature_rounded, color: Colors.white, size: 30),
                   ),
                   const SizedBox(width: 16),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Cedar Notch',
+                        Text('Hive Comb',
                             style: VisualTheme.display(24, color: Colors.white)),
                         const SizedBox(height: 3),
                         Text('Version 1.0.0 · offline',
@@ -158,7 +158,7 @@ class _ConfigViewState extends State<ConfigView> {
                 children: [
                   for (final e in const [
                     ('light', 'Daylight', Icons.light_mode_rounded),
-                    ('dark', 'Shop lamp', Icons.dark_mode_rounded),
+                    ('dark', 'Smoke hour', Icons.dark_mode_rounded),
                     ('system', 'Match my phone', Icons.smartphone_rounded),
                   ])
                     _Row(
@@ -188,7 +188,7 @@ class _ConfigViewState extends State<ConfigView> {
                     key: const ValueKey('backup_button'),
                     icon: Icons.ios_share_rounded,
                     label: 'Export a backup',
-                    sub: 'One JSON file with every rack and mark',
+                    sub: 'One JSON file with every hive and mark',
                     tint: VisualTheme.mint,
                     onTap: _export,
                   ),
@@ -204,18 +204,18 @@ class _ConfigViewState extends State<ConfigView> {
               ),
             ),
 
-            const SectionHead(title: 'How the plane works'),
+            const SectionHead(title: 'How the smoke works'),
             BentoTile(
               fill: VisualTheme.veilOf(context),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   for (final line in const [
-                    ('Rough', 'Just filed — never recalled cold.'),
-                    ('Fair', 'You got there, but it took a while.'),
-                    ('Tight', 'Recalled without help.'),
-                    ('True', 'Instant, twice, on different days.'),
-                    ('Slip', 'Missed it — back to the front of the queue.'),
+                    ('Drawn', 'Just filed — never recalled cold.'),
+                    ('Nectar', 'You got there, but it took a while.'),
+                    ('Capped', 'Recalled without help.'),
+                    ('Cured', 'Instant, twice, on different days.'),
+                    ('Rob', 'Missed it — back to the front of the queue.'),
                   ])
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 6),
@@ -251,7 +251,7 @@ class _ConfigViewState extends State<ConfigView> {
                           color: VisualTheme.inkOf(context), w: FontWeight.w700)),
                   const SizedBox(height: 6),
                   Text(
-                    'Racks, marks, pictures and plane history live in this app’s own storage. Camera and photo library are only used when you attach a picture to a mark.',
+                    'Hives, cells, pictures and smoke history live in this app’s own storage. Camera and photo library are only used when you attach a picture to a cell.',
                     style: VisualTheme.body(13.5, color: VisualTheme.mutedOf(context)),
                   ),
                 ],

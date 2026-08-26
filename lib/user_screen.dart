@@ -1,4 +1,4 @@
-/// Cedar Notch — offline memory-training shop for joinery.
+/// Hive Comb — offline memory-training yard for the apiary.
 library;
 
 export 'src/screens/user_screen.dart';
