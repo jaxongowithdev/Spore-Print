@@ -27,7 +27,7 @@ class _DrillViewState extends State<DrillView> with SingleTickerProviderStateMix
   int _deckCount = 0;
   int _weakCount = 0;
 
-  /// null = every net
+  /// null = every kiln
   int? _missionFilter;
   bool _starredOnly = false;
   int _length = 10;
@@ -35,7 +35,7 @@ class _DrillViewState extends State<DrillView> with SingleTickerProviderStateMix
   List<InventoryItemModel> _queue = [];
   int _cursor = 0;
   bool _flipped = false;
-  final Map<String, int> _tally = {'QRM': 0, 'Fade': 0, 'Copy': 0, 'Solid': 0};
+  final Map<String, int> _tally = {'Dunt': 0, 'Bone': 0, 'Bisque': 0, 'Gloss': 0};
 
   late final AnimationController _flipCtrl = AnimationController(
     vsync: this,
@@ -69,7 +69,7 @@ class _DrillViewState extends State<DrillView> with SingleTickerProviderStateMix
         _missions = missions;
         _counts = counts;
         _deckCount = starred.length;
-        _weakCount = weak.where((c) => c.condition != 'Solid').length;
+        _weakCount = weak.where((c) => c.condition != 'Gloss').length;
         _isLoading = false;
       });
     } catch (e) {
@@ -91,7 +91,7 @@ class _DrillViewState extends State<DrillView> with SingleTickerProviderStateMix
     if (pool.isEmpty) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('No calls match that selection yet.')),
+          const SnackBar(content: Text('No wares match that selection yet.')),
         );
       }
       return;
@@ -160,7 +160,7 @@ class _DrillViewState extends State<DrillView> with SingleTickerProviderStateMix
     return ListView(
       padding: const EdgeInsets.fromLTRB(18, 6, 18, 24),
       children: [
-        Text('The key',
+        Text('The fire',
             style: VisualTheme.display(32, color: VisualTheme.inkOf(context))),
         const SizedBox(height: 4),
         Text('Flip, answer out loud, then grade yourself honestly.',
@@ -169,10 +169,10 @@ class _DrillViewState extends State<DrillView> with SingleTickerProviderStateMix
 
         if (!hasCues)
           EmptyOrbit(
-            icon: Icons.graphic_eq_rounded,
+            icon: Icons.local_fire_department_rounded,
             tint: VisualTheme.flare,
-            title: 'Nothing to key yet',
-            body: 'File a few calls into a net and they queue up here automatically.',
+            title: 'Nothing to fire yet',
+            body: 'File a few wares into a kiln and they queue up here automatically.',
           )
         else ...[
           Row(
@@ -181,7 +181,7 @@ class _DrillViewState extends State<DrillView> with SingleTickerProviderStateMix
                 child: StatBento(
                   value: '$_weakCount',
                   label: 'Need work',
-                  caption: 'qrm + fade first',
+                  caption: 'dunt + bone first',
                   icon: Icons.trending_down_rounded,
                   tint: VisualTheme.rose,
                 ),
@@ -205,8 +205,8 @@ class _DrillViewState extends State<DrillView> with SingleTickerProviderStateMix
             child: Column(
               children: [
                 _SourceRow(
-                  label: 'Weakest calls',
-                  sub: 'QRM, then fade, then hash',
+                  label: 'Weakest wares',
+                  sub: 'Dunt, then bone, then leather',
                   icon: Icons.priority_high_rounded,
                   tint: VisualTheme.rose,
                   selected: !_starredOnly,
@@ -214,7 +214,7 @@ class _DrillViewState extends State<DrillView> with SingleTickerProviderStateMix
                 ),
                 _SourceRow(
                   label: 'Starred queue only',
-                  sub: '$_deckCount call${_deckCount == 1 ? '' : 's'} you marked',
+                  sub: '$_deckCount ware${_deckCount == 1 ? '' : 's'} you marked',
                   icon: Icons.star_rounded,
                   tint: VisualTheme.sun,
                   selected: _starredOnly,
@@ -224,13 +224,13 @@ class _DrillViewState extends State<DrillView> with SingleTickerProviderStateMix
             ),
           ),
 
-          const SectionHead(title: 'Narrow to a net'),
+          const SectionHead(title: 'Narrow to a kiln'),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
               _FilterChip(
-                label: 'All nets',
+                label: 'All kilns',
                 selected: _missionFilter == null,
                 tint: VisualTheme.nova,
                 onTap: () => setState(() => _missionFilter = null),
@@ -268,7 +268,7 @@ class _DrillViewState extends State<DrillView> with SingleTickerProviderStateMix
               backgroundColor: VisualTheme.flare,
               minimumSize: const Size.fromHeight(58),
             ),
-            child: const Text('Start the key'),
+            child: const Text('Start the fire'),
           ),
         ],
       ],
@@ -343,10 +343,10 @@ class _DrillViewState extends State<DrillView> with SingleTickerProviderStateMix
                     Row(
                       children: [
                         for (final g in const [
-                          ('QRM', 'Missed'),
-                          ('Fade', 'Slack'),
-                          ('Copy', 'Got it'),
-                          ('Solid', 'Solid'),
+                          ('Dunt', 'Missed'),
+                          ('Bone', 'Slack'),
+                          ('Bisque', 'Got it'),
+                          ('Gloss', 'Gloss'),
                         ]) ...[
                           Expanded(
                             child: _GradeButton(
@@ -355,7 +355,7 @@ class _DrillViewState extends State<DrillView> with SingleTickerProviderStateMix
                               onTap: () => _grade(g.$1),
                             ),
                           ),
-                          if (g.$1 != 'Solid') const SizedBox(width: 8),
+                          if (g.$1 != 'Gloss') const SizedBox(width: 8),
                         ],
                       ],
                     ),
@@ -414,7 +414,7 @@ class _DrillViewState extends State<DrillView> with SingleTickerProviderStateMix
             TinyPill(label: 'THE ANCHOR', color: accent),
             const SizedBox(height: 18),
             Text(
-              note.isEmpty ? 'No anchor written for this call yet.' : note,
+              note.isEmpty ? 'No anchor written for this ware yet.' : note,
               style: VisualTheme.heading(22,
                   color: VisualTheme.inkOf(context), w: FontWeight.w600),
             ),
@@ -436,7 +436,7 @@ class _DrillViewState extends State<DrillView> with SingleTickerProviderStateMix
                     MaterialPageRoute(builder: (_) => ItemDetailView(itemId: cue.id!)));
               },
               icon: const Icon(Icons.open_in_new_rounded, size: 17),
-              label: const Text('Open the call'),
+              label: const Text('Open the ware'),
             ),
           ],
         ),
@@ -449,8 +449,8 @@ class _DrillViewState extends State<DrillView> with SingleTickerProviderStateMix
   // ------------------------------------------------------------------
   Widget _buildSummary() {
     final done = _queue.length;
-    final locked = _tally['Solid'] ?? 0;
-    final steady = _tally['Copy'] ?? 0;
+    final locked = _tally['Gloss'] ?? 0;
+    final steady = _tally['Bisque'] ?? 0;
     final score = done == 0 ? 0.0 : (locked + steady * 0.6) / done;
 
     return ListView(
@@ -475,18 +475,18 @@ class _DrillViewState extends State<DrillView> with SingleTickerProviderStateMix
           ),
         ),
         const SizedBox(height: 24),
-        Text('Key complete',
+        Text('Fire complete',
             textAlign: TextAlign.center,
             style: VisualTheme.display(28, color: VisualTheme.inkOf(context))),
         const SizedBox(height: 6),
-        Text('$done call${done == 1 ? '' : 's'} graded and saved.',
+        Text('$done ware${done == 1 ? '' : 's'} graded and saved.',
             textAlign: TextAlign.center,
             style: VisualTheme.body(14.5, color: VisualTheme.mutedOf(context))),
         const SectionHead(title: 'How it landed'),
         BentoTile(
           child: Column(
             children: [
-              for (final entry in const ['Solid', 'Copy', 'Fade', 'QRM'])
+              for (final entry in const ['Gloss', 'Bisque', 'Bone', 'Dunt'])
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 7),
                   child: Row(
@@ -525,7 +525,7 @@ class _DrillViewState extends State<DrillView> with SingleTickerProviderStateMix
             backgroundColor: VisualTheme.flare,
             minimumSize: const Size.fromHeight(56),
           ),
-          child: const Text('Back to the key'),
+          child: const Text('Back to the fire'),
         ),
         const SizedBox(height: 10),
         OutlinedButton(
@@ -665,7 +665,7 @@ class _LengthBox extends StatelessWidget {
             Text('$n',
                 style: VisualTheme.display(22,
                     color: selected ? Colors.white : VisualTheme.inkOf(context))),
-            Text('calls',
+            Text('wares',
                 style: VisualTheme.tag(10,
                     color: selected
                         ? Colors.white.withValues(alpha: 0.8)

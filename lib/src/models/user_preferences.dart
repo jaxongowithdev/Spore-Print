@@ -1,16 +1,16 @@
-// Skip Morse — local preferences
+// Kiln Slip — local preferences
 class UserPreferences {
   final String theme; // 'light', 'dark', 'system'
   final String language; // 'en', 'vi', etc.
-  final String capacityUnit; // label for a net slot
-  final String defaultBoxPrefix; // net code prefix
+  final String capacityUnit; // label for a kiln slot
+  final String defaultBoxPrefix; // kiln code prefix
   final bool showOnboarding;
 
   UserPreferences({
     this.theme = 'system',
     this.language = 'en',
-    this.capacityUnit = 'calls',
-    this.defaultBoxPrefix = 'SKP',
+    this.capacityUnit = 'wares',
+    this.defaultBoxPrefix = 'KLN',
     this.showOnboarding = true,
   });
 
@@ -28,8 +28,8 @@ class UserPreferences {
     return UserPreferences(
       theme: map['theme'] as String? ?? 'system',
       language: map['language'] as String? ?? 'en',
-      capacityUnit: map['capacityUnit'] as String? ?? 'calls',
-      defaultBoxPrefix: map['defaultBoxPrefix'] as String? ?? 'SKP',
+      capacityUnit: map['capacityUnit'] as String? ?? 'wares',
+      defaultBoxPrefix: map['defaultBoxPrefix'] as String? ?? 'KLN',
       showOnboarding: (map['showOnboarding'] as int? ?? 1) == 1,
     );
   }

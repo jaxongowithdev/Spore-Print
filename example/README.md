@@ -1,4 +1,4 @@
-# Skip Morse — example app
+# Kiln Slip — example app
 
 Run the Flutter host:
 

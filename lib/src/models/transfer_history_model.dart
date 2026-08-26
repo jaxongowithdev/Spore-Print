@@ -1,4 +1,4 @@
-// Reassign log — a call moving from one net to another
+// Reassign log — a ware moving from one kiln to another
 class TransferHistoryModel {
   final int? id;
   final int itemId;

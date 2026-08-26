@@ -51,7 +51,7 @@ class _ContainerListViewState extends State<ContainerListView> {
         _isLoading = false;
       });
     } catch (e) {
-      debugPrint('Error loading nets: $e');
+      debugPrint('Error loading kilns: $e');
       if (mounted) setState(() => _isLoading = false);
     }
   }
@@ -91,7 +91,7 @@ class _ContainerListViewState extends State<ContainerListView> {
                             Row(
                               children: [
                                 Expanded(
-                                  child: Text('Nets',
+                                  child: Text('Kilns',
                                       style: VisualTheme.display(32,
                                           color: VisualTheme.inkOf(context))),
                                 ),
@@ -109,7 +109,7 @@ class _ContainerListViewState extends State<ContainerListView> {
                                 ),
                               ],
                             ),
-                            Text('Each net is one themed set of calls.',
+                            Text('Each kiln is one themed set of wares.',
                                 style: VisualTheme.body(14,
                                     color: VisualTheme.mutedOf(context))),
                             const SizedBox(height: 16),
@@ -167,12 +167,12 @@ class _ContainerListViewState extends State<ContainerListView> {
                       SliverFillRemaining(
                         hasScrollBody: false,
                         child: EmptyOrbit(
-                          icon: Icons.hub_rounded,
+                          icon: Icons.meeting_room_rounded,
                           tint: VisualTheme.sky,
-                          title: 'No nets here',
+                          title: 'No kilns here',
                           body:
-                              'A net holds one topic — CW, antennas, rules.',
-                          actionLabel: 'Open a net',
+                              'A kiln holds one topic — form, firing, defects.',
+                          actionLabel: 'Open a kiln',
                           onAction: () async {
                             final r = await Navigator.push(context,
                                 MaterialPageRoute(builder: (_) => const ContainerFormView()));
@@ -221,7 +221,7 @@ class _ContainerListViewState extends State<ContainerListView> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         key: const ValueKey('fab_add_container'),
-        heroTag: 'fab_nets',
+        heroTag: 'fab_kilns',
         onPressed: () async {
           final r = await Navigator.push(
               context, MaterialPageRoute(builder: (_) => const ContainerFormView()));

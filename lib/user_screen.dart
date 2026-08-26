@@ -1,4 +1,4 @@
-/// Skip Morse — offline memory-training shack for ham radio.
+/// Kiln Slip — offline memory-training studio for clay.
 library;
 
 export 'src/screens/user_screen.dart';

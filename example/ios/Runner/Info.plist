@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Skip Morse</string>
+	<string>Kiln Slip</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -15,7 +15,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>Skip Morse</string>
+	<string>Kiln Slip</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -34,9 +34,9 @@
 		<false/>
 	</dict>
 	<key>NSCameraUsageDescription</key>
-	<string>Skip Morse uses your camera so you can photograph a radio, antenna or logbook page and attach it to a memory call.</string>
+	<string>Kiln Slip uses your camera so you can photograph a pot, tool or kiln shelf and attach it to a memory ware.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Skip Morse uses your photo library so you can attach a saved picture to a memory call.</string>
+	<string>Kiln Slip uses your photo library so you can attach a saved picture to a memory ware.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

@@ -20,31 +20,31 @@ class _WelcomeViewState extends State<WelcomeView> {
 
   static const _pages = [
     (
-      'Skip Morse',
-      'A memory-training shack for ham radio. Nets hold the topic, calls hold the picture that makes a QSO stick.',
-      Icons.cell_tower_rounded,
+      'Kiln Slip',
+      'A memory-training studio for clay. Kilns hold the topic, wares hold the picture that makes a pot stick.',
+      Icons.brush_rounded,
       VisualTheme.nova,
     ),
     (
-      'Nets',
-      'One net per topic — CW, antennas, rules. Set a target and fill it with calls.',
-      Icons.hub_rounded,
+      'Kilns',
+      'One kiln per topic — form, firing, defects. Set a target and fill it with wares.',
+      Icons.meeting_room_rounded,
       VisualTheme.sky,
     ),
     (
-      'Calls and anchors',
+      'Wares and anchors',
       'The front is what you get asked. The anchor is the odd picture that answers it. Add a photo if it helps.',
       Icons.edit_rounded,
       VisualTheme.flare,
     ),
     (
-      'Key, then grade',
-      'The key queues your weakest calls first. Flip, say the answer out loud, and grade yourself honestly.',
-      Icons.graphic_eq_rounded,
+      'Fire, then grade',
+      'The fire queues your weakest wares first. Flip, say the answer out loud, and grade yourself honestly.',
+      Icons.local_fire_department_rounded,
       VisualTheme.rose,
     ),
     (
-      'Stays in the cabinet',
+      'Stays in the cupboard',
       'No account, no signal, no tracking. Everything lives on this phone and exports as one file whenever you want.',
       Icons.lock_rounded,
       VisualTheme.plum,
@@ -69,22 +69,22 @@ class _WelcomeViewState extends State<WelcomeView> {
 
   Future<void> _seedStarterPack(StorageManager storage) async {
     final missionId = await storage.createContainer(ContainerModel(
-      name: 'Shack regulars',
-      code: 'SKP-01',
-      room: 'CW',
-      shelf: 'Tune',
+      name: 'Studio regulars',
+      code: 'KLN-01',
+      room: 'Form',
+      shelf: 'Throw',
       capacity: 8,
     ));
 
     const seeds = [
-      ('Three long tones that mean the letter O', 'O — dah dah dah, a long open mouth.', 'Sound'),
-      ('Where you are sitting, in three letters', 'QTH — your station’s address on the air.', 'Acronym'),
-      ('Best regards, in two digits', '73 — a handshake you send instead of saying goodbye.', 'Number'),
-      ('Noise that sits on top of the signal', 'QRM — someone else talking on your frequency.', 'Story'),
-      ('Running the radio on a whisper of power', 'QRP — five watts, a candle instead of a floodlight.', 'Image'),
-      ('Three numbers that grade a contact', 'RST — readability, strength, tone, said in order.', 'Chunk'),
-      ('Transmit on one frequency, listen on another', 'Split — you shout from the balcony, they answer from the street.', 'Story'),
-      ('A crowd all calling the same station', 'Pileup — a flock of birds on one wire.', 'Image'),
+      ('A wall that goes straight up from the wheel', 'Cylinder — a chimney of clay, even thickness all the way.', 'Image'),
+      ('A curve that holds soup', 'Bowl — a nest opened by the ribs of your fingers.', 'Story'),
+      ('A cylinder with a place for tea', 'Mug — a cylinder that learned to be held.', 'Sketch'),
+      ('A pulled strap of clay on the side', 'Handle — a ribbon stretched until it wants to spring back.', 'Image'),
+      ('A disc that sits on a pot', 'Lid — a hat with a flange so it does not slide off.', 'Story'),
+      ('A ring the pot stands on', 'Foot — a little wall that lifts the belly off the table.', 'Sketch'),
+      ('A tube that pours', 'Spout — a beak pinched from the rim.', 'Image'),
+      ('A snake of clay stacked in rings', 'Coil — sausages of clay, each one a new storey.', 'Number'),
     ];
 
     for (final s in seeds) {
@@ -93,10 +93,10 @@ class _WelcomeViewState extends State<WelcomeView> {
         name: s.$1,
         category: s.$3,
         notes: s.$2,
-        condition: 'Hash',
+        condition: 'Leather',
         quantity: 0,
-        keywords: 'cw, starter',
-        estimatedValue: VisualTheme.recallStrength('Hash') * 100,
+        keywords: 'form, starter',
+        estimatedValue: VisualTheme.recallStrength('Leather') * 100,
       ));
     }
   }
@@ -138,13 +138,13 @@ class _WelcomeViewState extends State<WelcomeView> {
                         children: [
                           const Spacer(),
                           Container(
-                            width: 96,
-                            height: 96,
+                            width: 108,
+                            height: 78,
                             decoration: BoxDecoration(
                               color: p.$4,
-                              shape: BoxShape.circle,
+                              borderRadius: BorderRadius.circular(VisualTheme.rXL),
                             ),
-                            child: Icon(p.$3, size: 44, color: const Color(0xFF0A100E)),
+                            child: Icon(p.$3, size: 44, color: Colors.white),
                           ),
                           const SizedBox(height: 32),
                           Text('PAGE ${i + 1} OF ${_pages.length}',
@@ -169,13 +169,13 @@ class _WelcomeViewState extends State<WelcomeView> {
                       AnimatedContainer(
                         duration: const Duration(milliseconds: 220),
                         margin: const EdgeInsets.only(right: 6),
-                        width: i == _page ? 18 : 6,
-                        height: 6,
+                        width: i == _page ? 22 : 8,
+                        height: 8,
                         decoration: BoxDecoration(
                           color: i == _page
                               ? _pages[_page].$4
                               : VisualTheme.mutedOf(context).withValues(alpha: 0.3),
-                          borderRadius: BorderRadius.circular(1),
+                          borderRadius: BorderRadius.circular(99),
                         ),
                       ),
                   ],
@@ -196,7 +196,7 @@ class _WelcomeViewState extends State<WelcomeView> {
                             child: CircularProgressIndicator(
                                 strokeWidth: 2.4, color: Colors.white),
                           )
-                        : const Text('Start with the shack pack'),
+                        : const Text('Start with the studio pack'),
                   ),
                   const SizedBox(height: 10),
                   OutlinedButton(

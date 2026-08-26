@@ -4,51 +4,51 @@ import 'package:user_screen/src/models/inventory_item_model.dart';
 import 'package:user_screen/src/models/user_preferences.dart';
 
 void main() {
-  test('net survives a map round trip', () {
-    final net = ContainerModel(
+  test('kiln survives a map round trip', () {
+    final kiln = ContainerModel(
       id: 3,
-      name: 'Shack regulars',
-      code: 'SKP-01',
-      room: 'CW',
-      shelf: 'Tune',
+      name: 'Studio regulars',
+      code: 'KLN-01',
+      room: 'Form',
+      shelf: 'Throw',
       capacity: 8,
     );
-    final back = ContainerModel.fromMap(net.toMap());
-    expect(back.name, net.name);
-    expect(back.code, net.code);
-    expect(back.room, net.room);
+    final back = ContainerModel.fromMap(kiln.toMap());
+    expect(back.name, kiln.name);
+    expect(back.code, kiln.code);
+    expect(back.room, kiln.room);
     expect(back.capacity, 8);
   });
 
-  test('call defaults to Hash and survives a map round trip', () {
-    final call = InventoryItemModel(
+  test('ware defaults to Leather and survives a map round trip', () {
+    final ware = InventoryItemModel(
       id: 9,
       containerId: 3,
-      name: 'Three long tones that mean the letter O',
-      category: 'Sound',
-      notes: 'O — dah dah dah, a long open mouth.',
+      name: 'A wall that goes straight up from the wheel',
+      category: 'Image',
+      notes: 'Cylinder — a chimney of clay, even thickness all the way.',
     );
-    expect(call.condition, 'Hash');
+    expect(ware.condition, 'Leather');
 
-    final back = InventoryItemModel.fromMap(call.toMap());
-    expect(back.name, call.name);
-    expect(back.category, 'Sound');
-    expect(back.condition, 'Hash');
+    final back = InventoryItemModel.fromMap(ware.toMap());
+    expect(back.name, ware.name);
+    expect(back.category, 'Image');
+    expect(back.condition, 'Leather');
     expect(back.isFavorite, isFalse);
   });
 
   test('copyWith bumps reps without losing the rest', () {
-    final call = InventoryItemModel(containerId: 1, name: 'x', category: 'Sketch');
-    final drilled = call.copyWith(quantity: call.quantity + 1, condition: 'Solid');
-    expect(drilled.quantity, call.quantity + 1);
-    expect(drilled.condition, 'Solid');
+    final ware = InventoryItemModel(containerId: 1, name: 'x', category: 'Sketch');
+    final drilled = ware.copyWith(quantity: ware.quantity + 1, condition: 'Gloss');
+    expect(drilled.quantity, ware.quantity + 1);
+    expect(drilled.condition, 'Gloss');
     expect(drilled.name, 'x');
   });
 
-  test('preferences default to the net prefix', () {
+  test('preferences default to the kiln prefix', () {
     final prefs = UserPreferences();
-    expect(prefs.defaultBoxPrefix, 'SKP');
-    expect(prefs.capacityUnit, 'calls');
+    expect(prefs.defaultBoxPrefix, 'KLN');
+    expect(prefs.capacityUnit, 'wares');
     expect(prefs.showOnboarding, isTrue);
     expect(UserPreferences.fromMap(prefs.toMap()).theme, 'system');
   });

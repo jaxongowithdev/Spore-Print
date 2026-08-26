@@ -1,9 +1,9 @@
-# Skip Morse — feature set
+# Kiln Slip — feature set
 
-- Nets with track, stage, code and target call count
-- Calls with front, anchor, type, tags, optional photo and starred queue
-- Key: weakest-first or starred-only, flip calls, self-grade, run score
-- Meter: recall spread, by track, by call type, total reps
+- Kilns with track, stage, code and target ware count
+- Wares with front, anchor, type, tags, optional photo and starred queue
+- Fire: weakest-first or starred-only, flip wares, self-grade, run score
+- Glaze: recall spread, by track, by ware type, total reps
 - Move log for reassigns
 - Search, JSON export/restore, light/dark appearance
 - Fully offline

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../utils/visual_theme.dart';
 
 // =====================================================================
-//  Background — panel cream + CRT scanlines + dial ticks
+//  Background — grog clay + glaze drips
 // =====================================================================
 
 class StarDust extends StatelessWidget {
@@ -15,16 +15,16 @@ class StarDust extends StatelessWidget {
     final dark = Theme.of(context).brightness == Brightness.dark;
     return Stack(
       children: [
-        Positioned.fill(child: CustomPaint(painter: _ScanPainter(dark: dark))),
+        Positioned.fill(child: CustomPaint(painter: _GrogPainter(dark: dark))),
         child,
       ],
     );
   }
 }
 
-class _ScanPainter extends CustomPainter {
+class _GrogPainter extends CustomPainter {
   final bool dark;
-  _ScanPainter({required this.dark});
+  _GrogPainter({required this.dark});
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -33,34 +33,37 @@ class _ScanPainter extends CustomPainter {
       Paint()..color = dark ? VisualTheme.night : VisualTheme.canvas,
     );
 
-    final scan = Paint()
+    final speckle = Paint()
       ..color = dark
-          ? VisualTheme.nova.withValues(alpha: 0.07)
-          : VisualTheme.flare.withValues(alpha: 0.06)
-      ..strokeWidth = 1;
-    for (var y = 0.0; y < size.height; y += 5) {
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), scan);
+          ? VisualTheme.nova.withValues(alpha: 0.10)
+          : VisualTheme.plum.withValues(alpha: 0.08);
+    final rng = Random(11);
+    for (var i = 0; i < 90; i++) {
+      final x = rng.nextDouble() * size.width;
+      final y = rng.nextDouble() * size.height;
+      canvas.drawCircle(Offset(x, y), rng.nextDouble() * 1.6 + 0.4, speckle);
     }
 
-    final tick = Paint()
-      ..color = VisualTheme.nova.withValues(alpha: dark ? 0.12 : 0.10)
+    final drip = Paint()
+      ..color = VisualTheme.mint.withValues(alpha: dark ? 0.16 : 0.18)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.2;
-    final c = Offset(size.width - 36, 48);
-    for (var r = 18.0; r <= 54; r += 12) {
-      canvas.drawCircle(c, r, tick);
+      ..strokeWidth = 2.2
+      ..strokeCap = StrokeCap.round;
+    for (final x in [28.0, 86.0, size.width - 52, size.width * 0.42]) {
+      final path = Path()
+        ..moveTo(x, 0)
+        ..quadraticBezierTo(x + 6, 28, x + 2, 56)
+        ..quadraticBezierTo(x - 4, 78, x + 1, 96);
+      canvas.drawPath(path, drip);
     }
-
-    final wash = Paint()..color = VisualTheme.flare.withValues(alpha: dark ? 0.22 : 0.08);
-    canvas.drawRect(Rect.fromLTWH(0, 0, size.width, 8), wash);
   }
 
   @override
-  bool shouldRepaint(covariant _ScanPainter old) => old.dark != dark;
+  bool shouldRepaint(covariant _GrogPainter old) => old.dark != dark;
 }
 
 // =====================================================================
-//  Bottom navigation — flush radio faceplate
+//  Bottom navigation — floating kiln shelf
 // =====================================================================
 
 class OrbitDock extends StatelessWidget {
@@ -68,13 +71,13 @@ class OrbitDock extends StatelessWidget {
   final ValueChanged<int> onSelect;
   const OrbitDock({super.key, required this.index, required this.onSelect});
 
-  static const _labels = ['Shack', 'Nets', 'Key', 'Meter', 'Cabinet'];
+  static const _labels = ['Studio', 'Kilns', 'Fire', 'Glaze', 'Cupboard'];
   static const _icons = [
-    Icons.cell_tower_rounded,
-    Icons.hub_rounded,
-    Icons.graphic_eq_rounded,
-    Icons.speed_rounded,
-    Icons.speaker_rounded,
+    Icons.brush_rounded,
+    Icons.meeting_room_rounded,
+    Icons.local_fire_department_rounded,
+    Icons.opacity_rounded,
+    Icons.kitchen_rounded,
   ];
   static const _tints = [
     VisualTheme.nova,
@@ -87,26 +90,32 @@ class OrbitDock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
-    return Material(
-      color: dark ? VisualTheme.nightSurface : VisualTheme.flare,
-      child: SafeArea(
-        top: false,
-        child: SizedBox(
-          height: 64,
-          child: Row(
-            children: [
-              for (var i = 0; i < 5; i++)
-                Expanded(
-                  child: _DockItem(
-                    icon: _icons[i],
-                    label: _labels[i],
-                    tint: _tints[i],
-                    active: i == index,
-                    onTap: () => onSelect(i),
-                    onPanel: !dark,
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(14, 0, 14, 10),
+      child: Material(
+        color: dark ? VisualTheme.nightSurface : VisualTheme.plum,
+        elevation: 8,
+        shadowColor: VisualTheme.plum.withValues(alpha: 0.35),
+        borderRadius: BorderRadius.circular(22),
+        child: SafeArea(
+          top: false,
+          child: SizedBox(
+            height: 68,
+            child: Row(
+              children: [
+                for (var i = 0; i < 5; i++)
+                  Expanded(
+                    child: _DockItem(
+                      icon: _icons[i],
+                      label: _labels[i],
+                      tint: _tints[i],
+                      active: i == index,
+                      onTap: () => onSelect(i),
+                      onClay: !dark,
+                    ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -120,20 +129,20 @@ class _DockItem extends StatelessWidget {
   final Color tint;
   final bool active;
   final VoidCallback onTap;
-  final bool onPanel;
+  final bool onClay;
   const _DockItem({
     required this.icon,
     required this.label,
     required this.tint,
     required this.active,
     required this.onTap,
-    required this.onPanel,
+    required this.onClay,
   });
 
   @override
   Widget build(BuildContext context) {
-    final idle = onPanel ? Colors.white.withValues(alpha: 0.48) : VisualTheme.nightInk.withValues(alpha: 0.42);
-    final lit = onPanel ? VisualTheme.nova : tint;
+    final idle = onClay ? Colors.white.withValues(alpha: 0.52) : VisualTheme.nightInk.withValues(alpha: 0.42);
+    final lit = onClay ? VisualTheme.sun : tint;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
@@ -147,16 +156,20 @@ class _DockItem extends StatelessWidget {
             maxLines: 1,
             style: VisualTheme.tag(9, color: active ? lit : idle, w: FontWeight.w700),
           ),
-          const SizedBox(height: 5),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(width: active ? 4 : 0, height: 3, color: active ? lit : Colors.transparent),
-              const SizedBox(width: 3),
-              Container(width: active ? 10 : 0, height: 3, color: active ? lit : Colors.transparent),
-              const SizedBox(width: 3),
-              Container(width: active ? 4 : 0, height: 3, color: active ? lit : Colors.transparent),
-            ],
+          const SizedBox(height: 4),
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            width: active ? 8 : 0,
+            height: active ? 10 : 0,
+            decoration: BoxDecoration(
+              color: active ? lit : Colors.transparent,
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(6),
+                topRight: Radius.circular(6),
+                bottomLeft: Radius.circular(8),
+                bottomRight: Radius.circular(8),
+              ),
+            ),
           ),
         ],
       ),
@@ -188,7 +201,7 @@ class SectionHead extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Icon(Icons.cell_tower_rounded, size: 15, color: VisualTheme.nova),
+          Icon(Icons.brush_rounded, size: 15, color: VisualTheme.nova),
           const SizedBox(width: 8),
           Expanded(
             child: Text(title,
@@ -231,7 +244,7 @@ class TinyPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: icon == null ? 8 : 6, vertical: 3),
+      padding: EdgeInsets.symmetric(horizontal: icon == null ? 10 : 8, vertical: 4),
       decoration: BoxDecoration(
         color: solid ? color : color.withValues(alpha: 0.14),
         borderRadius: BorderRadius.circular(VisualTheme.rS),
@@ -258,7 +271,7 @@ class TinyPill extends StatelessWidget {
 }
 
 // =====================================================================
-//  Chassis tile — phosphor hairline on top
+//  Ware tile — kiln-box sides + terracotta foot-ring
 // =====================================================================
 
 class BentoTile extends StatelessWidget {
@@ -279,19 +292,35 @@ class BentoTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
-    final body = Container(
-      padding: padding,
-      decoration: BoxDecoration(
-        color: fill ?? VisualTheme.surfaceOf(context),
-        borderRadius: BorderRadius.circular(radius),
-        boxShadow: fill == null ? VisualTheme.softShadow(dark) : null,
-        border: fill == null
-            ? Border(
-                top: BorderSide(color: VisualTheme.nova.withValues(alpha: dark ? 0.7 : 1), width: 3),
-              )
-            : null,
+    final body = ClipRRect(
+      borderRadius: BorderRadius.circular(radius),
+      child: Stack(
+        children: [
+          Container(
+            padding: padding.add(
+              fill == null ? const EdgeInsets.only(bottom: 5) : EdgeInsets.zero,
+            ),
+            decoration: BoxDecoration(
+              color: fill ?? VisualTheme.surfaceOf(context),
+              boxShadow: fill == null ? VisualTheme.softShadow(dark) : null,
+              border: fill == null
+                  ? Border.all(
+                      color: VisualTheme.mint.withValues(alpha: dark ? 0.45 : 0.7),
+                      width: 1.6,
+                    )
+                  : null,
+            ),
+            child: child,
+          ),
+          if (fill == null)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: Container(height: 5, color: VisualTheme.nova),
+            ),
+        ],
       ),
-      child: child,
     );
     if (onTap == null) return body;
     return InkWell(
@@ -302,7 +331,7 @@ class BentoTile extends StatelessWidget {
   }
 }
 
-/// A stat chassis: circular stamp, then number, then label.
+/// A stat ware: kiln-brick stamp, then number, then label.
 class StatBento extends StatelessWidget {
   final String value;
   final String label;
@@ -330,11 +359,11 @@ class StatBento extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            width: 32,
-            height: 32,
+            width: 30,
+            height: 36,
             decoration: BoxDecoration(
-              color: tint.withValues(alpha: 0.15),
-              shape: BoxShape.circle,
+              color: tint.withValues(alpha: 0.16),
+              borderRadius: BorderRadius.circular(8),
             ),
             child: Icon(icon, size: 16, color: tint),
           ),
@@ -364,7 +393,7 @@ class StatBento extends StatelessWidget {
 }
 
 // =====================================================================
-//  S-meter gauge + meter bar
+//  Kiln-arch gauge + meter bar
 // =====================================================================
 
 class RingGauge extends StatelessWidget {
@@ -389,11 +418,11 @@ class RingGauge extends StatelessWidget {
       width: size,
       height: size,
       child: CustomPaint(
-        painter: _MeterPainter(
+        painter: _ArchPainter(
           value: value.clamp(0.0, 1.0),
           color: color,
           stroke: stroke,
-          track: dark ? const Color(0x33FFFFFF) : const Color(0x33243656),
+          track: dark ? const Color(0x33FFFFFF) : const Color(0x33C45C32),
         ),
         child: center == null ? null : Center(child: center),
       ),
@@ -401,20 +430,23 @@ class RingGauge extends StatelessWidget {
   }
 }
 
-class _MeterPainter extends CustomPainter {
+class _ArchPainter extends CustomPainter {
   final double value;
   final Color color;
   final Color track;
   final double stroke;
-  _MeterPainter({required this.value, required this.color, required this.track, required this.stroke});
+  _ArchPainter({required this.value, required this.color, required this.track, required this.stroke});
 
   @override
   void paint(Canvas canvas, Size size) {
-    final c = Offset(size.width / 2, size.height / 2);
-    final r = (min(size.width, size.height) - stroke) / 2;
-    final rect = Rect.fromCircle(center: c, radius: r);
-    const start = -pi * 0.75;
-    const sweep = pi * 1.5;
+    final rect = Rect.fromLTWH(
+      stroke / 2,
+      stroke / 2 + size.height * 0.08,
+      size.width - stroke,
+      size.height * 1.15,
+    );
+    const start = pi;
+    const sweep = pi;
 
     final base = Paint()
       ..color = track
@@ -433,7 +465,7 @@ class _MeterPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _MeterPainter old) =>
+  bool shouldRepaint(covariant _ArchPainter old) =>
       old.value != value || old.color != color || old.track != track;
 }
 
@@ -451,7 +483,7 @@ class MeterBar extends StatelessWidget {
       child: LinearProgressIndicator(
         value: value.clamp(0.0, 1.0),
         minHeight: height,
-        backgroundColor: dark ? const Color(0x33FFFFFF) : const Color(0x33243656),
+        backgroundColor: dark ? const Color(0x33FFFFFF) : const Color(0x33C45C32),
         valueColor: AlwaysStoppedAnimation(color),
       ),
     );
@@ -459,7 +491,7 @@ class MeterBar extends StatelessWidget {
 }
 
 // =====================================================================
-//  Call row and Net tile
+//  Ware row and Kiln tile
 // =====================================================================
 
 class CueTile extends StatelessWidget {
@@ -489,70 +521,79 @@ class CueTile extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(VisualTheme.rL),
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(12, 12, 10, 12),
-          decoration: BoxDecoration(
-            color: VisualTheme.surfaceOf(context),
-            borderRadius: BorderRadius.circular(VisualTheme.rL),
-            boxShadow: VisualTheme.softShadow(dark),
-            border: Border(
-              top: BorderSide(color: accent, width: 3),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(VisualTheme.rL),
+          child: Container(
+            decoration: BoxDecoration(
+              color: VisualTheme.surfaceOf(context),
+              boxShadow: VisualTheme.softShadow(dark),
+              border: Border.all(color: VisualTheme.mint.withValues(alpha: 0.55), width: 1.6),
             ),
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 38,
-                height: 38,
-                decoration: BoxDecoration(
-                  color: accent.withValues(alpha: 0.15),
-                  shape: BoxShape.circle,
-                ),
-                child: Center(
-                  child: Text(
-                    kind.isEmpty ? '?' : kind.characters.first.toUpperCase(),
-                    style: VisualTheme.display(18, color: accent),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 12, 10, 12),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 32,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: accent.withValues(alpha: 0.16),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Center(
+                          child: Text(
+                            kind.isEmpty ? '?' : kind.characters.first.toUpperCase(),
+                            style: VisualTheme.display(18, color: accent),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(title,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: VisualTheme.heading(16,
+                                    color: VisualTheme.inkOf(context), w: FontWeight.w700)),
+                            const SizedBox(height: 3),
+                            Text(meta,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: VisualTheme.body(12.5, color: VisualTheme.mutedOf(context))),
+                            if (recall != null) ...[
+                              const SizedBox(height: 8),
+                              Row(
+                                children: [
+                                  TinyPill(
+                                      label: recall!,
+                                      color: VisualTheme.getConditionColor(recall!)),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: MeterBar(
+                                      value: VisualTheme.recallStrength(recall!),
+                                      color: VisualTheme.getConditionColor(recall!),
+                                      height: 4,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                      if (trailing != null) trailing!,
+                    ],
                   ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: VisualTheme.heading(16,
-                            color: VisualTheme.inkOf(context), w: FontWeight.w700)),
-                    const SizedBox(height: 3),
-                    Text(meta,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: VisualTheme.body(12.5, color: VisualTheme.mutedOf(context))),
-                    if (recall != null) ...[
-                      const SizedBox(height: 8),
-                      Row(
-                        children: [
-                          TinyPill(
-                              label: recall!,
-                              color: VisualTheme.getConditionColor(recall!)),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: MeterBar(
-                              value: VisualTheme.recallStrength(recall!),
-                              color: VisualTheme.getConditionColor(recall!),
-                              height: 4,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-              if (trailing != null) trailing!,
-            ],
+                Container(height: 4, color: accent),
+              ],
+            ),
           ),
         ),
       ),
@@ -604,7 +645,7 @@ class MissionTile extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: VisualTheme.heading(15, color: VisualTheme.inkOf(context), w: FontWeight.w700)),
           const SizedBox(height: 4),
-          Text('$track · $filled/$target calls',
+          Text('$track · $filled/$target wares',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: VisualTheme.body(12, color: VisualTheme.mutedOf(context))),
@@ -643,13 +684,15 @@ class EmptyOrbit extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            SizedBox(
-              width: 72,
-              height: 72,
-              child: CustomPaint(
-                painter: _RingsPainter(color: tint),
-                child: Icon(icon, size: 28, color: tint),
+            Container(
+              width: 78,
+              height: 56,
+              decoration: BoxDecoration(
+                color: tint.withValues(alpha: 0.13),
+                border: Border.all(color: tint.withValues(alpha: 0.4), width: 1.6),
+                borderRadius: BorderRadius.circular(28),
               ),
+              child: Icon(icon, size: 28, color: tint),
             ),
             const SizedBox(height: 22),
             Text(title,
@@ -668,23 +711,4 @@ class EmptyOrbit extends StatelessWidget {
       ),
     );
   }
-}
-
-class _RingsPainter extends CustomPainter {
-  final Color color;
-  _RingsPainter({required this.color});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final c = Offset(size.width / 2, size.height / 2);
-    final p = Paint()
-      ..color = color.withValues(alpha: 0.28)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.4;
-    canvas.drawCircle(c, size.width * 0.28, p);
-    canvas.drawCircle(c, size.width * 0.42, p);
-  }
-
-  @override
-  bool shouldRepaint(covariant _RingsPainter old) => old.color != color;
 }

@@ -25,7 +25,7 @@ class _UserScreenState extends State<UserScreen> {
 
   Future<void> _initializeApp() async {
     try {
-      debugPrint('Skip Morse opening the shack…');
+      debugPrint('Kiln Slip opening the studio…');
       await _storage.database;
       final prefs = await _storage.getPreferences();
       setState(() {
@@ -68,7 +68,7 @@ class _UserScreenState extends State<UserScreen> {
     }
 
     return MaterialApp(
-      title: 'Skip Morse',
+      title: 'Kiln Slip',
       debugShowCheckedModeBanner: false,
       theme: VisualTheme.lightTheme,
       darkTheme: VisualTheme.darkTheme,
@@ -106,15 +106,15 @@ class _BootScreen extends StatelessWidget {
               height: 88,
               decoration: BoxDecoration(
                 color: Colors.white.withValues(alpha: 0.16),
-                shape: BoxShape.circle,
+                borderRadius: BorderRadius.circular(28),
               ),
-              child: const Icon(Icons.cell_tower_rounded, size: 44, color: Color(0xFF0A100E)),
+              child: const Icon(Icons.brush_rounded, size: 44, color: Colors.white),
             ),
             const SizedBox(height: 22),
-            Text('Skip Morse', style: VisualTheme.display(34, color: const Color(0xFF0A100E))),
+            Text('Kiln Slip', style: VisualTheme.display(34, color: Colors.white)),
             const SizedBox(height: 6),
             Text(
-              'Warming the tubes…',
+              'Warming the elements…',
               style: VisualTheme.body(15, color: Colors.white.withValues(alpha: 0.8)),
             ),
           ],

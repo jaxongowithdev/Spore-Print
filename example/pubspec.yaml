@@ -1,5 +1,5 @@
-name: skip_morse_example
-description: "Skip Morse - Ham memory"
+name: kiln_slip_example
+description: "Kiln Slip - Clay memory"
 publish_to: 'none'
 version: 1.0.0+1
 environment:

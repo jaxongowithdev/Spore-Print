@@ -1,4 +1,4 @@
-// A Call — one memorised ham fact inside a net.
+// A Ware — one memorised clay fact inside a kiln.
 // `quantity` -> reps done, `condition` -> recall level,
 // `estimatedValue` -> mastery score 0-100, `purchaseDate` -> last drilled
 class InventoryItemModel {
@@ -7,7 +7,7 @@ class InventoryItemModel {
   final String name;
   final String category;
   final int quantity;
-  final String condition; // Hash, Fade, Copy, Solid, QRM
+  final String condition; // Leather, Bone, Bisque, Gloss, Dunt
   final String? purchaseDate;
   final double? estimatedValue;
   final String? notes;
@@ -23,7 +23,7 @@ class InventoryItemModel {
     required this.name,
     required this.category,
     this.quantity = 1,
-    this.condition = 'Hash',
+    this.condition = 'Leather',
     this.purchaseDate,
     this.estimatedValue,
     this.notes,
@@ -61,7 +61,7 @@ class InventoryItemModel {
       name: map['name'] as String,
       category: map['category'] as String,
       quantity: map['quantity'] as int? ?? 1,
-      condition: map['condition'] as String? ?? 'Hash',
+      condition: map['condition'] as String? ?? 'Leather',
       purchaseDate: map['purchaseDate'] as String?,
       estimatedValue: map['estimatedValue'] as double?,
       notes: map['notes'] as String?,

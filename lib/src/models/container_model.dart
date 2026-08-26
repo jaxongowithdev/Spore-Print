@@ -1,7 +1,7 @@
-// A Net — one themed set of calls the op is training on.
-// `room`  -> track (HF, VHF, CW ...)
-// `shelf` -> stage (Tune, Call, Log, Confirm, File)
-// `capacity` -> target number of calls
+// A Kiln — one themed set of wares the potter is training on.
+// `room`  -> track (Clay, Form, Firing ...)
+// `shelf` -> stage (Wedge, Throw, Trim, Load, Cool)
+// `capacity` -> target number of wares
 class ContainerModel {
   final int? id;
   final String name;

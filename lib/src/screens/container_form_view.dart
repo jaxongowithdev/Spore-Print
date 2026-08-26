@@ -19,9 +19,9 @@ class _ContainerFormViewState extends State<ContainerFormView> {
   late TextEditingController _codeController;
   late TextEditingController _capacityController;
   String _track = VisualTheme.tracks.first;
-  String _stage = 'Tune';
+  String _stage = 'Throw';
 
-  static const _stages = ['Tune', 'Call', 'Log', 'Confirm', 'File'];
+  static const _stages = ['Wedge', 'Throw', 'Trim', 'Load', 'Cool'];
 
   @override
   void initState() {
@@ -35,7 +35,7 @@ class _ContainerFormViewState extends State<ContainerFormView> {
         ? room
         : VisualTheme.tracks.first;
     final shelf = widget.container?.shelf;
-    _stage = (shelf != null && _stages.contains(shelf)) ? shelf : 'Tune';
+    _stage = (shelf != null && _stages.contains(shelf)) ? shelf : 'Throw';
   }
 
   @override
@@ -68,7 +68,7 @@ class _ContainerFormViewState extends State<ContainerFormView> {
       debugPrint('Could not save net: $e');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('That net code is already in use.')),
+          const SnackBar(content: Text('That kiln code is already in use.')),
         );
       }
     }
@@ -93,10 +93,10 @@ class _ContainerFormViewState extends State<ContainerFormView> {
                     ),
                   ],
                 ),
-                Text(isEditing ? 'Edit net' : 'New net',
+                Text(isEditing ? 'Edit kiln' : 'New kiln',
                     style: VisualTheme.display(30, color: VisualTheme.inkOf(context))),
                 const SizedBox(height: 6),
-                Text('Name the topic, give it a code, set how many calls you are aiming for.',
+                Text('Name the topic, give it a code, set how many wares you are aiming for.',
                     style: VisualTheme.body(14, color: VisualTheme.mutedOf(context))),
                 const SizedBox(height: 24),
                 BentoTile(
@@ -110,7 +110,7 @@ class _ContainerFormViewState extends State<ContainerFormView> {
                           hintText: 'e.g. Dovetails',
                         ),
                         validator: (v) =>
-                            (v == null || v.trim().isEmpty) ? 'Name this net' : null,
+                            (v == null || v.trim().isEmpty) ? 'Name this kiln' : null,
                       ),
                       const SizedBox(height: 14),
                       TextFormField(
@@ -119,7 +119,7 @@ class _ContainerFormViewState extends State<ContainerFormView> {
                         textCapitalization: TextCapitalization.characters,
                         decoration: const InputDecoration(
                           labelText: 'Rack code',
-                          hintText: 'e.g. SKP-04',
+                          hintText: 'e.g. KLN-04',
                         ),
                         validator: (v) =>
                             (v == null || v.trim().isEmpty) ? 'Add a short code' : null,
@@ -129,7 +129,7 @@ class _ContainerFormViewState extends State<ContainerFormView> {
                         key: const ValueKey('capacity_field'),
                         controller: _capacityController,
                         keyboardType: TextInputType.number,
-                        decoration: const InputDecoration(labelText: 'Target call count'),
+                        decoration: const InputDecoration(labelText: 'Target ware count'),
                         validator: (v) {
                           final n = int.tryParse(v?.trim() ?? '');
                           return (n == null || n <= 0) ? 'Use a positive number' : null;
@@ -168,7 +168,7 @@ class _ContainerFormViewState extends State<ContainerFormView> {
                   key: const ValueKey('save_button'),
                   onPressed: _save,
                   style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
-                  child: Text(isEditing ? 'Save net' : 'Open net'),
+                  child: Text(isEditing ? 'Save kiln' : 'Open kiln'),
                 ),
               ],
             ),

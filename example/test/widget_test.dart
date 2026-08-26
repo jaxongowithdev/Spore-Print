@@ -5,7 +5,7 @@ import 'package:user_screen/user_screen.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('the shack dock shows five tabs and reports taps', (tester) async {
+  testWidgets('the studio dock shows five tabs and reports taps', (tester) async {
     var picked = -1;
     await tester.pumpWidget(MaterialApp(
       theme: VisualTheme.lightTheme,
@@ -17,36 +17,36 @@ void main() {
       ),
     ));
 
-    expect(find.byIcon(Icons.cell_tower_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.hub_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.graphic_eq_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.speed_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.speaker_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.brush_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.meeting_room_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.local_fire_department_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.opacity_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.kitchen_rounded), findsOneWidget);
 
-    expect(find.text('Shack'), findsOneWidget);
-    expect(find.text('Nets'), findsOneWidget);
-    expect(find.text('Key'), findsOneWidget);
+    expect(find.text('Studio'), findsOneWidget);
+    expect(find.text('Kilns'), findsOneWidget);
+    expect(find.text('Fire'), findsOneWidget);
 
-    await tester.tap(find.byIcon(Icons.graphic_eq_rounded));
+    await tester.tap(find.byIcon(Icons.local_fire_department_rounded));
     expect(picked, 2);
   });
 
-  testWidgets('a call tile renders its recall level', (tester) async {
+  testWidgets('a ware tile renders its recall level', (tester) async {
     await tester.pumpWidget(MaterialApp(
       theme: VisualTheme.lightTheme,
       home: Scaffold(
         body: CueTile(
-          kind: 'Sound',
-          title: 'Three long tones that mean the letter O',
-          meta: 'Sound · 3 reps',
-          recall: 'Fade',
+          kind: 'Image',
+          title: 'A wall that goes straight up from the wheel',
+          meta: 'Image · 3 reps',
+          recall: 'Bone',
           accent: VisualTheme.flare,
           onTap: () {},
         ),
       ),
     ));
 
-    expect(find.text('Three long tones that mean the letter O'), findsOneWidget);
-    expect(find.text('Fade'), findsOneWidget);
+    expect(find.text('A wall that goes straight up from the wheel'), findsOneWidget);
+    expect(find.text('Bone'), findsOneWidget);
   });
 }

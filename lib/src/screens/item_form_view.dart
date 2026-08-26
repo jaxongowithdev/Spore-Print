@@ -30,7 +30,7 @@ class _ItemFormViewState extends State<ItemFormView> {
   List<ContainerModel>? _missions;
   int? _missionId;
   String _category = 'Sketch';
-  String _recall = 'Hash';
+  String _recall = 'Leather';
   String? _photoPath;
   bool _starred = false;
 
@@ -42,8 +42,8 @@ class _ItemFormViewState extends State<ItemFormView> {
     _tagsController = TextEditingController(text: widget.item?.keywords);
     _category = widget.item?.category ?? 'Sketch';
     if (!VisualTheme.cueTypes.contains(_category)) _category = 'Other';
-    _recall = widget.item?.condition ?? 'Hash';
-    if (!VisualTheme.recallLevels.contains(_recall)) _recall = 'Hash';
+    _recall = widget.item?.condition ?? 'Leather';
+    if (!VisualTheme.recallLevels.contains(_recall)) _recall = 'Leather';
     _missionId = widget.item?.containerId ?? widget.preselectedContainerId;
     _photoPath = widget.item?.photoPath;
     _starred = widget.item?.isFavorite ?? false;
@@ -67,7 +67,7 @@ class _ItemFormViewState extends State<ItemFormView> {
         if (_missionId == null && missions.isNotEmpty) _missionId = missions.first.id;
       });
     } catch (e) {
-      debugPrint('Error loading nets: $e');
+      debugPrint('Error loading kilns: $e');
     }
   }
 
@@ -107,7 +107,7 @@ class _ItemFormViewState extends State<ItemFormView> {
     if (!_formKey.currentState!.validate()) return;
     if (_missionId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Create a net first, then file the call into it.')),
+        const SnackBar(content: Text('Create a kiln first, then file the ware into it.')),
       );
       return;
     }
@@ -154,7 +154,7 @@ class _ItemFormViewState extends State<ItemFormView> {
                     ),
                   ],
                 ),
-                Text(isEditing ? 'Edit call' : 'New call',
+                Text(isEditing ? 'Edit ware' : 'New ware',
                     style: VisualTheme.display(30, color: VisualTheme.inkOf(context))),
                 const SizedBox(height: 6),
                 Text('The front is what you are asked. The anchor is the picture that answers it.',
@@ -215,7 +215,7 @@ class _ItemFormViewState extends State<ItemFormView> {
                           hintText: 'e.g. Fan-shaped fingers that lock two boards',
                         ),
                         validator: (v) =>
-                            (v == null || v.trim().isEmpty) ? 'Write the call front' : null,
+                            (v == null || v.trim().isEmpty) ? 'Write the ware front' : null,
                       ),
                       const SizedBox(height: 14),
                       TextFormField(
@@ -233,7 +233,7 @@ class _ItemFormViewState extends State<ItemFormView> {
                         controller: _tagsController,
                         decoration: const InputDecoration(
                           labelText: 'Tags (comma separated)',
-                          hintText: 'qth, 73, week 3',
+                          hintText: 'cylinder, glaze, week 3',
                         ),
                       ),
                     ],
@@ -249,7 +249,7 @@ class _ItemFormViewState extends State<ItemFormView> {
                 else if (_missions!.isEmpty)
                   BentoTile(
                     fill: VisualTheme.veilOf(context),
-                    child: Text('No nets yet — create one from the Nets tab first.',
+                    child: Text('No kilns yet — create one from the Kilns tab first.',
                         style: VisualTheme.body(14, color: VisualTheme.mutedOf(context))),
                   )
                 else
@@ -302,7 +302,7 @@ class _ItemFormViewState extends State<ItemFormView> {
                       const Icon(Icons.star_rounded, color: VisualTheme.sun),
                       const SizedBox(width: 12),
                       Expanded(
-                        child: Text('Keep in the key queue',
+                        child: Text('Keep in the fire queue',
                             style: VisualTheme.heading(15.5,
                                 color: VisualTheme.inkOf(context), w: FontWeight.w700)),
                       ),
@@ -320,7 +320,7 @@ class _ItemFormViewState extends State<ItemFormView> {
                   key: const ValueKey('save_item_button'),
                   onPressed: _save,
                   style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
-                  child: Text(isEditing ? 'Save call' : 'File the call'),
+                  child: Text(isEditing ? 'Save ware' : 'File the ware'),
                 ),
               ],
             ),

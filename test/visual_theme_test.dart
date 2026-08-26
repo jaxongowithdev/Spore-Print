@@ -6,18 +6,18 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('recall levels', () {
-    test('strength rises from qrm to solid', () {
-      final qrm = VisualTheme.recallStrength('QRM');
-      final hash = VisualTheme.recallStrength('Hash');
-      final fade = VisualTheme.recallStrength('Fade');
-      final copy = VisualTheme.recallStrength('Copy');
-      final solid = VisualTheme.recallStrength('Solid');
+    test('strength rises from dunt to gloss', () {
+      final dunt = VisualTheme.recallStrength('Dunt');
+      final leather = VisualTheme.recallStrength('Leather');
+      final bone = VisualTheme.recallStrength('Bone');
+      final bisque = VisualTheme.recallStrength('Bisque');
+      final gloss = VisualTheme.recallStrength('Gloss');
 
-      expect(qrm, lessThan(hash));
-      expect(hash, lessThan(fade));
-      expect(fade, lessThan(copy));
-      expect(copy, lessThan(solid));
-      expect(solid, 1.0);
+      expect(dunt, lessThan(leather));
+      expect(leather, lessThan(bone));
+      expect(bone, lessThan(bisque));
+      expect(bisque, lessThan(gloss));
+      expect(gloss, 1.0);
     });
 
     test('every level has its own colour', () {
@@ -33,8 +33,8 @@ void main() {
     });
   });
 
-  group('call types and tracks', () {
-    test('every call type maps to a colour', () {
+  group('ware types and tracks', () {
+    test('every ware type maps to a colour', () {
       for (final type in VisualTheme.cueTypes) {
         expect(VisualTheme.getCategoryColor(type), isA<Color>());
       }

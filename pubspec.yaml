@@ -1,5 +1,5 @@
 name: user_screen
-description: "Skip Morse - Build nets of ham facts, pin each call to a picture, then key the weakest ones first. Completely offline."
+description: "Kiln Slip - Build kilns of clay facts, pin each ware to a picture, then fire the weakest ones first. Completely offline."
 version: 1.0.0+2
 
 environment:

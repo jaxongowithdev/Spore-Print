@@ -13,7 +13,7 @@ class StorageManager {
 
   Future<Database> get database async {
     if (_database != null) return _database!;
-    _database = await _initDB('skip_morse.db');
+    _database = await _initDB('kiln_slip.db');
     return _database!;
   }
 
@@ -52,7 +52,7 @@ class StorageManager {
         name TEXT NOT NULL,
         category TEXT NOT NULL,
         quantity INTEGER NOT NULL DEFAULT 1,
-        condition TEXT NOT NULL DEFAULT 'Hash',
+        condition TEXT NOT NULL DEFAULT 'Leather',
         purchaseDate TEXT,
         estimatedValue REAL,
         notes TEXT,
@@ -84,8 +84,8 @@ class StorageManager {
         id INTEGER PRIMARY KEY CHECK (id = 1),
         theme TEXT NOT NULL DEFAULT 'system',
         language TEXT NOT NULL DEFAULT 'en',
-        capacityUnit TEXT NOT NULL DEFAULT 'calls',
-        defaultBoxPrefix TEXT NOT NULL DEFAULT 'SKP',
+        capacityUnit TEXT NOT NULL DEFAULT 'wares',
+        defaultBoxPrefix TEXT NOT NULL DEFAULT 'KLN',
         showOnboarding INTEGER NOT NULL DEFAULT 1
       )
     ''');
@@ -356,7 +356,7 @@ class StorageManager {
 
   // ============ Drill helpers ============
 
-  /// Calls that need work first: QRM, then Fade, then Hash.
+  /// Wares that need work first: Dunt, then Bone, then Leather.
   Future<List<InventoryItemModel>> getWeakCues({int limit = 30, int? containerId}) async {
     final db = await database;
     final where = containerId == null ? '' : 'WHERE containerId = $containerId';
@@ -364,10 +364,10 @@ class StorageManager {
       SELECT * FROM items
       $where
       ORDER BY CASE condition
-        WHEN 'QRM' THEN 0
-        WHEN 'Fade' THEN 1
-        WHEN 'Hash' THEN 2
-        WHEN 'Copy' THEN 3
+        WHEN 'Dunt' THEN 0
+        WHEN 'Bone' THEN 1
+        WHEN 'Leather' THEN 2
+        WHEN 'Bisque' THEN 3
         ELSE 4 END, updatedAt ASC
       LIMIT $limit
     ''');
@@ -388,7 +388,7 @@ class StorageManager {
   Future<int> getLockedCount() async {
     final db = await database;
     return Sqflite.firstIntValue(await db.rawQuery(
-          "SELECT COUNT(*) FROM items WHERE condition = 'Solid'",
+          "SELECT COUNT(*) FROM items WHERE condition = 'Gloss'",
         )) ??
         0;
   }

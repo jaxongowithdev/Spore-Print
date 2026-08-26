@@ -42,11 +42,11 @@ class _HomeViewState extends State<HomeView> {
   ];
 
   static const _briefings = [
-    'Say the fact out loud before you flip the call. Recall beats reread.',
-    'Anchor every fact to a net you already work — 40m, 2m, a contest.',
-    'Three short keys across a week beat one long one on Sunday night.',
-    'A call that keeps taking QRM needs a stranger picture, not another reread.',
-    'Log a call Solid only after you recall it cold, twice, on different days.',
+    'Say the fact out loud before you flip the ware. Recall beats reread.',
+    'Anchor every fact to a kiln you already fire — mug, bowl, cylinder.',
+    'Three short fires across a week beat one long one on Sunday night.',
+    'A ware that keeps dunting needs a stranger picture, not another reread.',
+    'Log a ware Gloss only after you recall it cold, twice, on different days.',
   ];
 
   @override
@@ -80,16 +80,16 @@ class _HomeViewState extends State<HomeView> {
         _isLoading = false;
       });
     } catch (e) {
-      debugPrint('Error loading shack: $e');
+      debugPrint('Error loading studio: $e');
       if (mounted) setState(() => _isLoading = false);
     }
   }
 
   String get _greeting {
     final h = DateTime.now().hour;
-    if (h < 12) return 'Morning, op';
-    if (h < 18) return 'Afternoon, op';
-    return 'Evening, op';
+    if (h < 12) return 'Morning, potter';
+    if (h < 18) return 'Afternoon, potter';
+    return 'Evening, potter';
   }
 
   @override
@@ -121,7 +121,7 @@ class _HomeViewState extends State<HomeView> {
                                   style: VisualTheme.body(13.5,
                                       color: VisualTheme.mutedOf(context), w: FontWeight.w700)),
                               const SizedBox(height: 2),
-                              Text('The shack',
+                              Text('The studio',
                                   style: VisualTheme.display(32, color: VisualTheme.inkOf(context))),
                             ],
                           ),
@@ -154,7 +154,7 @@ class _HomeViewState extends State<HomeView> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('CALLS ON THE NET',
+                                Text('WARES IN THE KILN',
                                     style: VisualTheme.tag(11,
                                         color: Colors.white.withValues(alpha: 0.72))),
                                 const SizedBox(height: 8),
@@ -162,8 +162,8 @@ class _HomeViewState extends State<HomeView> {
                                     style: VisualTheme.display(46, color: Colors.white)),
                                 Text(
                                   total == 0
-                                      ? 'no calls filed yet'
-                                      : 'calls across $missionCount ${missionCount == 1 ? 'net' : 'nets'}',
+                                      ? 'no wares filed yet'
+                                      : 'wares across $missionCount ${missionCount == 1 ? 'kiln' : 'kilns'}',
                                   style: VisualTheme.body(13.5,
                                       color: Colors.white.withValues(alpha: 0.85)),
                                 ),
@@ -187,7 +187,7 @@ class _HomeViewState extends State<HomeView> {
                               children: [
                                 Text('${(mastery * 100).round()}%',
                                     style: VisualTheme.display(20, color: Colors.white)),
-                                Text('solid',
+                                Text('gloss',
                                     style: VisualTheme.tag(9,
                                         color: Colors.white.withValues(alpha: 0.75))),
                               ],
@@ -205,9 +205,9 @@ class _HomeViewState extends State<HomeView> {
                         Expanded(
                           child: StatBento(
                             value: '${_deck.length}',
-                            label: 'In the key queue',
-                            caption: _deck.isEmpty ? 'star a call' : 'ready to run',
-                            icon: Icons.graphic_eq_rounded,
+                            label: 'In the fire queue',
+                            caption: _deck.isEmpty ? 'star a ware' : 'ready to run',
+                            icon: Icons.local_fire_department_rounded,
                             tint: VisualTheme.flare,
                             onTap: () => widget.onJump?.call(2),
                           ),
@@ -216,9 +216,9 @@ class _HomeViewState extends State<HomeView> {
                         Expanded(
                           child: StatBento(
                             value: '$missionCount',
-                            label: 'Nets',
+                            label: 'Kilns',
                             caption: '${_stats?['emptyContainers'] ?? 0} still empty',
-                            icon: Icons.hub_rounded,
+                            icon: Icons.meeting_room_rounded,
                             tint: VisualTheme.sky,
                             onTap: () => widget.onJump?.call(1),
                           ),
@@ -232,7 +232,7 @@ class _HomeViewState extends State<HomeView> {
                         Expanded(
                           child: StatBento(
                             value: '$_locked',
-                            label: 'Solid calls',
+                            label: 'Gloss wares',
                             caption: 'recalled cold',
                             icon: Icons.check_circle_rounded,
                             tint: VisualTheme.mint,
@@ -243,7 +243,7 @@ class _HomeViewState extends State<HomeView> {
                         Expanded(
                           child: StatBento(
                             value: '${total - _locked}',
-                            label: 'Still hash',
+                            label: 'Still leather',
                             caption: 'run these first',
                             icon: Icons.trending_up_rounded,
                             tint: VisualTheme.rose,
@@ -255,7 +255,7 @@ class _HomeViewState extends State<HomeView> {
 
                     // ---------- missions strip ----------
                     SectionHead(
-                      title: 'Nets in the shack',
+                      title: 'Kilns in the studio',
                       action: 'All',
                       onAction: () => widget.onJump?.call(1),
                     ),
@@ -283,10 +283,10 @@ class _HomeViewState extends State<HomeView> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text('Open your first net',
+                                  Text('Open your first kiln',
                                       style: VisualTheme.heading(16,
                                           color: VisualTheme.inkOf(context), w: FontWeight.w700)),
-                                  Text('CW, antennas, rules…',
+                                  Text('Form, firing, defects…',
                                       style: VisualTheme.body(12.5,
                                           color: VisualTheme.mutedOf(context))),
                                 ],
@@ -349,7 +349,7 @@ class _HomeViewState extends State<HomeView> {
                                     const Spacer(),
                                     MeterBar(value: pct, color: accent, height: 6),
                                     const SizedBox(height: 6),
-                                    Text('$count / ${m.capacity} calls',
+                                    Text('$count / ${m.capacity} wares',
                                         style: VisualTheme.body(11.5,
                                             color: VisualTheme.mutedOf(context))),
                                   ],
@@ -360,10 +360,10 @@ class _HomeViewState extends State<HomeView> {
                         ),
                       ),
 
-                    // ---------- drill call to action ----------
-                    const SectionHead(title: 'Tonight’s key'),
+                    // ---------- drill ware to action ----------
+                    const SectionHead(title: 'Tonight’s fire'),
                     BentoTile(
-                      fill: VisualTheme.getConditionColor('Fade').withValues(alpha: 0.12),
+                      fill: VisualTheme.getConditionColor('Bone').withValues(alpha: 0.12),
                       onTap: () => widget.onJump?.call(2),
                       child: Row(
                         children: [
@@ -382,14 +382,14 @@ class _HomeViewState extends State<HomeView> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('Tap the key',
+                                Text('Light the fire',
                                     style: VisualTheme.heading(17,
                                         color: VisualTheme.inkOf(context), w: FontWeight.w700)),
                                 const SizedBox(height: 2),
                                 Text(
                                   total == 0
-                                      ? 'Add a few calls and the queue fills itself.'
-                                      : 'Weakest calls first — flip, answer, grade.',
+                                      ? 'Add a few wares and the queue fills itself.'
+                                      : 'Weakest wares first — flip, answer, grade.',
                                   style: VisualTheme.body(13,
                                       color: VisualTheme.mutedOf(context)),
                                 ),
@@ -427,7 +427,7 @@ class _HomeViewState extends State<HomeView> {
                     ],
 
                     // ---------- briefing ----------
-                    const SectionHead(title: 'Shack note'),
+                    const SectionHead(title: 'Studio note'),
                     BentoTile(
                       fill: VisualTheme.veilOf(context),
                       child: Row(
@@ -457,7 +457,7 @@ class _HomeViewState extends State<HomeView> {
           if (r == true) _loadData();
         },
         icon: const Icon(Icons.add_rounded),
-        label: const Text('New call'),
+        label: const Text('New ware'),
       ),
     );
   }
