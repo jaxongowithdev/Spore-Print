@@ -65,10 +65,10 @@ class _AnalyticsViewState extends State<AnalyticsView> {
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(18, 6, 18, 28),
                   children: [
-                    Text('Density',
+                    Text('Stock',
                         style: VisualTheme.display(32, color: VisualTheme.inkOf(context))),
                     const SizedBox(height: 4),
-                    Text('Where the tray sits right now.',
+                    Text('Where the rack sits right now.',
                         style: VisualTheme.body(14.5, color: VisualTheme.mutedOf(context))),
                     const SizedBox(height: 20),
 
@@ -77,7 +77,7 @@ class _AnalyticsViewState extends State<AnalyticsView> {
                         icon: Icons.insights_rounded,
                         tint: VisualTheme.mint,
                         title: 'No data yet',
-                        body: 'File a few frames and this page fills in with your recall spread.',
+                        body: 'File a few marks and this page fills in with your recall spread.',
                       )
                     else ...[
                       Row(
@@ -85,7 +85,7 @@ class _AnalyticsViewState extends State<AnalyticsView> {
                           Expanded(
                             child: StatBento(
                               value: '$total',
-                              label: 'Total frames',
+                              label: 'Total marks',
                               icon: Icons.style_rounded,
                               tint: VisualTheme.nova,
                             ),
@@ -107,8 +107,8 @@ class _AnalyticsViewState extends State<AnalyticsView> {
                           Expanded(
                             child: StatBento(
                               value: '${_stats?['totalContainers'] ?? 0}',
-                              label: 'Trays',
-                              icon: Icons.view_agenda_rounded,
+                              label: 'Racks',
+                              icon: Icons.inventory_2_rounded,
                               tint: VisualTheme.sky,
                             ),
                           ),
@@ -116,7 +116,7 @@ class _AnalyticsViewState extends State<AnalyticsView> {
                           Expanded(
                             child: StatBento(
                               value: '${_stats?['emptyContainers'] ?? 0}',
-                              label: 'Empty trays',
+                              label: 'Empty racks',
                               icon: Icons.inbox_rounded,
                               tint: VisualTheme.plum,
                             ),
@@ -158,7 +158,7 @@ class _AnalyticsViewState extends State<AnalyticsView> {
                       ],
 
                       if ((_byType ?? {}).isNotEmpty) ...[
-                        const SectionHead(title: 'By frame type'),
+                        const SectionHead(title: 'By mark type'),
                         Wrap(
                           spacing: 10,
                           runSpacing: 10,
@@ -206,7 +206,7 @@ class _AnalyticsViewState extends State<AnalyticsView> {
                                 const Icon(Icons.star_rounded,
                                     color: VisualTheme.sun, size: 24),
                                 const SizedBox(height: 10),
-                                Text('Expose queue',
+                                Text('Plane queue',
                                     style: VisualTheme.heading(15.5,
                                         color: VisualTheme.inkOf(context),
                                         w: FontWeight.w700)),
@@ -229,7 +229,7 @@ class _AnalyticsViewState extends State<AnalyticsView> {
                                 const Icon(Icons.swap_horiz_rounded,
                                     color: VisualTheme.sky, size: 24),
                                 const SizedBox(height: 10),
-                                Text('Shift log',
+                                Text('Move log',
                                     style: VisualTheme.heading(15.5,
                                         color: VisualTheme.inkOf(context),
                                         w: FontWeight.w700)),

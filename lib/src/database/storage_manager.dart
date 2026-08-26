@@ -13,7 +13,7 @@ class StorageManager {
 
   Future<Database> get database async {
     if (_database != null) return _database!;
-    _database = await _initDB('lumen_tray.db');
+    _database = await _initDB('cedar_notch.db');
     return _database!;
   }
 
@@ -52,7 +52,7 @@ class StorageManager {
         name TEXT NOT NULL,
         category TEXT NOT NULL,
         quantity INTEGER NOT NULL DEFAULT 1,
-        condition TEXT NOT NULL DEFAULT 'Latent',
+        condition TEXT NOT NULL DEFAULT 'Rough',
         purchaseDate TEXT,
         estimatedValue REAL,
         notes TEXT,
@@ -84,8 +84,8 @@ class StorageManager {
         id INTEGER PRIMARY KEY CHECK (id = 1),
         theme TEXT NOT NULL DEFAULT 'system',
         language TEXT NOT NULL DEFAULT 'en',
-        capacityUnit TEXT NOT NULL DEFAULT 'frames',
-        defaultBoxPrefix TEXT NOT NULL DEFAULT 'LMN',
+        capacityUnit TEXT NOT NULL DEFAULT 'marks',
+        defaultBoxPrefix TEXT NOT NULL DEFAULT 'CDR',
         showOnboarding INTEGER NOT NULL DEFAULT 1
       )
     ''');
@@ -356,7 +356,7 @@ class StorageManager {
 
   // ============ Drill helpers ============
 
-  /// Frames that need work first: Burn, then Dip, then Latent.
+  /// Marks that need work first: Slip, then Fair, then Rough.
   Future<List<InventoryItemModel>> getWeakCues({int limit = 30, int? containerId}) async {
     final db = await database;
     final where = containerId == null ? '' : 'WHERE containerId = $containerId';
@@ -364,10 +364,10 @@ class StorageManager {
       SELECT * FROM items
       $where
       ORDER BY CASE condition
-        WHEN 'Burn' THEN 0
-        WHEN 'Dip' THEN 1
-        WHEN 'Latent' THEN 2
-        WHEN 'Rinse' THEN 3
+        WHEN 'Slip' THEN 0
+        WHEN 'Fair' THEN 1
+        WHEN 'Rough' THEN 2
+        WHEN 'Tight' THEN 3
         ELSE 4 END, updatedAt ASC
       LIMIT $limit
     ''');
@@ -388,7 +388,7 @@ class StorageManager {
   Future<int> getLockedCount() async {
     final db = await database;
     return Sqflite.firstIntValue(await db.rawQuery(
-          "SELECT COUNT(*) FROM items WHERE condition = 'Print'",
+          "SELECT COUNT(*) FROM items WHERE condition = 'True'",
         )) ??
         0;
   }

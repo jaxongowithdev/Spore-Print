@@ -51,7 +51,7 @@ class _ContainerListViewState extends State<ContainerListView> {
         _isLoading = false;
       });
     } catch (e) {
-      debugPrint('Error loading trays: $e');
+      debugPrint('Error loading racks: $e');
       if (mounted) setState(() => _isLoading = false);
     }
   }
@@ -91,7 +91,7 @@ class _ContainerListViewState extends State<ContainerListView> {
                             Row(
                               children: [
                                 Expanded(
-                                  child: Text('Trays',
+                                  child: Text('Racks',
                                       style: VisualTheme.display(32,
                                           color: VisualTheme.inkOf(context))),
                                 ),
@@ -109,7 +109,7 @@ class _ContainerListViewState extends State<ContainerListView> {
                                 ),
                               ],
                             ),
-                            Text('Each tray is one themed set of frames.',
+                            Text('Each rack is one themed set of marks.',
                                 style: VisualTheme.body(14,
                                     color: VisualTheme.mutedOf(context))),
                             const SizedBox(height: 16),
@@ -167,12 +167,12 @@ class _ContainerListViewState extends State<ContainerListView> {
                       SliverFillRemaining(
                         hasScrollBody: false,
                         child: EmptyOrbit(
-                          icon: Icons.view_agenda_rounded,
+                          icon: Icons.inventory_2_rounded,
                           tint: VisualTheme.sky,
-                          title: 'No trays here',
+                          title: 'No racks here',
                           body:
-                              'A tray holds one topic — camera parts, film stocks, chemistry.',
-                          actionLabel: 'Open a tray',
+                              'A rack holds one topic — dovetails, hardwoods, finishes.',
+                          actionLabel: 'Open a rack',
                           onAction: () async {
                             final r = await Navigator.push(context,
                                 MaterialPageRoute(builder: (_) => const ContainerFormView()));
@@ -182,7 +182,7 @@ class _ContainerListViewState extends State<ContainerListView> {
                       )
                     else
                       SliverPadding(
-                        padding: const EdgeInsets.fromLTRB(18, 0, 18, 100),
+                        padding: const EdgeInsets.fromLTRB(18, 0, 18, 24),
                         sliver: SliverGrid(
                           gridDelegate:
                               const SliverGridDelegateWithFixedCrossAxisCount(
@@ -221,14 +221,14 @@ class _ContainerListViewState extends State<ContainerListView> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         key: const ValueKey('fab_add_container'),
-        heroTag: 'fab_trays',
+        heroTag: 'fab_racks',
         onPressed: () async {
           final r = await Navigator.push(
               context, MaterialPageRoute(builder: (_) => const ContainerFormView()));
           if (r == true) _load();
         },
         icon: const Icon(Icons.add_rounded),
-        label: const Text('Tray'),
+        label: const Text('Rack'),
       ),
     );
   }

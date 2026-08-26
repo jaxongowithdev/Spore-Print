@@ -1,4 +1,4 @@
-/// Lumen Tray — offline memory-training lab for the darkroom.
+/// Cedar Notch — offline memory-training shop for joinery.
 library;
 
 export 'src/screens/user_screen.dart';

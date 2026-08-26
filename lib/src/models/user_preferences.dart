@@ -1,16 +1,16 @@
-// Lumen Tray — local preferences
+// Cedar Notch — local preferences
 class UserPreferences {
   final String theme; // 'light', 'dark', 'system'
   final String language; // 'en', 'vi', etc.
-  final String capacityUnit; // label for a tray slot
-  final String defaultBoxPrefix; // tray code prefix
+  final String capacityUnit; // label for a rack slot
+  final String defaultBoxPrefix; // rack code prefix
   final bool showOnboarding;
 
   UserPreferences({
     this.theme = 'system',
     this.language = 'en',
-    this.capacityUnit = 'frames',
-    this.defaultBoxPrefix = 'LMN',
+    this.capacityUnit = 'marks',
+    this.defaultBoxPrefix = 'CDR',
     this.showOnboarding = true,
   });
 
@@ -28,8 +28,8 @@ class UserPreferences {
     return UserPreferences(
       theme: map['theme'] as String? ?? 'system',
       language: map['language'] as String? ?? 'en',
-      capacityUnit: map['capacityUnit'] as String? ?? 'frames',
-      defaultBoxPrefix: map['defaultBoxPrefix'] as String? ?? 'LMN',
+      capacityUnit: map['capacityUnit'] as String? ?? 'marks',
+      defaultBoxPrefix: map['defaultBoxPrefix'] as String? ?? 'CDR',
       showOnboarding: (map['showOnboarding'] as int? ?? 1) == 1,
     );
   }

@@ -1,4 +1,4 @@
-// Reassign log — a frame moving from one tray to another
+// Reassign log — a mark moving from one rack to another
 class TransferHistoryModel {
   final int? id;
   final int itemId;

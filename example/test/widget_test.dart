@@ -3,7 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:user_screen/user_screen.dart';
 
 void main() {
-  testWidgets('the film strip shows five tabs and reports taps', (tester) async {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets('the shop dock shows five tabs and reports taps', (tester) async {
     var picked = -1;
     await tester.pumpWidget(MaterialApp(
       theme: VisualTheme.lightTheme,
@@ -15,36 +17,36 @@ void main() {
       ),
     ));
 
-    expect(find.byIcon(Icons.camera_roll_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.view_agenda_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.shutter_speed_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.contrast_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.checkroom_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.carpenter_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.inventory_2_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.content_cut_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.stacked_bar_chart_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.roofing_rounded), findsOneWidget);
 
-    expect(find.text('Lab'), findsOneWidget);
-    expect(find.text('Trays'), findsOneWidget);
-    expect(find.text('Expose'), findsOneWidget);
+    expect(find.text('Shop'), findsOneWidget);
+    expect(find.text('Racks'), findsOneWidget);
+    expect(find.text('Plane'), findsOneWidget);
 
-    await tester.tap(find.byIcon(Icons.shutter_speed_rounded));
+    await tester.tap(find.byIcon(Icons.content_cut_rounded));
     expect(picked, 2);
   });
 
-  testWidgets('a frame tile renders its recall level', (tester) async {
+  testWidgets('a mark tile renders its recall level', (tester) async {
     await tester.pumpWidget(MaterialApp(
       theme: VisualTheme.lightTheme,
       home: Scaffold(
         body: CueTile(
           kind: 'Image',
-          title: 'A box that clicks then waits',
+          title: 'Two tails locking like fingers',
           meta: 'Image · 3 reps',
-          recall: 'Dip',
+          recall: 'Fair',
           accent: VisualTheme.flare,
           onTap: () {},
         ),
       ),
     ));
 
-    expect(find.text('A box that clicks then waits'), findsOneWidget);
-    expect(find.text('Dip'), findsOneWidget);
+    expect(find.text('Two tails locking like fingers'), findsOneWidget);
+    expect(find.text('Fair'), findsOneWidget);
   });
 }

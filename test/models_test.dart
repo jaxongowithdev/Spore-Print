@@ -4,51 +4,51 @@ import 'package:user_screen/src/models/inventory_item_model.dart';
 import 'package:user_screen/src/models/user_preferences.dart';
 
 void main() {
-  test('tray survives a map round trip', () {
-    final tray = ContainerModel(
+  test('rack survives a map round trip', () {
+    final rack = ContainerModel(
       id: 3,
-      name: 'Camera regulars',
-      code: 'LMN-01',
-      room: 'Cameras',
-      shelf: 'Shoot',
+      name: 'Shop regulars',
+      code: 'CDR-01',
+      room: 'Joints',
+      shelf: 'Joint',
       capacity: 8,
     );
-    final back = ContainerModel.fromMap(tray.toMap());
-    expect(back.name, tray.name);
-    expect(back.code, tray.code);
-    expect(back.room, tray.room);
+    final back = ContainerModel.fromMap(rack.toMap());
+    expect(back.name, rack.name);
+    expect(back.code, rack.code);
+    expect(back.room, rack.room);
     expect(back.capacity, 8);
   });
 
-  test('frame defaults to Latent and survives a map round trip', () {
-    final frame = InventoryItemModel(
+  test('mark defaults to Rough and survives a map round trip', () {
+    final mark = InventoryItemModel(
       id: 9,
       containerId: 3,
-      name: 'A box that clicks then waits',
+      name: 'Two tails locking like fingers',
       category: 'Image',
-      notes: 'Shutter — a blink that lasts 1/125 of a second.',
+      notes: 'Dovetail — interlocking pins that resist pull.',
     );
-    expect(frame.condition, 'Latent');
+    expect(mark.condition, 'Rough');
 
-    final back = InventoryItemModel.fromMap(frame.toMap());
-    expect(back.name, frame.name);
+    final back = InventoryItemModel.fromMap(mark.toMap());
+    expect(back.name, mark.name);
     expect(back.category, 'Image');
-    expect(back.condition, 'Latent');
+    expect(back.condition, 'Rough');
     expect(back.isFavorite, isFalse);
   });
 
   test('copyWith bumps reps without losing the rest', () {
-    final frame = InventoryItemModel(containerId: 1, name: 'x', category: 'Sketch');
-    final drilled = frame.copyWith(quantity: frame.quantity + 1, condition: 'Print');
-    expect(drilled.quantity, frame.quantity + 1);
-    expect(drilled.condition, 'Print');
+    final mark = InventoryItemModel(containerId: 1, name: 'x', category: 'Sketch');
+    final drilled = mark.copyWith(quantity: mark.quantity + 1, condition: 'True');
+    expect(drilled.quantity, mark.quantity + 1);
+    expect(drilled.condition, 'True');
     expect(drilled.name, 'x');
   });
 
-  test('preferences default to the tray prefix', () {
+  test('preferences default to the rack prefix', () {
     final prefs = UserPreferences();
-    expect(prefs.defaultBoxPrefix, 'LMN');
-    expect(prefs.capacityUnit, 'frames');
+    expect(prefs.defaultBoxPrefix, 'CDR');
+    expect(prefs.capacityUnit, 'marks');
     expect(prefs.showOnboarding, isTrue);
     expect(UserPreferences.fromMap(prefs.toMap()).theme, 'system');
   });

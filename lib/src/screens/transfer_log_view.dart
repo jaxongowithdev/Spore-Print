@@ -33,12 +33,12 @@ class _TransferLogViewState extends State<TransferLogView> {
       for (final log in logs) {
         if (!_cueNames.containsKey(log.itemId)) {
           final cue = await _storage.getItem(log.itemId);
-          _cueNames[log.itemId] = cue?.name ?? 'Dropped frame';
+          _cueNames[log.itemId] = cue?.name ?? 'Dropped mark';
         }
         for (final id in [log.fromContainerId, log.toContainerId]) {
           if (!_missionNames.containsKey(id)) {
             final m = await _storage.getContainer(id);
-            _missionNames[id] = m?.name ?? 'Tossed tray';
+            _missionNames[id] = m?.name ?? 'Tossed rack';
           }
         }
       }
@@ -48,7 +48,7 @@ class _TransferLogViewState extends State<TransferLogView> {
         _isLoading = false;
       });
     } catch (e) {
-      debugPrint('Error loading shift log: $e');
+      debugPrint('Error loading move log: $e');
       if (mounted) setState(() => _isLoading = false);
     }
   }
@@ -71,7 +71,7 @@ class _TransferLogViewState extends State<TransferLogView> {
                     ),
                     const SizedBox(width: 4),
                     Expanded(
-                      child: Text('Shift log',
+                      child: Text('Move log',
                           style: VisualTheme.display(28, color: VisualTheme.inkOf(context))),
                     ),
                   ],
@@ -85,7 +85,7 @@ class _TransferLogViewState extends State<TransferLogView> {
                             icon: Icons.route_rounded,
                             tint: VisualTheme.sky,
                             title: 'No reassigns yet',
-                            body: 'Every time a frame changes tray, the move lands here with its note.',
+                            body: 'Every time a mark changes rack, the move lands here with its note.',
                           )
                         : RefreshIndicator(
                             onRefresh: _load,

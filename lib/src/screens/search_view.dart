@@ -20,7 +20,7 @@ class _SearchViewState extends State<SearchView> {
   Map<int, ContainerModel> _missions = {};
   bool _isSearching = false;
 
-  static const _suggestions = ['shutter', 'iso', 'film', 'aperture', 'week 1', 'sketch'];
+  static const _suggestions = ['dovetail', 'oak', 'chisel', 'grain', 'week 1', 'sketch'];
 
   @override
   void dispose() {
@@ -102,7 +102,7 @@ class _SearchViewState extends State<SearchView> {
                                   enabledBorder: InputBorder.none,
                                   focusedBorder: InputBorder.none,
                                   contentPadding: EdgeInsets.zero,
-                                  hintText: 'frame, anchor, tag…',
+                                  hintText: 'mark, anchor, tag…',
                                   hintStyle: VisualTheme.body(15,
                                       color: VisualTheme.mutedOf(context)),
                                 ),
@@ -170,7 +170,7 @@ class _SearchViewState extends State<SearchView> {
           BentoTile(
             fill: VisualTheme.veilOf(context),
             child: Text(
-              'Search looks inside frame fronts, anchors, tags and frame types.',
+              'Search looks inside mark fronts, anchors, tags and mark types.',
               style: VisualTheme.body(14, color: VisualTheme.mutedOf(context)),
             ),
           ),
@@ -183,7 +183,7 @@ class _SearchViewState extends State<SearchView> {
         icon: Icons.travel_explore_rounded,
         tint: VisualTheme.plum,
         title: 'Nothing matched',
-        body: 'Try a shorter word, or search by frame type instead.',
+        body: 'Try a shorter word, or search by mark type instead.',
       );
     }
 

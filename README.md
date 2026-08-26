@@ -1,34 +1,34 @@
-# Lumen Tray
+# Cedar Notch
 
-An offline memory-training lab for the darkroom. Build **trays** around one topic, file **frames** with an anchor picture, then run an **expose** that queues your weakest frames first.
+An offline memory-training shop for joinery. Build **racks** around one topic, file **marks** with an anchor picture, then run a **plane** that queues your weakest marks first.
 
-**App Name:** Lumen Tray
-**Subtitle:** Darkroom memory, offline
+**App Name:** Cedar Notch
+**Subtitle:** Joinery memory, offline
 **Category:** Education
-**Bundle ID:** com.app.lumentray.build
-**Database:** `lumen_tray.db`
+**Bundle ID:** com.app.cedarnotch.build
+**Database:** `cedar_notch.db`
 
 ## Shape of the app
 
-A floating film-strip dock with five labelled tabs. Content is laid out as film-window cards on gelatin paper with grain — DM Serif Display for headings, Atkinson Hyperlegible for body.
+A flush stained-wood dock with five labelled tabs. Content is laid out as plank cards on kraft paper with a grain wash — Newsreader for headings, Manrope for body.
 
-- **Lab** — dashboard: frames-in-tray hero, stat stamps, tray strip, expose call-to-action, lab note
-- **Trays** — grid of tray tickets with fill arcs, filterable by track
-- **Expose** — pick a source and run length, flip frames, grade yourself, get a run score
-- **Density** — recall spread, breakdown by track and frame type, total reps
-- **Locker** — appearance, JSON export/restore, recall-level glossary, privacy
+- **Shop** — dashboard: marks-on-the-rack hero, stat stamps, rack strip, plane call-to-action, shop note
+- **Racks** — grid of rack tickets with fill diamonds, filterable by track
+- **Plane** — pick a source and run length, flip marks, grade yourself, get a run score
+- **Stock** — recall spread, breakdown by track and mark type, total reps
+- **Loft** — appearance, JSON export/restore, recall-level glossary, privacy
 
-Secondary screens: expose queue (starred frames), shift log (reassign timeline), search, frame detail, tray detail, forms, onboarding.
+Secondary screens: plane queue (starred marks), move log (reassign timeline), search, mark detail, rack detail, forms, onboarding.
 
 ## Domain
 
 | Concept | Meaning |
 | --- | --- |
-| Tray | One themed set of frames (code, track, stage, target count) |
-| Frame | One slip: front question, anchor answer, type, tags, photo |
-| Recall level | Latent → Dip → Rinse → Print, or Burn when missed |
-| Reps | How many times the frame has been graded in an expose |
-| Shift log | Every reassign of a frame between trays |
+| Rack | One themed set of marks (code, track, stage, target count) |
+| Mark | One slip: front question, anchor answer, type, tags, photo |
+| Recall level | Rough → Fair → Tight → True, or Slip when missed |
+| Reps | How many times the mark has been graded in a plane |
+| Move log | Every reassign of a mark between racks |
 
 Listing copy lives in `meta-data-apple-store.txt`.
 

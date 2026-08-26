@@ -25,7 +25,7 @@ class _UserScreenState extends State<UserScreen> {
 
   Future<void> _initializeApp() async {
     try {
-      debugPrint('Lumen Tray warming up…');
+      debugPrint('Cedar Notch opening the shop…');
       await _storage.database;
       final prefs = await _storage.getPreferences();
       setState(() {
@@ -68,7 +68,7 @@ class _UserScreenState extends State<UserScreen> {
     }
 
     return MaterialApp(
-      title: 'Lumen Tray',
+      title: 'Cedar Notch',
       debugShowCheckedModeBanner: false,
       theme: VisualTheme.lightTheme,
       darkTheme: VisualTheme.darkTheme,
@@ -106,15 +106,15 @@ class _BootScreen extends StatelessWidget {
               height: 88,
               decoration: BoxDecoration(
                 color: Colors.white.withValues(alpha: 0.16),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(6),
               ),
-              child: const Icon(Icons.camera_roll_rounded, size: 44, color: Colors.white),
+              child: const Icon(Icons.carpenter_rounded, size: 44, color: Colors.white),
             ),
             const SizedBox(height: 22),
-            Text('Lumen Tray', style: VisualTheme.display(34, color: Colors.white)),
+            Text('Cedar Notch', style: VisualTheme.display(34, color: Colors.white)),
             const SizedBox(height: 6),
             Text(
-              'Waiting on the safelight…',
+              'Warming the irons…',
               style: VisualTheme.body(15, color: Colors.white.withValues(alpha: 0.8)),
             ),
           ],

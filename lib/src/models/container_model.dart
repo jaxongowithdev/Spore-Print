@@ -1,7 +1,7 @@
-// A Tray — one themed set of frames the printer is training on.
-// `room`  -> track (Cameras, Films, Chemistry ...)
-// `shelf` -> stage (Load, Shoot, Bath, Dry, Archive)
-// `capacity` -> target number of frames
+// A Rack — one themed set of marks the joiner is training on.
+// `room`  -> track (Hardwoods, Softwoods, Joints ...)
+// `shelf` -> stage (Rough, Joint, Glue, Clamp, Finish)
+// `capacity` -> target number of marks
 class ContainerModel {
   final int? id;
   final String name;

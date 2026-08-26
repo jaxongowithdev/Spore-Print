@@ -20,31 +20,31 @@ class _WelcomeViewState extends State<WelcomeView> {
 
   static const _pages = [
     (
-      'Lumen Tray',
-      'A memory-training lab for the darkroom. Trays hold the topic, frames hold the picture that makes a fact stick.',
-      Icons.camera_roll_rounded,
+      'Cedar Notch',
+      'A memory-training shop for joinery. Racks hold the topic, marks hold the picture that makes a joint stick.',
+      Icons.carpenter_rounded,
       VisualTheme.nova,
     ),
     (
-      'Trays',
-      'One tray per topic — camera parts, film stocks, chemistry. Set a target and fill it with frames.',
-      Icons.view_agenda_rounded,
+      'Racks',
+      'One rack per topic — dovetails, hardwoods, finishes. Set a target and fill it with marks.',
+      Icons.inventory_2_rounded,
       VisualTheme.sky,
     ),
     (
-      'Frames and anchors',
+      'Marks and anchors',
       'The front is what you get asked. The anchor is the odd picture that answers it. Add a photo if it helps.',
-      Icons.photo_rounded,
+      Icons.edit_rounded,
       VisualTheme.flare,
     ),
     (
-      'Expose, then grade',
-      'The expose queues your weakest frames first. Flip, say the answer out loud, and grade yourself honestly.',
-      Icons.shutter_speed_rounded,
+      'Plane, then grade',
+      'The plane queues your weakest marks first. Flip, say the answer out loud, and grade yourself honestly.',
+      Icons.content_cut_rounded,
       VisualTheme.rose,
     ),
     (
-      'Stays in the locker',
+      'Stays in the loft',
       'No account, no signal, no tracking. Everything lives on this phone and exports as one file whenever you want.',
       Icons.lock_rounded,
       VisualTheme.plum,
@@ -69,22 +69,22 @@ class _WelcomeViewState extends State<WelcomeView> {
 
   Future<void> _seedStarterPack(StorageManager storage) async {
     final missionId = await storage.createContainer(ContainerModel(
-      name: 'Camera regulars',
-      code: 'LMN-01',
-      room: 'Cameras',
-      shelf: 'Shoot',
+      name: 'Shop regulars',
+      code: 'CDR-01',
+      room: 'Joints',
+      shelf: 'Joint',
       capacity: 8,
     ));
 
     const seeds = [
-      ('A box that clicks then waits', 'Shutter — a blink that lasts 1/125 of a second.', 'Image'),
-      ('A glass eye that gets smaller when it is bright', 'Aperture — a pupil squinting in the sun.', 'Story'),
-      ('The number that says how grainy the night will look', 'ISO — a volume knob for light, and for noise.', 'Number'),
-      ('A window you look through, not the one that takes the picture', 'Viewfinder — a letterbox you press your eyebrow to.', 'Sketch'),
-      ('The wheel that chooses how long the blink lasts', 'Shutter speed — a tap vs a long sip of light.', 'Image'),
-      ('A curtain that keeps stray light off the film', 'Lens hood — a baseball cap for the glass.', 'Story'),
-      ('The lever you wind after every shot', 'Advance — a typewriter carriage returning one frame.', 'Sketch'),
-      ('A little window showing 24, then 25', 'Frame counter — a odometer that counts blinks.', 'Number'),
+      ('Fan-shaped fingers that lock two boards', 'Dovetail — two hands with fingers laced, nobody lets go.', 'Image'),
+      ('A square peg sitting in a square hole', 'Mortise — a mouth cut in the timber, waiting.', 'Story'),
+      ('The tongue that fills that mouth', 'Tenon — a handshake that hides inside the wood.', 'Sketch'),
+      ('A step cut along the edge', 'Rabbet — a stair nosing planed into the board.', 'Image'),
+      ('A groove across the grain for a shelf', 'Dado — a trench the shelf sits in like a tram.', 'Story'),
+      ('A football of wood in a matching slot', 'Biscuit — a wooden almond glued between two edges.', 'Sketch'),
+      ('A screw that hides in an angled tunnel', 'Pocket hole — a rabbit burrow for a screw.', 'Image'),
+      ('Two ends meeting at forty-five', 'Miter — a picture-frame corner, no end grain showing.', 'Number'),
     ];
 
     for (final s in seeds) {
@@ -93,10 +93,10 @@ class _WelcomeViewState extends State<WelcomeView> {
         name: s.$1,
         category: s.$3,
         notes: s.$2,
-        condition: 'Latent',
+        condition: 'Rough',
         quantity: 0,
-        keywords: 'camera, starter',
-        estimatedValue: VisualTheme.recallStrength('Latent') * 100,
+        keywords: 'joint, starter',
+        estimatedValue: VisualTheme.recallStrength('Rough') * 100,
       ));
     }
   }
@@ -138,18 +138,11 @@ class _WelcomeViewState extends State<WelcomeView> {
                         children: [
                           const Spacer(),
                           Container(
-                            width: 118,
-                            height: 88,
+                            width: 96,
+                            height: 96,
                             decoration: BoxDecoration(
                               color: p.$4,
-                              borderRadius: BorderRadius.circular(12),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: p.$4.withValues(alpha: 0.32),
-                                  blurRadius: 16,
-                                  offset: const Offset(0, 6),
-                                ),
-                              ],
+                              borderRadius: BorderRadius.circular(VisualTheme.rL),
                             ),
                             child: Icon(p.$3, size: 44, color: Colors.white),
                           ),
@@ -177,12 +170,12 @@ class _WelcomeViewState extends State<WelcomeView> {
                         duration: const Duration(milliseconds: 220),
                         margin: const EdgeInsets.only(right: 6),
                         width: i == _page ? 22 : 8,
-                        height: 8,
+                        height: 4,
                         decoration: BoxDecoration(
                           color: i == _page
                               ? _pages[_page].$4
                               : VisualTheme.mutedOf(context).withValues(alpha: 0.3),
-                          borderRadius: BorderRadius.circular(4),
+                          borderRadius: BorderRadius.circular(1),
                         ),
                       ),
                   ],
@@ -202,7 +195,7 @@ class _WelcomeViewState extends State<WelcomeView> {
                             child: CircularProgressIndicator(
                                 strokeWidth: 2.4, color: Colors.white),
                           )
-                        : const Text('Start with the camera pack'),
+                        : const Text('Start with the shop pack'),
                   ),
                   const SizedBox(height: 10),
                   OutlinedButton(

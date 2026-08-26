@@ -1,5 +1,5 @@
-name: lumen_tray_example
-description: "Lumen Tray - Darkroom memory"
+name: cedar_notch_example
+description: "Cedar Notch - Joinery memory"
 publish_to: 'none'
 version: 1.0.0+1
 environment:

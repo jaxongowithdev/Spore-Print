@@ -40,7 +40,7 @@ class _ContainerDetailViewState extends State<ContainerDetailView> {
         _isLoading = false;
       });
     } catch (e) {
-      debugPrint('Error loading tray: $e');
+      debugPrint('Error loading rack: $e');
       if (mounted) setState(() => _isLoading = false);
     }
   }
@@ -49,8 +49,8 @@ class _ContainerDetailViewState extends State<ContainerDetailView> {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text('Toss this tray?'),
-        content: const Text('Every frame filed under it is removed with it.'),
+        title: const Text('Toss this rack?'),
+        content: const Text('Every mark filed under it is removed with it.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Keep')),
           FilledButton(
@@ -73,12 +73,12 @@ class _ContainerDetailViewState extends State<ContainerDetailView> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     if (_mission == null) {
-      return Scaffold(appBar: AppBar(), body: const Center(child: Text('Tray not found')));
+      return Scaffold(appBar: AppBar(), body: const Center(child: Text('Rack not found')));
     }
 
     final m = _mission!;
     final cues = _cues ?? [];
-    final locked = cues.where((c) => c.condition == 'Print').length;
+    final locked = cues.where((c) => c.condition == 'True').length;
     final pct = m.capacity == 0 ? 0.0 : (cues.length / m.capacity).clamp(0.0, 1.0);
 
     return Scaffold(
@@ -88,7 +88,7 @@ class _ContainerDetailViewState extends State<ContainerDetailView> {
           child: RefreshIndicator(
             onRefresh: _load,
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(18, 4, 18, 110),
+              padding: const EdgeInsets.fromLTRB(18, 4, 18, 24),
               children: [
                 Row(
                   children: [
@@ -100,8 +100,8 @@ class _ContainerDetailViewState extends State<ContainerDetailView> {
                     PopupMenuButton<String>(
                       icon: const Icon(Icons.more_horiz_rounded),
                       itemBuilder: (_) => const [
-                        PopupMenuItem(value: 'edit', child: Text('Edit tray')),
-                        PopupMenuItem(value: 'delete', child: Text('Toss tray')),
+                        PopupMenuItem(value: 'edit', child: Text('Edit rack')),
+                        PopupMenuItem(value: 'delete', child: Text('Toss rack')),
                       ],
                       onSelected: (v) {
                         if (v == 'edit') {
@@ -167,7 +167,7 @@ class _ContainerDetailViewState extends State<ContainerDetailView> {
                     Expanded(
                       child: StatBento(
                         value: '$locked',
-                        label: 'Print',
+                        label: 'True',
                         icon: Icons.check_circle_rounded,
                         tint: VisualTheme.mint,
                       ),
@@ -184,7 +184,7 @@ class _ContainerDetailViewState extends State<ContainerDetailView> {
                   ],
                 ),
                 SectionHead(
-                  title: 'Frames (${cues.length})',
+                  title: 'Marks (${cues.length})',
                   action: 'Add',
                   onAction: () async {
                     final r = await Navigator.push(
@@ -200,7 +200,7 @@ class _ContainerDetailViewState extends State<ContainerDetailView> {
                   BentoTile(
                     fill: VisualTheme.veilOf(context),
                     child: Text(
-                      'Nothing filed here yet. A frame is one fact plus the picture that makes it stick.',
+                      'Nothing filed here yet. A mark is one fact plus the picture that makes it stick.',
                       style: VisualTheme.body(14, color: VisualTheme.mutedOf(context)),
                     ),
                   )
@@ -224,7 +224,7 @@ class _ContainerDetailViewState extends State<ContainerDetailView> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         key: const ValueKey('add_item_button'),
-        heroTag: 'fab_tray_detail',
+        heroTag: 'fab_rack_detail',
         onPressed: () async {
           final r = await Navigator.push(
             context,
@@ -235,7 +235,7 @@ class _ContainerDetailViewState extends State<ContainerDetailView> {
           if (r == true) _load();
         },
         icon: const Icon(Icons.add_rounded),
-        label: const Text('Frame'),
+        label: const Text('Mark'),
       ),
     );
   }

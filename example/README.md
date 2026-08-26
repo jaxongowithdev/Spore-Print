@@ -1,4 +1,4 @@
-# Lumen Tray — example app
+# Cedar Notch — example app
 
 Run the Flutter host:
 
