@@ -1,4 +1,4 @@
-# Kelp Field — example app
+# Brass Atlas — example app
 
 Run the Flutter host:
 

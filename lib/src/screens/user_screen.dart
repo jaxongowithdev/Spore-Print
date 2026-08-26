@@ -25,7 +25,7 @@ class _UserScreenState extends State<UserScreen> {
 
   Future<void> _initializeApp() async {
     try {
-      debugPrint('Kelp Field flooding in…');
+      debugPrint('Brass Atlas unrolling…');
       await _storage.database;
       final prefs = await _storage.getPreferences();
       setState(() {
@@ -68,7 +68,7 @@ class _UserScreenState extends State<UserScreen> {
     }
 
     return MaterialApp(
-      title: 'Kelp Field',
+      title: 'Brass Atlas',
       debugShowCheckedModeBanner: false,
       theme: VisualTheme.lightTheme,
       darkTheme: VisualTheme.darkTheme,
@@ -106,15 +106,15 @@ class _BootScreen extends StatelessWidget {
               height: 88,
               decoration: BoxDecoration(
                 color: Colors.white.withValues(alpha: 0.16),
-                shape: BoxShape.circle,
+                borderRadius: BorderRadius.circular(VisualTheme.rXL),
               ),
-              child: const Icon(Icons.waves_rounded, size: 44, color: Colors.white),
+              child: const Icon(Icons.explore_rounded, size: 44, color: Colors.white),
             ),
             const SizedBox(height: 22),
-            Text('Kelp Field', style: VisualTheme.display(34, color: Colors.white)),
+            Text('Brass Atlas', style: VisualTheme.display(34, color: Colors.white)),
             const SizedBox(height: 6),
             Text(
-              'Waiting on the tide…',
+              'Unrolling the chart…',
               style: VisualTheme.body(15, color: Colors.white.withValues(alpha: 0.8)),
             ),
           ],

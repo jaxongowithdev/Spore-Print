@@ -1,7 +1,7 @@
-// A Pool — one themed set of specs the shorewalker is training on.
-// `room`  -> track (Tidepools, Seaweeds, Birds ...)
-// `shelf` -> stage (Slack, Flood, High, Ebb, Low)
-// `capacity` -> target number of specs
+// A Sheet — one themed set of pins the mapper is training on.
+// `room`  -> track (Cities, Coasts, Rivers ...)
+// `shelf` -> stage (Draft, Ink, Proof, Bound, Filed)
+// `capacity` -> target number of pins
 class ContainerModel {
   final int? id;
   final String name;

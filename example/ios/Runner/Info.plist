@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Kelp Field</string>
+	<string>Brass Atlas</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -15,7 +15,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>Kelp Field</string>
+	<string>Brass Atlas</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -34,9 +34,9 @@
 		<false/>
 	</dict>
 	<key>NSCameraUsageDescription</key>
-	<string>Kelp Field uses your camera so you can photograph a tidepool species and attach it to a memory spec.</string>
+	<string>Brass Atlas uses your camera so you can photograph a place and attach it to a memory pin.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Kelp Field uses your photo library so you can attach a saved picture to a memory spec.</string>
+	<string>Brass Atlas uses your photo library so you can attach a saved picture to a memory pin.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

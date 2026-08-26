@@ -1,4 +1,4 @@
-/// Kelp Field — offline memory-training pool for the shore.
+/// Brass Atlas — offline memory-training chart for places.
 library;
 
 export 'src/screens/user_screen.dart';

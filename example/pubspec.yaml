@@ -1,5 +1,5 @@
-name: kelp_field_example
-description: "Kelp Field - Tidepool memory"
+name: brass_atlas_example
+description: "Brass Atlas - Place memory"
 publish_to: 'none'
 version: 1.0.0+1
 environment:

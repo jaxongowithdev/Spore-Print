@@ -1,16 +1,16 @@
-// Kelp Field — local preferences
+// Brass Atlas — local preferences
 class UserPreferences {
   final String theme; // 'light', 'dark', 'system'
   final String language; // 'en', 'vi', etc.
-  final String capacityUnit; // label for a pool slot
-  final String defaultBoxPrefix; // pool code prefix
+  final String capacityUnit; // label for a sheet slot
+  final String defaultBoxPrefix; // sheet code prefix
   final bool showOnboarding;
 
   UserPreferences({
     this.theme = 'system',
     this.language = 'en',
-    this.capacityUnit = 'specs',
-    this.defaultBoxPrefix = 'KLP',
+    this.capacityUnit = 'pins',
+    this.defaultBoxPrefix = 'BRA',
     this.showOnboarding = true,
   });
 
@@ -28,8 +28,8 @@ class UserPreferences {
     return UserPreferences(
       theme: map['theme'] as String? ?? 'system',
       language: map['language'] as String? ?? 'en',
-      capacityUnit: map['capacityUnit'] as String? ?? 'specs',
-      defaultBoxPrefix: map['defaultBoxPrefix'] as String? ?? 'KLP',
+      capacityUnit: map['capacityUnit'] as String? ?? 'pins',
+      defaultBoxPrefix: map['defaultBoxPrefix'] as String? ?? 'BRA',
       showOnboarding: (map['showOnboarding'] as int? ?? 1) == 1,
     );
   }

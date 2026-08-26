@@ -1,5 +1,5 @@
 name: user_screen
-description: "Kelp Field - Build pools of shore facts, pin each spec to a picture, then dive the weakest ones first. Completely offline."
+description: "Brass Atlas - Build sheets of place facts, pin each location to a picture, then plot the weakest ones first. Completely offline."
 version: 1.0.0+2
 
 environment:

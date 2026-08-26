@@ -1,42 +1,42 @@
 APP NAME
-Kelp Field
+Brass Atlas
 
 SUBTITLE
-Tidepool memory, offline
+Place memory, offline
 
 KEYWORDS
-tidepool,kelp,shore,flashcard,seaweed,study,shells,quiz,cards,learn,anemone,bird
+map,atlas,place,flashcard,city,study,capital,quiz,cards,learn,river,peak
 
 PROMOTION
-Build pools of shore facts, pin each spec to a picture you can't forget, then dive your weakest species first. Grade yourself. Private, offline.
+Build sheets of place facts, pin each location to a picture you can't forget, then plot your weakest places first. Grade yourself. Private, offline.
 
 DESCRIPTION
-Kelp Field is an offline memory-training pool for the shore.
+Brass Atlas is an offline memory-training chart for places.
 
-Everything starts with a pool — one topic you actually need to know. Tidepool animals. Kelp types. Shorebirds. Give it a code, pick a track, and set how many specs you are aiming for.
+Everything starts with a sheet — one topic you actually need to know. Capitals. Coastlines. River systems. Give it a code, pick a track, and set how many pins you are aiming for.
 
-Inside a pool you file specs. The front of a spec is what you get asked; the anchor is the strange picture that answers it — a jam doughnut glued to the rock for an anemone, a leather belt floating in the swell for kelp. Add a photo, tag it, and it is ready to train.
+Inside a sheet you file pins. The front of a pin is what you get asked; the anchor is the strange picture that answers it — a clock drowning in a horseshoe of water for Prague, a stack of sugar cubes in the sun for Lisbon. Add a photo, tag it, and it is ready to train.
 
-The dive queues your weakest specs first: wash, then soak, then drift. Flip a card, say the answer out loud, and grade yourself honestly — Missed, Slack, Got it, or Root. Every grade updates the spec's recall level, bumps its rep count, and feeds the progress rings on your shore notebook.
+The plot queues your weakest pins first: lost, then bear, then fog. Flip a card, say the answer out loud, and grade yourself honestly — Missed, Slack, Got it, or Survey. Every grade updates the pin's recall level, bumps its rep count, and feeds the progress meters on your chart.
 
 WHAT YOU GET
 
-• Pools grouped by track — tidepools, seaweeds, birds, shells, fish, weather, currents
-• Specs with an anchor, a photo, tags and twelve spec types (sketch, story, image, color, sound and more)
-• A dive with weakest-first or starred-only runs, in blocks of 5, 10, 20 or 40
-• Five recall levels — Drift, Soak, Hold, Root, Wash — with a run score at the end of every session
-• A starred dive queue for the specs you want in tonight's run
-• Tide page with recall spread, breakdown by track and by spec type, and total reps
-• Shift log recording every time a spec is reassigned to another pool, with your note
-• Search across spec fronts, anchors, tags and types
+• Sheets grouped by track — cities, coasts, rivers, peaks, borders, routes, ports
+• Pins with an anchor, a photo, tags and twelve pin types (sketch, story, image, number, sound and more)
+• A plot with weakest-first or starred-only runs, in blocks of 5, 10, 20 or 40
+• Five recall levels — Fog, Bear, Fix, Survey, Lost — with a run score at the end of every session
+• A starred plot queue for the pins you want in tonight's run
+• Scale page with recall spread, breakdown by track and by pin type, and total reps
+• Shift log recording every time a pin is reassigned to another sheet, with your note
+• Search across pin fronts, anchors, tags and types
 • Light and dark appearance, or match your phone
 • Export everything to a single JSON file and restore it whenever you want
 
 PRIVATE BY DESIGN
 
-There is no account and no sign-in. Kelp Field makes no network calls at all — pools, specs, photos and dive history live in this app's own storage on your phone. Camera and photo library access are optional and used only when you attach a picture to a spec.
+There is no account and no sign-in. Brass Atlas makes no network calls at all — sheets, pins, photos and plot history live in this app's own storage on your phone. Camera and photo library access are optional and used only when you attach a picture to a pin.
 
-Good for marine-biology students revising for a shore quiz, teachers building a class set of tidepool species, and anyone who wants shore names to stick.
+Good for geography students revising for a place quiz, teachers building a class set of locations, and anyone who wants city names to stick.
 
 UI
-Soft tidepool layout on salt-mint paper with faint wave lines and bubble accents. Literata for headings, Nunito Sans for body. Sea-glass teal, coral, kelp green, anemone pink, sand gold, foam blue and mussel indigo. A floating stadium dock with five labelled tabs (Shore, Pools, Dive, Tide, Hut) and a teal pill on the active tab. Specs are round-cornered cards with a circular letter badge. Progress uses a full circular ring with round caps. Empty states are circles. Light and dark appearance.
+Aged chart-paper layout with a faint map grid and a brass left rule. Fraunces for headings, Figtree for body. Navy, brass gold, olive, terracotta, parchment gold, map-sea blue and burgundy. A flush chart rail with five labelled tabs (Chart, Sheets, Plot, Scale, Desk) and a brass stripe along the top. Pins are tight-cornered slips with a square letter stamp and a colour rule on the left. Progress uses a square frame gauge and flat meters. Empty states are dashed squares. Light and dark appearance.

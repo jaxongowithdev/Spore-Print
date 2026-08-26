@@ -2,4 +2,4 @@
 
 ## 1.0.0
 
-* First release of Kelp Field: pools, specs with anchors, flip-card dive with weakest-first queueing, recall levels, tide stats, shift log, JSON backup — fully offline.
+* First release of Brass Atlas: sheets, pins with anchors, flip-card plot with weakest-first queueing, recall levels, scale stats, shift log, JSON backup — fully offline.

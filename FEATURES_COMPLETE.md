@@ -1,9 +1,9 @@
-# Kelp Field — feature set
+# Brass Atlas — feature set
 
-- Pools with track, stage, code and target spec count
-- Specs with front, anchor, type, tags, optional photo and starred queue
-- Dive: weakest-first or starred-only, flip specs, self-grade, run score
-- Tide: recall spread, by track, by spec type, total reps
+- Sheets with track, stage, code and target pin count
+- Pins with front, anchor, type, tags, optional photo and starred queue
+- Plot: weakest-first or starred-only, flip pins, self-grade, run score
+- Scale: recall spread, by track, by pin type, total reps
 - Shift log for reassigns
 - Search, JSON export/restore, light/dark appearance
 - Fully offline

@@ -53,7 +53,7 @@ class _MoveItemViewState extends State<MoveItemView> {
         _isLoading = false;
       });
     } catch (e) {
-      debugPrint('Error loading pools: $e');
+      debugPrint('Error loading sheets: $e');
       if (mounted) setState(() => _isLoading = false);
     }
   }
@@ -65,8 +65,8 @@ class _MoveItemViewState extends State<MoveItemView> {
       final confirm = await showDialog<bool>(
         context: context,
         builder: (_) => AlertDialog(
-          title: const Text('Pool is at target'),
-          content: Text('"${_picked!.name}" already holds ${_picked!.capacity} specs. Reassign anyway?'),
+          title: const Text('Sheet is at target'),
+          content: Text('"${_picked!.name}" already holds ${_picked!.capacity} pins. Reassign anyway?'),
           actions: [
             TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
             FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Reassign')),
@@ -106,7 +106,7 @@ class _MoveItemViewState extends State<MoveItemView> {
                         ),
                       ],
                     ),
-                    Text('Reassign spec',
+                    Text('Reassign pin',
                         style: VisualTheme.display(30, color: VisualTheme.inkOf(context))),
                     const SizedBox(height: 18),
                     BentoTile(
@@ -122,18 +122,18 @@ class _MoveItemViewState extends State<MoveItemView> {
                               style: VisualTheme.display(22, color: Colors.white)),
                           const SizedBox(height: 8),
                           Text(
-                            'now in ${_current?.name ?? 'an unknown pool'}',
+                            'now in ${_current?.name ?? 'an unknown sheet'}',
                             style: VisualTheme.body(13.5,
                                 color: Colors.white.withValues(alpha: 0.85)),
                           ),
                         ],
                       ),
                     ),
-                    const SectionHead(title: 'Destination pool'),
+                    const SectionHead(title: 'Destination sheet'),
                     if (_targets == null || _targets!.isEmpty)
                       BentoTile(
                         fill: VisualTheme.veilOf(context),
-                        child: Text('No other pool to move into yet.',
+                        child: Text('No other sheet to move into yet.',
                             style: VisualTheme.body(14, color: VisualTheme.mutedOf(context))),
                       )
                     else
@@ -196,7 +196,7 @@ class _MoveItemViewState extends State<MoveItemView> {
                         maxLines: 2,
                         decoration: const InputDecoration(
                           labelText: 'Note (optional)',
-                          hintText: 'e.g. grouping for the shore walk',
+                          hintText: 'e.g. grouping for the chart quiz',
                         ),
                       ),
                     ),

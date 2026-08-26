@@ -51,7 +51,7 @@ class _ContainerListViewState extends State<ContainerListView> {
         _isLoading = false;
       });
     } catch (e) {
-      debugPrint('Error loading pools: $e');
+      debugPrint('Error loading sheets: $e');
       if (mounted) setState(() => _isLoading = false);
     }
   }
@@ -91,7 +91,7 @@ class _ContainerListViewState extends State<ContainerListView> {
                             Row(
                               children: [
                                 Expanded(
-                                  child: Text('Pools',
+                                  child: Text('Sheets',
                                       style: VisualTheme.display(32,
                                           color: VisualTheme.inkOf(context))),
                                 ),
@@ -109,7 +109,7 @@ class _ContainerListViewState extends State<ContainerListView> {
                                 ),
                               ],
                             ),
-                            Text('Each pool is one themed set of specs.',
+                            Text('Each sheet is one themed set of pins.',
                                 style: VisualTheme.body(14,
                                     color: VisualTheme.mutedOf(context))),
                             const SizedBox(height: 16),
@@ -167,12 +167,12 @@ class _ContainerListViewState extends State<ContainerListView> {
                       SliverFillRemaining(
                         hasScrollBody: false,
                         child: EmptyOrbit(
-                          icon: Icons.water_rounded,
+                          icon: Icons.grid_view_rounded,
                           tint: VisualTheme.sky,
-                          title: 'No pools here',
+                          title: 'No sheets here',
                           body:
-                              'A pool holds one topic — tidepool animals, kelp types, shorebirds.',
-                          actionLabel: 'Open a pool',
+                              'A sheet holds one topic — capitals, coastlines, river systems.',
+                          actionLabel: 'Open a sheet',
                           onAction: () async {
                             final r = await Navigator.push(context,
                                 MaterialPageRoute(builder: (_) => const ContainerFormView()));
@@ -182,7 +182,7 @@ class _ContainerListViewState extends State<ContainerListView> {
                       )
                     else
                       SliverPadding(
-                        padding: const EdgeInsets.fromLTRB(18, 0, 18, 100),
+                        padding: const EdgeInsets.fromLTRB(18, 0, 18, 24),
                         sliver: SliverGrid(
                           gridDelegate:
                               const SliverGridDelegateWithFixedCrossAxisCount(
@@ -221,14 +221,14 @@ class _ContainerListViewState extends State<ContainerListView> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         key: const ValueKey('fab_add_container'),
-        heroTag: 'fab_pools',
+        heroTag: 'fab_sheets',
         onPressed: () async {
           final r = await Navigator.push(
               context, MaterialPageRoute(builder: (_) => const ContainerFormView()));
           if (r == true) _load();
         },
         icon: const Icon(Icons.add_rounded),
-        label: const Text('Pool'),
+        label: const Text('Sheet'),
       ),
     );
   }

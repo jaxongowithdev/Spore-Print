@@ -1,4 +1,4 @@
-// A Spec — one memorised species inside a pool.
+// A Pin — one memorised place inside a sheet.
 // `quantity` -> reps done, `condition` -> recall level,
 // `estimatedValue` -> mastery score 0-100, `purchaseDate` -> last drilled
 class InventoryItemModel {
@@ -7,7 +7,7 @@ class InventoryItemModel {
   final String name;
   final String category;
   final int quantity;
-  final String condition; // Drift, Soak, Hold, Root, Wash
+  final String condition; // Fog, Bear, Fix, Survey, Lost
   final String? purchaseDate;
   final double? estimatedValue;
   final String? notes;
@@ -23,7 +23,7 @@ class InventoryItemModel {
     required this.name,
     required this.category,
     this.quantity = 1,
-    this.condition = 'Drift',
+    this.condition = 'Fog',
     this.purchaseDate,
     this.estimatedValue,
     this.notes,
@@ -61,7 +61,7 @@ class InventoryItemModel {
       name: map['name'] as String,
       category: map['category'] as String,
       quantity: map['quantity'] as int? ?? 1,
-      condition: map['condition'] as String? ?? 'Drift',
+      condition: map['condition'] as String? ?? 'Fog',
       purchaseDate: map['purchaseDate'] as String?,
       estimatedValue: map['estimatedValue'] as double?,
       notes: map['notes'] as String?,

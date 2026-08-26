@@ -42,11 +42,11 @@ class _HomeViewState extends State<HomeView> {
   ];
 
   static const _briefings = [
-    'Say the species out loud before you flip the spec. Recall beats reread.',
-    'Anchor every creature to a stretch of shore you already walk — pier, rock, tide line.',
-    'Three short dives across a week beat one long one on Sunday night.',
-    'A spec that keeps slipping needs a stranger picture, not another reread.',
-    'Mark a spec Root only after you recall it cold, twice, on different days.',
+    'Say the place out loud before you flip the pin. Recall beats reread.',
+    'Anchor every city to a street you already walk — river, square, hill.',
+    'Three short plots across a week beat one long one on Sunday night.',
+    'A pin that keeps slipping needs a stranger picture, not another reread.',
+    'Mark a pin Survey only after you recall it cold, twice, on different days.',
   ];
 
   @override
@@ -80,16 +80,16 @@ class _HomeViewState extends State<HomeView> {
         _isLoading = false;
       });
     } catch (e) {
-      debugPrint('Error loading shore: $e');
+      debugPrint('Error loading chart: $e');
       if (mounted) setState(() => _isLoading = false);
     }
   }
 
   String get _greeting {
     final h = DateTime.now().hour;
-    if (h < 12) return 'Morning, shorewalker';
-    if (h < 18) return 'Afternoon, shorewalker';
-    return 'Evening, shorewalker';
+    if (h < 12) return 'Morning, mapper';
+    if (h < 18) return 'Afternoon, mapper';
+    return 'Evening, mapper';
   }
 
   @override
@@ -108,7 +108,7 @@ class _HomeViewState extends State<HomeView> {
             : RefreshIndicator(
                 onRefresh: _loadData,
                 child: ListView(
-                  padding: const EdgeInsets.fromLTRB(18, 6, 18, 96),
+                  padding: const EdgeInsets.fromLTRB(18, 6, 18, 24),
                   children: [
                     // ---------- header ----------
                     Row(
@@ -121,7 +121,7 @@ class _HomeViewState extends State<HomeView> {
                                   style: VisualTheme.body(13.5,
                                       color: VisualTheme.mutedOf(context), w: FontWeight.w700)),
                               const SizedBox(height: 2),
-                              Text('The shore',
+                              Text('The chart',
                                   style: VisualTheme.display(32, color: VisualTheme.inkOf(context))),
                             ],
                           ),
@@ -154,7 +154,7 @@ class _HomeViewState extends State<HomeView> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('SPECS IN THE POOL',
+                                Text('PINS ON THE SHEET',
                                     style: VisualTheme.tag(11,
                                         color: Colors.white.withValues(alpha: 0.72))),
                                 const SizedBox(height: 8),
@@ -162,8 +162,8 @@ class _HomeViewState extends State<HomeView> {
                                     style: VisualTheme.display(46, color: Colors.white)),
                                 Text(
                                   total == 0
-                                      ? 'no specs filed yet'
-                                      : 'specs across $missionCount ${missionCount == 1 ? 'pool' : 'pools'}',
+                                      ? 'no pins filed yet'
+                                      : 'pins across $missionCount ${missionCount == 1 ? 'sheet' : 'sheets'}',
                                   style: VisualTheme.body(13.5,
                                       color: Colors.white.withValues(alpha: 0.85)),
                                 ),
@@ -187,7 +187,7 @@ class _HomeViewState extends State<HomeView> {
                               children: [
                                 Text('${(mastery * 100).round()}%',
                                     style: VisualTheme.display(20, color: Colors.white)),
-                                Text('root',
+                                Text('survey',
                                     style: VisualTheme.tag(9,
                                         color: Colors.white.withValues(alpha: 0.75))),
                               ],
@@ -205,9 +205,9 @@ class _HomeViewState extends State<HomeView> {
                         Expanded(
                           child: StatBento(
                             value: '${_deck.length}',
-                            label: 'In the dive queue',
-                            caption: _deck.isEmpty ? 'star a spec' : 'ready to run',
-                            icon: Icons.scuba_diving_rounded,
+                            label: 'In the plot queue',
+                            caption: _deck.isEmpty ? 'star a pin' : 'ready to run',
+                            icon: Icons.near_me_rounded,
                             tint: VisualTheme.flare,
                             onTap: () => widget.onJump?.call(2),
                           ),
@@ -216,9 +216,9 @@ class _HomeViewState extends State<HomeView> {
                         Expanded(
                           child: StatBento(
                             value: '$missionCount',
-                            label: 'Pools',
+                            label: 'Sheets',
                             caption: '${_stats?['emptyContainers'] ?? 0} still empty',
-                            icon: Icons.water_rounded,
+                            icon: Icons.grid_view_rounded,
                             tint: VisualTheme.sky,
                             onTap: () => widget.onJump?.call(1),
                           ),
@@ -232,7 +232,7 @@ class _HomeViewState extends State<HomeView> {
                         Expanded(
                           child: StatBento(
                             value: '$_locked',
-                            label: 'Root specs',
+                            label: 'Survey pins',
                             caption: 'recalled cold',
                             icon: Icons.check_circle_rounded,
                             tint: VisualTheme.mint,
@@ -243,7 +243,7 @@ class _HomeViewState extends State<HomeView> {
                         Expanded(
                           child: StatBento(
                             value: '${total - _locked}',
-                            label: 'Still slack',
+                            label: 'Still fog',
                             caption: 'run these first',
                             icon: Icons.trending_up_rounded,
                             tint: VisualTheme.rose,
@@ -255,7 +255,7 @@ class _HomeViewState extends State<HomeView> {
 
                     // ---------- missions strip ----------
                     SectionHead(
-                      title: 'Pools on the shore',
+                      title: 'Sheets on the chart',
                       action: 'All',
                       onAction: () => widget.onJump?.call(1),
                     ),
@@ -283,10 +283,10 @@ class _HomeViewState extends State<HomeView> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text('Open your first pool',
+                                  Text('Open your first sheet',
                                       style: VisualTheme.heading(16,
                                           color: VisualTheme.inkOf(context), w: FontWeight.w700)),
-                                  Text('Tidepool animals, kelp types, shorebirds…',
+                                  Text('Capitals, coastlines, river systems…',
                                       style: VisualTheme.body(12.5,
                                           color: VisualTheme.mutedOf(context))),
                                 ],
@@ -349,7 +349,7 @@ class _HomeViewState extends State<HomeView> {
                                     const Spacer(),
                                     MeterBar(value: pct, color: accent, height: 6),
                                     const SizedBox(height: 6),
-                                    Text('$count / ${m.capacity} specs',
+                                    Text('$count / ${m.capacity} pins',
                                         style: VisualTheme.body(11.5,
                                             color: VisualTheme.mutedOf(context))),
                                   ],
@@ -361,9 +361,9 @@ class _HomeViewState extends State<HomeView> {
                       ),
 
                     // ---------- drill call to action ----------
-                    const SectionHead(title: 'Tonight’s dive'),
+                    const SectionHead(title: 'Tonight’s plot'),
                     BentoTile(
-                      fill: VisualTheme.getConditionColor('Soak').withValues(alpha: 0.12),
+                      fill: VisualTheme.getConditionColor('Bear').withValues(alpha: 0.12),
                       onTap: () => widget.onJump?.call(2),
                       child: Row(
                         children: [
@@ -382,14 +382,14 @@ class _HomeViewState extends State<HomeView> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('Start a dive',
+                                Text('Start a plot',
                                     style: VisualTheme.heading(17,
                                         color: VisualTheme.inkOf(context), w: FontWeight.w700)),
                                 const SizedBox(height: 2),
                                 Text(
                                   total == 0
-                                      ? 'Add a few specs and the queue fills itself.'
-                                      : 'Weakest specs first — flip, answer, grade.',
+                                      ? 'Add a few pins and the queue fills itself.'
+                                      : 'Weakest pins first — flip, answer, grade.',
                                   style: VisualTheme.body(13,
                                       color: VisualTheme.mutedOf(context)),
                                 ),
@@ -427,7 +427,7 @@ class _HomeViewState extends State<HomeView> {
                     ],
 
                     // ---------- briefing ----------
-                    const SectionHead(title: 'Shore note'),
+                    const SectionHead(title: 'Chart note'),
                     BentoTile(
                       fill: VisualTheme.veilOf(context),
                       child: Row(
@@ -457,7 +457,7 @@ class _HomeViewState extends State<HomeView> {
           if (r == true) _loadData();
         },
         icon: const Icon(Icons.add_rounded),
-        label: const Text('New spec'),
+        label: const Text('New pin'),
       ),
     );
   }

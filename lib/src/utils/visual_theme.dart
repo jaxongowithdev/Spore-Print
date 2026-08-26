@@ -1,39 +1,39 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-/// Kelp Field — a tidal "pool" system.
-/// Soft waves, sea-glass surfaces, literary headings, kelp ink.
+/// Brass Atlas — a cartographic "sheet" system.
+/// Aged paper, brass rules, navy ink, serif chart headings.
 class VisualTheme {
   // ---- Core hues -------------------------------------------------------
-  static const Color nova = Color(0xFF1A8A7A); // sea glass — primary
-  static const Color flare = Color(0xFFE07A5F); // coral — secondary
-  static const Color mint = Color(0xFF3D6B3A); // kelp — success / root
-  static const Color rose = Color(0xFFD45D7A); // anemone — wash
-  static const Color sun = Color(0xFFE2B84A); // sand
-  static const Color sky = Color(0xFF4A9BB8); // foam
-  static const Color plum = Color(0xFF4E5A8A); // mussel
+  static const Color nova = Color(0xFF1E3A5F); // navy — primary
+  static const Color flare = Color(0xFFC4A35A); // brass — secondary
+  static const Color mint = Color(0xFF5A7A4A); // olive — survey / locked
+  static const Color rose = Color(0xFFC45C3A); // terracotta — lost
+  static const Color sun = Color(0xFFD4B56A); // parchment gold
+  static const Color sky = Color(0xFF3D6B8A); // map sea
+  static const Color plum = Color(0xFF6B3A4A); // burgundy
 
   // ---- Neutrals --------------------------------------------------------
-  static const Color canvas = Color(0xFFEAF4F2); // salt mint
-  static const Color surface = Color(0xFFF7FCFB);
-  static const Color veil = Color(0xFFD8EBE7);
-  static const Color ink = Color(0xFF14302C);
-  static const Color muted = Color(0xFF5A7872);
+  static const Color canvas = Color(0xFFF3EBD8); // aged paper
+  static const Color surface = Color(0xFFFBF6EA);
+  static const Color veil = Color(0xFFE8DCC4);
+  static const Color ink = Color(0xFF1C2838);
+  static const Color muted = Color(0xFF6A6458);
 
-  static const Color night = Color(0xFF0C1A18); // deep tide
-  static const Color nightSurface = Color(0xFF142624);
-  static const Color nightVeil = Color(0xFF1C3330);
-  static const Color nightInk = Color(0xFFEAF4F2);
+  static const Color night = Color(0xFF121820); // chart table at night
+  static const Color nightSurface = Color(0xFF1A2430);
+  static const Color nightVeil = Color(0xFF243040);
+  static const Color nightInk = Color(0xFFF3EBD8);
 
-  // ---- Radii — organic tide pools --------------------------------------
-  static const double rXL = 22;
-  static const double rL = 18;
-  static const double rM = 14;
-  static const double rS = 20;
+  // ---- Radii — tight chart corners -------------------------------------
+  static const double rXL = 10;
+  static const double rL = 8;
+  static const double rM = 6;
+  static const double rS = 4;
 
   static List<BoxShadow> softShadow(bool dark) => dark
-      ? const [BoxShadow(color: Color(0x55000000), blurRadius: 16, offset: Offset(0, 6))]
-      : const [BoxShadow(color: Color(0x1A1A8A7A), blurRadius: 18, offset: Offset(0, 8))];
+      ? const [BoxShadow(color: Color(0x66000000), blurRadius: 10, offset: Offset(0, 3))]
+      : const [BoxShadow(color: Color(0x221E3A5F), blurRadius: 8, offset: Offset(0, 3))];
 
   static Color surfaceOf(BuildContext c) =>
       Theme.of(c).brightness == Brightness.dark ? nightSurface : surface;
@@ -50,28 +50,28 @@ class VisualTheme {
 
   // ---- Type ------------------------------------------------------------
   static TextStyle display(double size, {Color? color, FontWeight w = FontWeight.w700}) =>
-      GoogleFonts.literata(
+      GoogleFonts.fraunces(
         fontSize: size,
         fontWeight: w,
-        height: 1.12,
-        letterSpacing: -0.4,
+        height: 1.08,
+        letterSpacing: -0.2,
         color: color,
       );
 
   static TextStyle heading(double size, {Color? color, FontWeight w = FontWeight.w600}) =>
-      GoogleFonts.literata(
+      GoogleFonts.fraunces(
         fontSize: size,
         fontWeight: w,
-        height: 1.25,
-        letterSpacing: -0.15,
+        height: 1.22,
+        letterSpacing: -0.05,
         color: color,
       );
 
   static TextStyle body(double size, {Color? color, FontWeight w = FontWeight.w500}) =>
-      GoogleFonts.nunitoSans(fontSize: size, fontWeight: w, height: 1.5, color: color);
+      GoogleFonts.figtree(fontSize: size, fontWeight: w, height: 1.48, color: color);
 
   static TextStyle tag(double size, {Color? color, FontWeight w = FontWeight.w800}) =>
-      GoogleFonts.nunitoSans(fontSize: size, fontWeight: w, letterSpacing: 1.0, color: color);
+      GoogleFonts.figtree(fontSize: size, fontWeight: w, letterSpacing: 1.2, color: color);
 
   // ---- Themes ----------------------------------------------------------
   static ThemeData get lightTheme {
@@ -89,9 +89,9 @@ class VisualTheme {
       brightness: Brightness.light,
       colorScheme: scheme,
       scaffoldBackgroundColor: canvas,
-      dividerColor: const Color(0x1A1A8A7A),
+      dividerColor: const Color(0x331E3A5F),
       splashFactory: InkRipple.splashFactory,
-      textTheme: GoogleFonts.nunitoSansTextTheme(ThemeData.light().textTheme)
+      textTheme: GoogleFonts.figtreeTextTheme(ThemeData.light().textTheme)
           .apply(bodyColor: ink, displayColor: ink),
       cardTheme: CardThemeData(
         elevation: 0,
@@ -107,12 +107,12 @@ class VisualTheme {
         foregroundColor: ink,
         titleTextStyle: heading(24, color: ink, w: FontWeight.w700),
       ),
-      floatingActionButtonTheme: const FloatingActionButtonThemeData(
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
         elevation: 0,
         backgroundColor: nova,
         foregroundColor: Colors.white,
-        shape: StadiumBorder(),
-        extendedPadding: EdgeInsets.symmetric(horizontal: 22),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(rM)),
+        extendedPadding: const EdgeInsets.symmetric(horizontal: 20),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
@@ -123,7 +123,7 @@ class VisualTheme {
         enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(rM), borderSide: BorderSide.none),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(rM),
-          borderSide: const BorderSide(color: nova, width: 1.8),
+          borderSide: const BorderSide(color: nova, width: 1.6),
         ),
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       ),
@@ -133,22 +133,22 @@ class VisualTheme {
           foregroundColor: Colors.white,
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(rM)),
-          textStyle: GoogleFonts.nunitoSans(fontWeight: FontWeight.w800, fontSize: 16, letterSpacing: 0.2),
+          textStyle: GoogleFonts.figtree(fontWeight: FontWeight.w800, fontSize: 16, letterSpacing: 0.2),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: nova,
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-          side: const BorderSide(color: Color(0x331A8A7A), width: 1.5),
+          side: const BorderSide(color: Color(0x331E3A5F), width: 1.5),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(rM)),
-          textStyle: GoogleFonts.nunitoSans(fontWeight: FontWeight.w800, fontSize: 15),
+          textStyle: GoogleFonts.figtree(fontWeight: FontWeight.w800, fontSize: 15),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: nova,
-          textStyle: GoogleFonts.nunitoSans(fontWeight: FontWeight.w800, fontSize: 15),
+          textStyle: GoogleFonts.figtree(fontWeight: FontWeight.w800, fontSize: 15),
         ),
       ),
       snackBarTheme: SnackBarThemeData(
@@ -171,7 +171,7 @@ class VisualTheme {
     final scheme = ColorScheme.fromSeed(
       seedColor: nova,
       brightness: Brightness.dark,
-      primary: const Color(0xFF5EC4B4),
+      primary: const Color(0xFF8BB0D4),
       secondary: flare,
       tertiary: mint,
       surface: nightSurface,
@@ -182,9 +182,9 @@ class VisualTheme {
       brightness: Brightness.dark,
       colorScheme: scheme,
       scaffoldBackgroundColor: night,
-      dividerColor: const Color(0x335EC4B4),
+      dividerColor: const Color(0x338BB0D4),
       splashFactory: InkRipple.splashFactory,
-      textTheme: GoogleFonts.nunitoSansTextTheme(ThemeData.dark().textTheme)
+      textTheme: GoogleFonts.figtreeTextTheme(ThemeData.dark().textTheme)
           .apply(bodyColor: nightInk, displayColor: nightInk),
       cardTheme: CardThemeData(
         elevation: 0,
@@ -200,12 +200,12 @@ class VisualTheme {
         foregroundColor: nightInk,
         titleTextStyle: heading(24, color: nightInk, w: FontWeight.w700),
       ),
-      floatingActionButtonTheme: const FloatingActionButtonThemeData(
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
         elevation: 0,
-        backgroundColor: Color(0xFF5EC4B4),
-        foregroundColor: Color(0xFF0C1A18),
-        shape: StadiumBorder(),
-        extendedPadding: EdgeInsets.symmetric(horizontal: 22),
+        backgroundColor: const Color(0xFF8BB0D4),
+        foregroundColor: const Color(0xFF121820),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(rM)),
+        extendedPadding: const EdgeInsets.symmetric(horizontal: 20),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
@@ -216,32 +216,32 @@ class VisualTheme {
         enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(rM), borderSide: BorderSide.none),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(rM),
-          borderSide: const BorderSide(color: Color(0xFF5EC4B4), width: 1.8),
+          borderSide: const BorderSide(color: Color(0xFF8BB0D4), width: 1.6),
         ),
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: const Color(0xFF5EC4B4),
+          backgroundColor: const Color(0xFF8BB0D4),
           foregroundColor: night,
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(rM)),
-          textStyle: GoogleFonts.nunitoSans(fontWeight: FontWeight.w800, fontSize: 16),
+          textStyle: GoogleFonts.figtree(fontWeight: FontWeight.w800, fontSize: 16),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: const Color(0xFF5EC4B4),
+          foregroundColor: const Color(0xFF8BB0D4),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-          side: const BorderSide(color: Color(0x555EC4B4), width: 1.5),
+          side: const BorderSide(color: Color(0x558BB0D4), width: 1.5),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(rM)),
-          textStyle: GoogleFonts.nunitoSans(fontWeight: FontWeight.w800, fontSize: 15),
+          textStyle: GoogleFonts.figtree(fontWeight: FontWeight.w800, fontSize: 15),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: const Color(0xFF5EC4B4),
-          textStyle: GoogleFonts.nunitoSans(fontWeight: FontWeight.w800, fontSize: 15),
+          foregroundColor: const Color(0xFF8BB0D4),
+          textStyle: GoogleFonts.figtree(fontWeight: FontWeight.w800, fontSize: 15),
         ),
       ),
       snackBarTheme: SnackBarThemeData(
@@ -256,13 +256,13 @@ class VisualTheme {
         titleTextStyle: heading(20, color: nightInk, w: FontWeight.w700),
         contentTextStyle: body(15, color: nightInk.withValues(alpha: 0.7)),
       ),
-      progressIndicatorTheme: const ProgressIndicatorThemeData(color: Color(0xFF5EC4B4)),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(color: Color(0xFF8BB0D4)),
     );
   }
 
   // ---- Domain colors ---------------------------------------------------
 
-  /// Spec types used across Kelp Field.
+  /// Pin types used across Brass Atlas.
   static const List<String> cueTypes = [
     'Sketch',
     'Story',
@@ -279,17 +279,17 @@ class VisualTheme {
   ];
 
   /// Recall levels, weakest first.
-  static const List<String> recallLevels = ['Drift', 'Soak', 'Hold', 'Root', 'Wash'];
+  static const List<String> recallLevels = ['Fog', 'Bear', 'Fix', 'Survey', 'Lost'];
 
-  /// Pool tracks.
+  /// Sheet tracks.
   static const List<String> tracks = [
-    'Tidepools',
-    'Seaweeds',
-    'Birds',
-    'Shells',
-    'Fish',
-    'Weather',
-    'Currents',
+    'Cities',
+    'Coasts',
+    'Rivers',
+    'Peaks',
+    'Borders',
+    'Routes',
+    'Ports',
     'General',
   ];
 
@@ -301,11 +301,11 @@ class VisualTheme {
       'Number': mint,
       'Acronym': plum,
       'Rhyme': sun,
-      'Chunk': Color(0xFF4C8B6E),
-      'Link': Color(0xFF6A7F9A),
-      'Color': Color(0xFF3F8A86),
+      'Chunk': Color(0xFF4C6B5A),
+      'Link': Color(0xFF5A6A8A),
+      'Color': Color(0xFF8A5A3A),
       'Sound': sky,
-      'Sequence': Color(0xFF5A7C8A),
+      'Sequence': Color(0xFF3A5A6A),
       'Other': muted,
     };
     return map[category] ?? muted;
@@ -313,15 +313,15 @@ class VisualTheme {
 
   static Color getConditionColor(String condition) {
     switch (condition.toLowerCase()) {
-      case 'drift':
+      case 'fog':
         return sky;
-      case 'soak':
+      case 'bear':
         return flare;
-      case 'hold':
+      case 'fix':
         return sun;
-      case 'root':
+      case 'survey':
         return mint;
-      case 'wash':
+      case 'lost':
         return rose;
       default:
         return muted;
@@ -330,15 +330,15 @@ class VisualTheme {
 
   static double recallStrength(String condition) {
     switch (condition.toLowerCase()) {
-      case 'drift':
+      case 'fog':
         return 0.25;
-      case 'soak':
+      case 'bear':
         return 0.40;
-      case 'hold':
+      case 'fix':
         return 0.70;
-      case 'root':
+      case 'survey':
         return 1.0;
-      case 'wash':
+      case 'lost':
         return 0.12;
       default:
         return 0.3;
@@ -347,22 +347,22 @@ class VisualTheme {
 
   static IconData trackIcon(String track) {
     switch (track) {
-      case 'Tidepools':
+      case 'Cities':
+        return Icons.location_city_rounded;
+      case 'Coasts':
+        return Icons.beach_access_rounded;
+      case 'Rivers':
         return Icons.water_rounded;
-      case 'Seaweeds':
-        return Icons.grass_rounded;
-      case 'Birds':
-        return Icons.flutter_dash_rounded;
-      case 'Shells':
-        return Icons.spa_rounded;
-      case 'Fish':
-        return Icons.set_meal_rounded;
-      case 'Weather':
-        return Icons.air_rounded;
-      case 'Currents':
-        return Icons.waves_rounded;
+      case 'Peaks':
+        return Icons.landscape_rounded;
+      case 'Borders':
+        return Icons.flag_rounded;
+      case 'Routes':
+        return Icons.alt_route_rounded;
+      case 'Ports':
+        return Icons.anchor_rounded;
       default:
-        return Icons.water_drop_rounded;
+        return Icons.map_rounded;
     }
   }
 }

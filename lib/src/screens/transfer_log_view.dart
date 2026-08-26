@@ -33,12 +33,12 @@ class _TransferLogViewState extends State<TransferLogView> {
       for (final log in logs) {
         if (!_cueNames.containsKey(log.itemId)) {
           final cue = await _storage.getItem(log.itemId);
-          _cueNames[log.itemId] = cue?.name ?? 'Dropped spec';
+          _cueNames[log.itemId] = cue?.name ?? 'Dropped pin';
         }
         for (final id in [log.fromContainerId, log.toContainerId]) {
           if (!_missionNames.containsKey(id)) {
             final m = await _storage.getContainer(id);
-            _missionNames[id] = m?.name ?? 'Tossed pool';
+            _missionNames[id] = m?.name ?? 'Tossed sheet';
           }
         }
       }
@@ -85,7 +85,7 @@ class _TransferLogViewState extends State<TransferLogView> {
                             icon: Icons.route_rounded,
                             tint: VisualTheme.sky,
                             title: 'No reassigns yet',
-                            body: 'Every time a spec changes pool, the move lands here with its note.',
+                            body: 'Every time a pin changes sheet, the move lands here with its note.',
                           )
                         : RefreshIndicator(
                             onRefresh: _load,
@@ -158,7 +158,7 @@ class _TransferLogViewState extends State<TransferLogView> {
                                                   children: [
                                                     Expanded(
                                                       child: Text(
-                                                        _cueNames[log.itemId] ?? 'Spec',
+                                                        _cueNames[log.itemId] ?? 'Pin',
                                                         maxLines: 1,
                                                         overflow: TextOverflow.ellipsis,
                                                         style: VisualTheme.heading(16,

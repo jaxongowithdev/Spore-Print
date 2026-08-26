@@ -46,7 +46,7 @@ class _ItemDetailViewState extends State<ItemDetailView> {
         setState(() => _isLoading = false);
       }
     } catch (e) {
-      debugPrint('Error loading spec: $e');
+      debugPrint('Error loading pin: $e');
       if (mounted) setState(() => _isLoading = false);
     }
   }
@@ -58,7 +58,7 @@ class _ItemDetailViewState extends State<ItemDetailView> {
     setState(() => _cue = updated);
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(updated.isFavorite ? 'Added to the dive queue' : 'Removed from the dive queue'),
+        content: Text(updated.isFavorite ? 'Added to the plot queue' : 'Removed from the plot queue'),
         duration: const Duration(seconds: 1),
       ));
     }
@@ -78,8 +78,8 @@ class _ItemDetailViewState extends State<ItemDetailView> {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text('Drop this spec?'),
-        content: const Text('It leaves the pool and the dive queue.'),
+        title: const Text('Drop this pin?'),
+        content: const Text('It leaves the sheet and the plot queue.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Keep')),
           FilledButton(
@@ -102,7 +102,7 @@ class _ItemDetailViewState extends State<ItemDetailView> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     if (_cue == null) {
-      return Scaffold(appBar: AppBar(), body: const Center(child: Text('Spec not found')));
+      return Scaffold(appBar: AppBar(), body: const Center(child: Text('Pin not found')));
     }
 
     final cue = _cue!;
@@ -137,9 +137,9 @@ class _ItemDetailViewState extends State<ItemDetailView> {
                   PopupMenuButton<String>(
                     icon: const Icon(Icons.more_horiz_rounded),
                     itemBuilder: (_) => const [
-                      PopupMenuItem(value: 'move', child: Text('Reassign to a pool')),
-                      PopupMenuItem(value: 'edit', child: Text('Edit spec')),
-                      PopupMenuItem(value: 'delete', child: Text('Drop spec')),
+                      PopupMenuItem(value: 'move', child: Text('Reassign to a sheet')),
+                      PopupMenuItem(value: 'edit', child: Text('Edit pin')),
+                      PopupMenuItem(value: 'delete', child: Text('Drop pin')),
                     ],
                     onSelected: (v) {
                       if (v == 'move') {
@@ -295,7 +295,7 @@ class _ItemDetailViewState extends State<ItemDetailView> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(_mission?.name ?? 'Unknown pool',
+                          Text(_mission?.name ?? 'Unknown sheet',
                               style: VisualTheme.heading(16,
                                   color: VisualTheme.inkOf(context), w: FontWeight.w700)),
                           Text(

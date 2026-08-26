@@ -1,4 +1,4 @@
-// Reassign log — a spec moving from one pool to another
+// Reassign log — a pin moving from one sheet to another
 class TransferHistoryModel {
   final int? id;
   final int itemId;

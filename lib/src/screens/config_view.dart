@@ -52,10 +52,10 @@ class _ConfigViewState extends State<ConfigView> {
           XFile.fromData(
             Uint8List.fromList(utf8.encode(jsonString)),
             mimeType: 'application/json',
-            name: 'kelp_field_${DateTime.now().millisecondsSinceEpoch}.json',
+            name: 'brass_atlas_${DateTime.now().millisecondsSinceEpoch}.json',
           )
         ],
-        text: 'Kelp Field backup',
+        text: 'Brass Atlas backup',
       );
       if (mounted) {
         ScaffoldMessenger.of(context)
@@ -74,7 +74,7 @@ class _ConfigViewState extends State<ConfigView> {
       context: context,
       builder: (_) => AlertDialog(
         title: const Text('Restore from a backup?'),
-        content: const Text('Every pool and spec on this phone is replaced by the file you pick.'),
+        content: const Text('Every sheet and pin on this phone is replaced by the file you pick.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
           FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Restore')),
@@ -112,7 +112,7 @@ class _ConfigViewState extends State<ConfigView> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(18, 6, 18, 28),
           children: [
-            Text('Hut',
+            Text('Desk',
                 style: VisualTheme.display(32, color: VisualTheme.inkOf(context))),
             const SizedBox(height: 4),
             Text('Everything here stays on this phone.',
@@ -131,14 +131,14 @@ class _ConfigViewState extends State<ConfigView> {
                       color: Colors.white.withValues(alpha: 0.18),
                       borderRadius: BorderRadius.circular(20),
                     ),
-                    child: const Icon(Icons.waves_rounded, color: Colors.white, size: 30),
+                    child: const Icon(Icons.explore_rounded, color: Colors.white, size: 30),
                   ),
                   const SizedBox(width: 16),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Kelp Field',
+                        Text('Brass Atlas',
                             style: VisualTheme.display(24, color: Colors.white)),
                         const SizedBox(height: 3),
                         Text('Version 1.0.0 · offline',
@@ -158,7 +158,7 @@ class _ConfigViewState extends State<ConfigView> {
                 children: [
                   for (final e in const [
                     ('light', 'Daylight', Icons.light_mode_rounded),
-                    ('dark', 'Low tide', Icons.dark_mode_rounded),
+                    ('dark', 'Night chart', Icons.dark_mode_rounded),
                     ('system', 'Match my phone', Icons.smartphone_rounded),
                   ])
                     _Row(
@@ -188,7 +188,7 @@ class _ConfigViewState extends State<ConfigView> {
                     key: const ValueKey('backup_button'),
                     icon: Icons.ios_share_rounded,
                     label: 'Export a backup',
-                    sub: 'One JSON file with every pool and spec',
+                    sub: 'One JSON file with every sheet and pin',
                     tint: VisualTheme.mint,
                     onTap: _export,
                   ),
@@ -204,18 +204,18 @@ class _ConfigViewState extends State<ConfigView> {
               ),
             ),
 
-            const SectionHead(title: 'How the dive works'),
+            const SectionHead(title: 'How the plot works'),
             BentoTile(
               fill: VisualTheme.veilOf(context),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   for (final line in const [
-                    ('Drift', 'Just filed — never recalled cold.'),
-                    ('Soak', 'You got there, but it took a while.'),
-                    ('Hold', 'Recalled without help.'),
-                    ('Root', 'Instant, twice, on different days.'),
-                    ('Wash', 'Missed it — back to the front of the queue.'),
+                    ('Fog', 'Just filed — never recalled cold.'),
+                    ('Bear', 'You got there, but it took a while.'),
+                    ('Fix', 'Recalled without help.'),
+                    ('Survey', 'Instant, twice, on different days.'),
+                    ('Lost', 'Missed it — back to the front of the queue.'),
                   ])
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 6),
@@ -251,7 +251,7 @@ class _ConfigViewState extends State<ConfigView> {
                           color: VisualTheme.inkOf(context), w: FontWeight.w700)),
                   const SizedBox(height: 6),
                   Text(
-                    'Pools, specs, pictures and dive history live in this app’s own storage. Camera and photo library are only used when you attach a picture to a spec.',
+                    'Sheets, pins, pictures and plot history live in this app’s own storage. Camera and photo library are only used when you attach a picture to a pin.',
                     style: VisualTheme.body(13.5, color: VisualTheme.mutedOf(context)),
                   ),
                 ],

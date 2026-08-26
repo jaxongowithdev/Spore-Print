@@ -20,31 +20,31 @@ class _WelcomeViewState extends State<WelcomeView> {
 
   static const _pages = [
     (
-      'Kelp Field',
-      'A memory-training pool for the shore. Pools hold the topic, specs hold the picture that makes a species stick.',
-      Icons.waves_rounded,
+      'Brass Atlas',
+      'A memory-training chart for places. Sheets hold the topic, pins hold the picture that makes a location stick.',
+      Icons.explore_rounded,
       VisualTheme.nova,
     ),
     (
-      'Pools',
-      'One pool per topic — tidepool animals, kelp types, shorebirds. Set a target and fill it with specs.',
-      Icons.water_rounded,
+      'Sheets',
+      'One sheet per topic — capitals, coastlines, river systems. Set a target and fill it with pins.',
+      Icons.grid_view_rounded,
       VisualTheme.sky,
     ),
     (
-      'Specs and anchors',
+      'Pins and anchors',
       'The front is what you get asked. The anchor is the odd picture that answers it. Add a photo if it helps.',
-      Icons.style_rounded,
+      Icons.push_pin_rounded,
       VisualTheme.flare,
     ),
     (
-      'Dive, then grade',
-      'The dive queues your weakest specs first. Flip, say the answer out loud, and grade yourself honestly.',
-      Icons.scuba_diving_rounded,
+      'Plot, then grade',
+      'The plot queues your weakest pins first. Flip, say the answer out loud, and grade yourself honestly.',
+      Icons.near_me_rounded,
       VisualTheme.rose,
     ),
     (
-      'Stays in the hut',
+      'Stays on the desk',
       'No account, no signal, no tracking. Everything lives on this phone and exports as one file whenever you want.',
       Icons.lock_rounded,
       VisualTheme.plum,
@@ -69,22 +69,22 @@ class _WelcomeViewState extends State<WelcomeView> {
 
   Future<void> _seedStarterPack(StorageManager storage) async {
     final missionId = await storage.createContainer(ContainerModel(
-      name: 'Tidepool regulars',
-      code: 'KLP-01',
-      room: 'Tidepools',
-      shelf: 'Flood',
+      name: 'Capital regulars',
+      code: 'BRA-01',
+      room: 'Cities',
+      shelf: 'Ink',
       capacity: 8,
     ));
 
     const seeds = [
-      ('Sticky green blobs that close when you poke them', 'Anemone — a jam doughnut glued to the rock.', 'Image'),
-      ('Blue-black clusters that clamp shut', 'Mussel — a purse snapped closed on the seawall.', 'Story'),
-      ('A borrowed shell walking sideways', 'Hermit crab — a tenant dragging a rented house.', 'Sketch'),
-      ('Olive bladders that pop underfoot', 'Bladderwrack — a string of packing bubbles on the strand.', 'Color'),
-      ('A cone glued tight to the rock', 'Limpet — a Chinese hat nobody can lift.', 'Image'),
-      ('Five arms, no hurry', 'Starfish — a slow orange asterisk on the pool floor.', 'Story'),
-      ('White volcanoes crusting the pier', 'Barnacle — a tiny volcano that kicks food in with its feet.', 'Sketch'),
-      ('A dark spiral the size of a fingernail', 'Periwinkle — a period mark walking on wet stone.', 'Image'),
+      ('Clock tower over a horseshoe of river', 'Prague — a clock drowning slowly in a horseshoe of water.', 'Image'),
+      ('White cubes stacked on a sunlit hill', 'Lisbon — a stack of sugar cubes left out in the sun.', 'Story'),
+      ('A harbour with a lion at the gate', 'Singapore — a lion sitting on a shipping crate.', 'Sketch'),
+      ('Onion domes over a frozen square', 'Moscow — a cluster of boiled sweets on a winter table.', 'Color'),
+      ('A red fortress beside a wide brown river', 'Delhi — a brick oven cooling next to a muddy ribbon.', 'Image'),
+      ('A thin tower in a grid of canals', 'Amsterdam — a pencil standing in a box of straws.', 'Story'),
+      ('Gold roof under a mountain wall', 'Kyoto — a lacquer box tucked under a green blanket.', 'Sketch'),
+      ('A green dome on an island of stone', 'Florence — a tortoise shell sitting in a marble dish.', 'Image'),
     ];
 
     for (final s in seeds) {
@@ -93,10 +93,10 @@ class _WelcomeViewState extends State<WelcomeView> {
         name: s.$1,
         category: s.$3,
         notes: s.$2,
-        condition: 'Drift',
+        condition: 'Fog',
         quantity: 0,
-        keywords: 'tidepool, starter',
-        estimatedValue: VisualTheme.recallStrength('Drift') * 100,
+        keywords: 'capital, starter',
+        estimatedValue: VisualTheme.recallStrength('Fog') * 100,
       ));
     }
   }
@@ -142,12 +142,12 @@ class _WelcomeViewState extends State<WelcomeView> {
                             height: 108,
                             decoration: BoxDecoration(
                               color: p.$4,
-                              shape: BoxShape.circle,
+                              borderRadius: BorderRadius.circular(VisualTheme.rXL),
                               boxShadow: [
                                 BoxShadow(
                                   color: p.$4.withValues(alpha: 0.32),
-                                  blurRadius: 22,
-                                  offset: const Offset(0, 10),
+                                  blurRadius: 16,
+                                  offset: const Offset(0, 6),
                                 ),
                               ],
                             ),
@@ -177,12 +177,12 @@ class _WelcomeViewState extends State<WelcomeView> {
                         duration: const Duration(milliseconds: 220),
                         margin: const EdgeInsets.only(right: 6),
                         width: i == _page ? 22 : 8,
-                        height: 8,
+                        height: 6,
                         decoration: BoxDecoration(
                           color: i == _page
                               ? _pages[_page].$4
                               : VisualTheme.mutedOf(context).withValues(alpha: 0.3),
-                          borderRadius: BorderRadius.circular(8),
+                          borderRadius: BorderRadius.circular(2),
                         ),
                       ),
                   ],
@@ -202,7 +202,7 @@ class _WelcomeViewState extends State<WelcomeView> {
                             child: CircularProgressIndicator(
                                 strokeWidth: 2.4, color: Colors.white),
                           )
-                        : const Text('Start with the tidepool pack'),
+                        : const Text('Start with the capital pack'),
                   ),
                   const SizedBox(height: 10),
                   OutlinedButton(

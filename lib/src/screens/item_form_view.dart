@@ -30,7 +30,7 @@ class _ItemFormViewState extends State<ItemFormView> {
   List<ContainerModel>? _missions;
   int? _missionId;
   String _category = 'Sketch';
-  String _recall = 'Drift';
+  String _recall = 'Fog';
   String? _photoPath;
   bool _starred = false;
 
@@ -42,8 +42,8 @@ class _ItemFormViewState extends State<ItemFormView> {
     _tagsController = TextEditingController(text: widget.item?.keywords);
     _category = widget.item?.category ?? 'Sketch';
     if (!VisualTheme.cueTypes.contains(_category)) _category = 'Other';
-    _recall = widget.item?.condition ?? 'Drift';
-    if (!VisualTheme.recallLevels.contains(_recall)) _recall = 'Drift';
+    _recall = widget.item?.condition ?? 'Fog';
+    if (!VisualTheme.recallLevels.contains(_recall)) _recall = 'Fog';
     _missionId = widget.item?.containerId ?? widget.preselectedContainerId;
     _photoPath = widget.item?.photoPath;
     _starred = widget.item?.isFavorite ?? false;
@@ -67,7 +67,7 @@ class _ItemFormViewState extends State<ItemFormView> {
         if (_missionId == null && missions.isNotEmpty) _missionId = missions.first.id;
       });
     } catch (e) {
-      debugPrint('Error loading pools: $e');
+      debugPrint('Error loading sheets: $e');
     }
   }
 
@@ -78,7 +78,7 @@ class _ItemFormViewState extends State<ItemFormView> {
       if (photo == null) return;
       final appDir = await getApplicationDocumentsDirectory();
       final fileName =
-          'spec_${DateTime.now().millisecondsSinceEpoch}${path_pkg.extension(photo.path)}';
+          'pin_${DateTime.now().millisecondsSinceEpoch}${path_pkg.extension(photo.path)}';
       final savedPath = path_pkg.join(appDir.path, 'photos', fileName);
       await Directory(path_pkg.join(appDir.path, 'photos')).create(recursive: true);
       await File(photo.path).copy(savedPath);
@@ -107,7 +107,7 @@ class _ItemFormViewState extends State<ItemFormView> {
     if (!_formKey.currentState!.validate()) return;
     if (_missionId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Create a pool first, then file the spec into it.')),
+        const SnackBar(content: Text('Create a sheet first, then file the pin into it.')),
       );
       return;
     }
@@ -154,7 +154,7 @@ class _ItemFormViewState extends State<ItemFormView> {
                     ),
                   ],
                 ),
-                Text(isEditing ? 'Edit spec' : 'New spec',
+                Text(isEditing ? 'Edit pin' : 'New pin',
                     style: VisualTheme.display(30, color: VisualTheme.inkOf(context))),
                 const SizedBox(height: 6),
                 Text('The front is what you are asked. The anchor is the picture that answers it.',
@@ -211,11 +211,11 @@ class _ItemFormViewState extends State<ItemFormView> {
                         key: const ValueKey('item_name_field'),
                         controller: _nameController,
                         decoration: const InputDecoration(
-                          labelText: 'Spec front',
-                          hintText: 'e.g. Sticky green blobs that close when poked',
+                          labelText: 'Pin front',
+                          hintText: 'e.g. Clock tower over a horseshoe of river',
                         ),
                         validator: (v) =>
-                            (v == null || v.trim().isEmpty) ? 'Write the spec front' : null,
+                            (v == null || v.trim().isEmpty) ? 'Write the pin front' : null,
                       ),
                       const SizedBox(height: 14),
                       TextFormField(
@@ -224,7 +224,7 @@ class _ItemFormViewState extends State<ItemFormView> {
                         maxLines: 4,
                         decoration: const InputDecoration(
                           labelText: 'The anchor (answer + picture)',
-                          hintText: 'Anemone — a jam doughnut glued to the rock',
+                          hintText: 'Prague — a clock drowning slowly in a horseshoe of water',
                         ),
                       ),
                       const SizedBox(height: 14),
@@ -233,14 +233,14 @@ class _ItemFormViewState extends State<ItemFormView> {
                         controller: _tagsController,
                         decoration: const InputDecoration(
                           labelText: 'Tags (comma separated)',
-                          hintText: 'tidepool, kelp, week 3',
+                          hintText: 'capital, river, week 3',
                         ),
                       ),
                     ],
                   ),
                 ),
 
-                const SectionHead(title: 'Pool'),
+                const SectionHead(title: 'Sheet'),
                 if (_missions == null)
                   const Padding(
                     padding: EdgeInsets.symmetric(vertical: 10),
@@ -249,7 +249,7 @@ class _ItemFormViewState extends State<ItemFormView> {
                 else if (_missions!.isEmpty)
                   BentoTile(
                     fill: VisualTheme.veilOf(context),
-                    child: Text('No pools yet — create one from the Pools tab first.',
+                    child: Text('No sheets yet — create one from the Sheets tab first.',
                         style: VisualTheme.body(14, color: VisualTheme.mutedOf(context))),
                   )
                 else
@@ -267,7 +267,7 @@ class _ItemFormViewState extends State<ItemFormView> {
                         .toList(),
                   ),
 
-                const SectionHead(title: 'Spec type'),
+                const SectionHead(title: 'Pin type'),
                 Wrap(
                   spacing: 8,
                   runSpacing: 8,
@@ -302,7 +302,7 @@ class _ItemFormViewState extends State<ItemFormView> {
                       const Icon(Icons.star_rounded, color: VisualTheme.sun),
                       const SizedBox(width: 12),
                       Expanded(
-                        child: Text('Keep in the dive queue',
+                        child: Text('Keep in the plot queue',
                             style: VisualTheme.heading(15.5,
                                 color: VisualTheme.inkOf(context), w: FontWeight.w700)),
                       ),
@@ -320,7 +320,7 @@ class _ItemFormViewState extends State<ItemFormView> {
                   key: const ValueKey('save_item_button'),
                   onPressed: _save,
                   style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
-                  child: Text(isEditing ? 'Save spec' : 'File the spec'),
+                  child: Text(isEditing ? 'Save pin' : 'File the pin'),
                 ),
               ],
             ),
