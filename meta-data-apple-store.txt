@@ -1,42 +1,42 @@
 APP NAME
-Quarry Card
+Kelp Field
 
 SUBTITLE
-Rock & mineral memory, offline
+Tidepool memory, offline
 
 KEYWORDS
-rock,mineral,geology,flashcard,fossil,study,granite,quiz,cards,learn,crystal,ore
+tidepool,kelp,shore,flashcard,seaweed,study,shells,quiz,cards,learn,anemone,bird
 
 PROMOTION
-Build sites of rock facts, pin each chip to a picture you can't forget, then split your weakest specimens first. Grade yourself. Private, offline.
+Build pools of shore facts, pin each spec to a picture you can't forget, then dive your weakest species first. Grade yourself. Private, offline.
 
 DESCRIPTION
-Quarry Card is an offline memory-training notebook for geology class and field work.
+Kelp Field is an offline memory-training pool for the shore.
 
-Everything starts with a site — one topic you actually need to know. Common igneous rocks. The Mohs scale. Coastal landforms. Give it a code, pick a track, and set how many chips you are aiming for.
+Everything starts with a pool — one topic you actually need to know. Tidepool animals. Kelp types. Shorebirds. Give it a code, pick a track, and set how many specs you are aiming for.
 
-Inside a site you file chips. The front of a chip is what you get asked; the anchor is the strange picture that answers it — a kitchen counter of black specks for granite, a sponge that floats in the bath for pumice. Add a photo, tag it, and it is ready to train.
+Inside a pool you file specs. The front of a spec is what you get asked; the anchor is the strange picture that answers it — a jam doughnut glued to the rock for an anemone, a leather belt floating in the swell for kelp. Add a photo, tag it, and it is ready to train.
 
-The split room queues your weakest chips first: shatter, then split, then chip. Flip a card, say the answer out loud, and grade yourself honestly — Missed, Slack, Got it, or Core. Every grade updates the chip's recall level, bumps its rep count, and feeds the progress bars on your field notebook.
+The dive queues your weakest specs first: wash, then soak, then drift. Flip a card, say the answer out loud, and grade yourself honestly — Missed, Slack, Got it, or Root. Every grade updates the spec's recall level, bumps its rep count, and feeds the progress rings on your shore notebook.
 
 WHAT YOU GET
 
-• Sites grouped by track — igneous, sedimentary, metamorphic, fossils, minerals, landforms, tools
-• Chips with an anchor, a photo, tags and twelve chip types (sketch, story, image, hardness, number and more)
-• A split room with weakest-first or starred-only runs, in blocks of 5, 10, 20 or 40
-• Five recall levels — Chip, Split, Face, Core, Shatter — with a run score at the end of every session
-• A starred split queue for the chips you want in tonight's run
-• Assay page with recall spread, breakdown by track and by chip type, and total reps
-• Shift log recording every time a chip is reassigned to another site, with your note
-• Search across chip fronts, anchors, tags and types
+• Pools grouped by track — tidepools, seaweeds, birds, shells, fish, weather, currents
+• Specs with an anchor, a photo, tags and twelve spec types (sketch, story, image, color, sound and more)
+• A dive with weakest-first or starred-only runs, in blocks of 5, 10, 20 or 40
+• Five recall levels — Drift, Soak, Hold, Root, Wash — with a run score at the end of every session
+• A starred dive queue for the specs you want in tonight's run
+• Tide page with recall spread, breakdown by track and by spec type, and total reps
+• Shift log recording every time a spec is reassigned to another pool, with your note
+• Search across spec fronts, anchors, tags and types
 • Light and dark appearance, or match your phone
 • Export everything to a single JSON file and restore it whenever you want
 
 PRIVATE BY DESIGN
 
-There is no account and no sign-in. Quarry Card makes no network calls at all — sites, chips, photos and split history live in this app's own storage on your phone. Camera and photo library access are optional and used only when you attach a picture to a chip.
+There is no account and no sign-in. Kelp Field makes no network calls at all — pools, specs, photos and dive history live in this app's own storage on your phone. Camera and photo library access are optional and used only when you attach a picture to a spec.
 
-Good for geology students revising for a field quiz, teachers building a class set of specimens, and anyone who wants rock names to stick.
+Good for marine-biology students revising for a shore quiz, teachers building a class set of tidepool species, and anyone who wants shore names to stick.
 
 UI
-Cool field-notebook layout on slate-gray paper with a faint grid and sedimentary colour bands. Syne for headings, IBM Plex Sans for body. Slate blue, iron rust, moss and pyrite gold. A flush granite tab bar with five labelled tabs (Field, Sites, Split, Assay, Shed) and a rust underline on the active tab. Chips are stratum slips with a thin colour band on top and sharp corners. Progress uses a diamond gauge and flat meters. Light and dark appearance.
+Soft tidepool layout on salt-mint paper with faint wave lines and bubble accents. Literata for headings, Nunito Sans for body. Sea-glass teal, coral, kelp green, anemone pink, sand gold, foam blue and mussel indigo. A floating stadium dock with five labelled tabs (Shore, Pools, Dive, Tide, Hut) and a teal pill on the active tab. Specs are round-cornered cards with a circular letter badge. Progress uses a full circular ring with round caps. Empty states are circles. Light and dark appearance.

@@ -1,5 +1,5 @@
-name: quarry_card_example
-description: "Quarry Card - Rock & mineral memory"
+name: kelp_field_example
+description: "Kelp Field - Tidepool memory"
 publish_to: 'none'
 version: 1.0.0+1
 environment:

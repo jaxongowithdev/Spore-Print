@@ -1,4 +1,4 @@
-/// Quarry Card — offline memory-training notebook for geology class.
+/// Kelp Field — offline memory-training pool for the shore.
 library;
 
 export 'src/screens/user_screen.dart';

@@ -1,4 +1,4 @@
-// Reassign log — a chip moving from one site to another
+// Reassign log — a spec moving from one pool to another
 class TransferHistoryModel {
   final int? id;
   final int itemId;

@@ -42,11 +42,11 @@ class _HomeViewState extends State<HomeView> {
   ];
 
   static const _briefings = [
-    'Say the mineral out loud before you flip the chip. Recall beats reread.',
-    'Anchor every rock to a place you already walk — sidewalk, riverbank, quarry wall.',
-    'Three short split runs across a week beat one long one on Sunday night.',
-    'A chip that keeps slipping needs a stranger picture, not another reread.',
-    'Mark a chip Core only after you recall it cold, twice, on different days.',
+    'Say the species out loud before you flip the spec. Recall beats reread.',
+    'Anchor every creature to a stretch of shore you already walk — pier, rock, tide line.',
+    'Three short dives across a week beat one long one on Sunday night.',
+    'A spec that keeps slipping needs a stranger picture, not another reread.',
+    'Mark a spec Root only after you recall it cold, twice, on different days.',
   ];
 
   @override
@@ -80,16 +80,16 @@ class _HomeViewState extends State<HomeView> {
         _isLoading = false;
       });
     } catch (e) {
-      debugPrint('Error loading bench: $e');
+      debugPrint('Error loading shore: $e');
       if (mounted) setState(() => _isLoading = false);
     }
   }
 
   String get _greeting {
     final h = DateTime.now().hour;
-    if (h < 12) return 'Morning, fieldhand';
-    if (h < 18) return 'Afternoon, fieldhand';
-    return 'Evening, fieldhand';
+    if (h < 12) return 'Morning, shorewalker';
+    if (h < 18) return 'Afternoon, shorewalker';
+    return 'Evening, shorewalker';
   }
 
   @override
@@ -121,7 +121,7 @@ class _HomeViewState extends State<HomeView> {
                                   style: VisualTheme.body(13.5,
                                       color: VisualTheme.mutedOf(context), w: FontWeight.w700)),
                               const SizedBox(height: 2),
-                              Text('The field',
+                              Text('The shore',
                                   style: VisualTheme.display(32, color: VisualTheme.inkOf(context))),
                             ],
                           ),
@@ -154,7 +154,7 @@ class _HomeViewState extends State<HomeView> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('CHIPS IN THE NOTEBOOK',
+                                Text('SPECS IN THE POOL',
                                     style: VisualTheme.tag(11,
                                         color: Colors.white.withValues(alpha: 0.72))),
                                 const SizedBox(height: 8),
@@ -162,8 +162,8 @@ class _HomeViewState extends State<HomeView> {
                                     style: VisualTheme.display(46, color: Colors.white)),
                                 Text(
                                   total == 0
-                                      ? 'no chips filed yet'
-                                      : 'chips across $missionCount ${missionCount == 1 ? 'site' : 'sites'}',
+                                      ? 'no specs filed yet'
+                                      : 'specs across $missionCount ${missionCount == 1 ? 'pool' : 'pools'}',
                                   style: VisualTheme.body(13.5,
                                       color: Colors.white.withValues(alpha: 0.85)),
                                 ),
@@ -187,7 +187,7 @@ class _HomeViewState extends State<HomeView> {
                               children: [
                                 Text('${(mastery * 100).round()}%',
                                     style: VisualTheme.display(20, color: Colors.white)),
-                                Text('core',
+                                Text('root',
                                     style: VisualTheme.tag(9,
                                         color: Colors.white.withValues(alpha: 0.75))),
                               ],
@@ -205,9 +205,9 @@ class _HomeViewState extends State<HomeView> {
                         Expanded(
                           child: StatBento(
                             value: '${_deck.length}',
-                            label: 'In the split queue',
-                            caption: _deck.isEmpty ? 'star a chip' : 'ready to run',
-                            icon: Icons.hardware_rounded,
+                            label: 'In the dive queue',
+                            caption: _deck.isEmpty ? 'star a spec' : 'ready to run',
+                            icon: Icons.scuba_diving_rounded,
                             tint: VisualTheme.flare,
                             onTap: () => widget.onJump?.call(2),
                           ),
@@ -216,9 +216,9 @@ class _HomeViewState extends State<HomeView> {
                         Expanded(
                           child: StatBento(
                             value: '$missionCount',
-                            label: 'Sites',
+                            label: 'Pools',
                             caption: '${_stats?['emptyContainers'] ?? 0} still empty',
-                            icon: Icons.layers_rounded,
+                            icon: Icons.water_rounded,
                             tint: VisualTheme.sky,
                             onTap: () => widget.onJump?.call(1),
                           ),
@@ -232,7 +232,7 @@ class _HomeViewState extends State<HomeView> {
                         Expanded(
                           child: StatBento(
                             value: '$_locked',
-                            label: 'Core chips',
+                            label: 'Root specs',
                             caption: 'recalled cold',
                             icon: Icons.check_circle_rounded,
                             tint: VisualTheme.mint,
@@ -255,7 +255,7 @@ class _HomeViewState extends State<HomeView> {
 
                     // ---------- missions strip ----------
                     SectionHead(
-                      title: 'Sites in the notebook',
+                      title: 'Pools on the shore',
                       action: 'All',
                       onAction: () => widget.onJump?.call(1),
                     ),
@@ -283,10 +283,10 @@ class _HomeViewState extends State<HomeView> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text('Open your first site',
+                                  Text('Open your first pool',
                                       style: VisualTheme.heading(16,
                                           color: VisualTheme.inkOf(context), w: FontWeight.w700)),
-                                  Text('Igneous rocks, Mohs minerals, coastal landforms…',
+                                  Text('Tidepool animals, kelp types, shorebirds…',
                                       style: VisualTheme.body(12.5,
                                           color: VisualTheme.mutedOf(context))),
                                 ],
@@ -349,7 +349,7 @@ class _HomeViewState extends State<HomeView> {
                                     const Spacer(),
                                     MeterBar(value: pct, color: accent, height: 6),
                                     const SizedBox(height: 6),
-                                    Text('$count / ${m.capacity} chips',
+                                    Text('$count / ${m.capacity} specs',
                                         style: VisualTheme.body(11.5,
                                             color: VisualTheme.mutedOf(context))),
                                   ],
@@ -361,9 +361,9 @@ class _HomeViewState extends State<HomeView> {
                       ),
 
                     // ---------- drill call to action ----------
-                    const SectionHead(title: 'Tonight’s split'),
+                    const SectionHead(title: 'Tonight’s dive'),
                     BentoTile(
-                      fill: VisualTheme.getConditionColor('Split').withValues(alpha: 0.12),
+                      fill: VisualTheme.getConditionColor('Soak').withValues(alpha: 0.12),
                       onTap: () => widget.onJump?.call(2),
                       child: Row(
                         children: [
@@ -382,14 +382,14 @@ class _HomeViewState extends State<HomeView> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('Start a split run',
+                                Text('Start a dive',
                                     style: VisualTheme.heading(17,
                                         color: VisualTheme.inkOf(context), w: FontWeight.w700)),
                                 const SizedBox(height: 2),
                                 Text(
                                   total == 0
-                                      ? 'Add a few chips and the queue fills itself.'
-                                      : 'Weakest chips first — flip, answer, grade.',
+                                      ? 'Add a few specs and the queue fills itself.'
+                                      : 'Weakest specs first — flip, answer, grade.',
                                   style: VisualTheme.body(13,
                                       color: VisualTheme.mutedOf(context)),
                                 ),
@@ -427,7 +427,7 @@ class _HomeViewState extends State<HomeView> {
                     ],
 
                     // ---------- briefing ----------
-                    const SectionHead(title: 'Field note'),
+                    const SectionHead(title: 'Shore note'),
                     BentoTile(
                       fill: VisualTheme.veilOf(context),
                       child: Row(
@@ -457,7 +457,7 @@ class _HomeViewState extends State<HomeView> {
           if (r == true) _loadData();
         },
         icon: const Icon(Icons.add_rounded),
-        label: const Text('New chip'),
+        label: const Text('New spec'),
       ),
     );
   }

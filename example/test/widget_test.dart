@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:user_screen/user_screen.dart';
 
 void main() {
-  testWidgets('the granite bar shows five tabs and reports taps', (tester) async {
+  testWidgets('the wave dock shows five tabs and reports taps', (tester) async {
     var picked = -1;
     await tester.pumpWidget(MaterialApp(
       theme: VisualTheme.lightTheme,
@@ -15,35 +15,36 @@ void main() {
       ),
     ));
 
-    expect(find.byIcon(Icons.terrain_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.layers_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.hardware_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.analytics_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.warehouse_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.waves_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.water_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.scuba_diving_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.water_drop_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.cottage_rounded), findsOneWidget);
 
-    expect(find.text('Field'), findsOneWidget);
-    expect(find.text('Sites'), findsOneWidget);
+    expect(find.text('Shore'), findsOneWidget);
+    expect(find.text('Pools'), findsOneWidget);
+    expect(find.text('Dive'), findsOneWidget);
 
-    await tester.tap(find.byIcon(Icons.hardware_rounded));
+    await tester.tap(find.byIcon(Icons.scuba_diving_rounded));
     expect(picked, 2);
   });
 
-  testWidgets('a chip tile renders its recall level', (tester) async {
+  testWidgets('a spec tile renders its recall level', (tester) async {
     await tester.pumpWidget(MaterialApp(
       theme: VisualTheme.lightTheme,
       home: Scaffold(
         body: CueTile(
           kind: 'Image',
-          title: 'Coarse crystals, salt-and-pepper look',
+          title: 'Sticky green blobs that close when poked',
           meta: 'Image · 3 reps',
-          recall: 'Split',
+          recall: 'Soak',
           accent: VisualTheme.flare,
           onTap: () {},
         ),
       ),
     ));
 
-    expect(find.text('Coarse crystals, salt-and-pepper look'), findsOneWidget);
-    expect(find.text('Split'), findsOneWidget);
+    expect(find.text('Sticky green blobs that close when poked'), findsOneWidget);
+    expect(find.text('Soak'), findsOneWidget);
   });
 }

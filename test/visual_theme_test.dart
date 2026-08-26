@@ -6,18 +6,18 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('recall levels', () {
-    test('strength rises from shatter to core', () {
-      final shatter = VisualTheme.recallStrength('Shatter');
-      final chip = VisualTheme.recallStrength('Chip');
-      final split = VisualTheme.recallStrength('Split');
-      final face = VisualTheme.recallStrength('Face');
-      final core = VisualTheme.recallStrength('Core');
+    test('strength rises from wash to root', () {
+      final wash = VisualTheme.recallStrength('Wash');
+      final drift = VisualTheme.recallStrength('Drift');
+      final soak = VisualTheme.recallStrength('Soak');
+      final hold = VisualTheme.recallStrength('Hold');
+      final root = VisualTheme.recallStrength('Root');
 
-      expect(shatter, lessThan(chip));
-      expect(chip, lessThan(split));
-      expect(split, lessThan(face));
-      expect(face, lessThan(core));
-      expect(core, 1.0);
+      expect(wash, lessThan(drift));
+      expect(drift, lessThan(soak));
+      expect(soak, lessThan(hold));
+      expect(hold, lessThan(root));
+      expect(root, 1.0);
     });
 
     test('every level has its own colour', () {
@@ -33,8 +33,8 @@ void main() {
     });
   });
 
-  group('chip types and tracks', () {
-    test('every chip type maps to a colour', () {
+  group('spec types and tracks', () {
+    test('every spec type maps to a colour', () {
       for (final type in VisualTheme.cueTypes) {
         expect(VisualTheme.getCategoryColor(type), isA<Color>());
       }

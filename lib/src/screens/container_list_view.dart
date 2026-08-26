@@ -51,7 +51,7 @@ class _ContainerListViewState extends State<ContainerListView> {
         _isLoading = false;
       });
     } catch (e) {
-      debugPrint('Error loading sites: $e');
+      debugPrint('Error loading pools: $e');
       if (mounted) setState(() => _isLoading = false);
     }
   }
@@ -91,7 +91,7 @@ class _ContainerListViewState extends State<ContainerListView> {
                             Row(
                               children: [
                                 Expanded(
-                                  child: Text('Sites',
+                                  child: Text('Pools',
                                       style: VisualTheme.display(32,
                                           color: VisualTheme.inkOf(context))),
                                 ),
@@ -109,7 +109,7 @@ class _ContainerListViewState extends State<ContainerListView> {
                                 ),
                               ],
                             ),
-                            Text('Each site is one themed set of chips.',
+                            Text('Each pool is one themed set of specs.',
                                 style: VisualTheme.body(14,
                                     color: VisualTheme.mutedOf(context))),
                             const SizedBox(height: 16),
@@ -167,12 +167,12 @@ class _ContainerListViewState extends State<ContainerListView> {
                       SliverFillRemaining(
                         hasScrollBody: false,
                         child: EmptyOrbit(
-                          icon: Icons.layers_rounded,
+                          icon: Icons.water_rounded,
                           tint: VisualTheme.sky,
-                          title: 'No sites here',
+                          title: 'No pools here',
                           body:
-                              'A site holds one topic — common igneous rocks, Mohs minerals, coastal landforms.',
-                          actionLabel: 'Open a site',
+                              'A pool holds one topic — tidepool animals, kelp types, shorebirds.',
+                          actionLabel: 'Open a pool',
                           onAction: () async {
                             final r = await Navigator.push(context,
                                 MaterialPageRoute(builder: (_) => const ContainerFormView()));
@@ -221,14 +221,14 @@ class _ContainerListViewState extends State<ContainerListView> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         key: const ValueKey('fab_add_container'),
-        heroTag: 'fab_sites',
+        heroTag: 'fab_pools',
         onPressed: () async {
           final r = await Navigator.push(
               context, MaterialPageRoute(builder: (_) => const ContainerFormView()));
           if (r == true) _load();
         },
         icon: const Icon(Icons.add_rounded),
-        label: const Text('Site'),
+        label: const Text('Pool'),
       ),
     );
   }

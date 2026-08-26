@@ -1,7 +1,7 @@
-// A Site — one themed set of chips the fieldhand is training on.
-// `room`  -> track (Igneous, Sedimentary, Metamorphic ...)
-// `shelf` -> stage (Survey, Sample, Cut, Polish, Label)
-// `capacity` -> target number of chips
+// A Pool — one themed set of specs the shorewalker is training on.
+// `room`  -> track (Tidepools, Seaweeds, Birds ...)
+// `shelf` -> stage (Slack, Flood, High, Ebb, Low)
+// `capacity` -> target number of specs
 class ContainerModel {
   final int? id;
   final String name;

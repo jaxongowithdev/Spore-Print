@@ -4,51 +4,51 @@ import 'package:user_screen/src/models/inventory_item_model.dart';
 import 'package:user_screen/src/models/user_preferences.dart';
 
 void main() {
-  test('site survives a map round trip', () {
-    final site = ContainerModel(
+  test('pool survives a map round trip', () {
+    final pool = ContainerModel(
       id: 3,
-      name: 'Common rock types',
-      code: 'QRY-01',
-      room: 'Igneous',
-      shelf: 'Sample',
+      name: 'Tidepool regulars',
+      code: 'KLP-01',
+      room: 'Tidepools',
+      shelf: 'Flood',
       capacity: 8,
     );
-    final back = ContainerModel.fromMap(site.toMap());
-    expect(back.name, site.name);
-    expect(back.code, site.code);
-    expect(back.room, site.room);
+    final back = ContainerModel.fromMap(pool.toMap());
+    expect(back.name, pool.name);
+    expect(back.code, pool.code);
+    expect(back.room, pool.room);
     expect(back.capacity, 8);
   });
 
-  test('chip defaults to Chip and survives a map round trip', () {
-    final chip = InventoryItemModel(
+  test('spec defaults to Drift and survives a map round trip', () {
+    final spec = InventoryItemModel(
       id: 9,
       containerId: 3,
-      name: 'Coarse crystals, salt-and-pepper look',
+      name: 'Sticky green blobs that close when poked',
       category: 'Image',
-      notes: 'Granite — a kitchen counter of black specks.',
+      notes: 'Anemone — a jam doughnut glued to the rock.',
     );
-    expect(chip.condition, 'Chip');
+    expect(spec.condition, 'Drift');
 
-    final back = InventoryItemModel.fromMap(chip.toMap());
-    expect(back.name, chip.name);
+    final back = InventoryItemModel.fromMap(spec.toMap());
+    expect(back.name, spec.name);
     expect(back.category, 'Image');
-    expect(back.condition, 'Chip');
+    expect(back.condition, 'Drift');
     expect(back.isFavorite, isFalse);
   });
 
   test('copyWith bumps reps without losing the rest', () {
-    final chip = InventoryItemModel(containerId: 1, name: 'x', category: 'Sketch');
-    final drilled = chip.copyWith(quantity: chip.quantity + 1, condition: 'Core');
-    expect(drilled.quantity, chip.quantity + 1);
-    expect(drilled.condition, 'Core');
+    final spec = InventoryItemModel(containerId: 1, name: 'x', category: 'Sketch');
+    final drilled = spec.copyWith(quantity: spec.quantity + 1, condition: 'Root');
+    expect(drilled.quantity, spec.quantity + 1);
+    expect(drilled.condition, 'Root');
     expect(drilled.name, 'x');
   });
 
-  test('preferences default to the site prefix', () {
+  test('preferences default to the pool prefix', () {
     final prefs = UserPreferences();
-    expect(prefs.defaultBoxPrefix, 'QRY');
-    expect(prefs.capacityUnit, 'chips');
+    expect(prefs.defaultBoxPrefix, 'KLP');
+    expect(prefs.capacityUnit, 'specs');
     expect(prefs.showOnboarding, isTrue);
     expect(UserPreferences.fromMap(prefs.toMap()).theme, 'system');
   });

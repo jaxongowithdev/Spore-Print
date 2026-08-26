@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../utils/visual_theme.dart';
 
 // =====================================================================
-//  Background — field-notebook grid + sedimentary bands
+//  Background — tidal washes + bubble speckle
 // =====================================================================
 
 class StarDust extends StatelessWidget {
@@ -15,16 +15,16 @@ class StarDust extends StatelessWidget {
     final dark = Theme.of(context).brightness == Brightness.dark;
     return Stack(
       children: [
-        Positioned.fill(child: CustomPaint(painter: _StrataPainter(dark: dark))),
+        Positioned.fill(child: CustomPaint(painter: _TidePainter(dark: dark))),
         child,
       ],
     );
   }
 }
 
-class _StrataPainter extends CustomPainter {
+class _TidePainter extends CustomPainter {
   final bool dark;
-  _StrataPainter({required this.dark});
+  _TidePainter({required this.dark});
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -33,36 +33,61 @@ class _StrataPainter extends CustomPainter {
       Paint()..color = dark ? VisualTheme.night : VisualTheme.canvas,
     );
 
-    final bandPaint = Paint()..style = PaintingStyle.fill;
-    final bands = [
-      (0.00, VisualTheme.nova.withValues(alpha: dark ? 0.10 : 0.08)),
-      (0.18, VisualTheme.sky.withValues(alpha: dark ? 0.07 : 0.06)),
-      (0.42, VisualTheme.mint.withValues(alpha: dark ? 0.06 : 0.05)),
-      (0.68, VisualTheme.flare.withValues(alpha: dark ? 0.07 : 0.05)),
-    ];
-    for (final b in bands) {
-      bandPaint.color = b.$2;
-      canvas.drawRect(Rect.fromLTWH(0, size.height * b.$1, size.width, size.height * 0.22), bandPaint);
+    void blob(Offset c, double r, Color color) {
+      canvas.drawCircle(
+        c,
+        r,
+        Paint()
+          ..shader = RadialGradient(
+            colors: [color, color.withValues(alpha: 0)],
+          ).createShader(Rect.fromCircle(center: c, radius: r)),
+      );
     }
 
-    final grid = Paint()
-      ..color = dark ? const Color(0x14FFFFFF) : const Color(0x142C5F7C)
-      ..strokeWidth = 1;
-    const step = 28.0;
-    for (var x = 0.0; x < size.width; x += step) {
-      canvas.drawLine(Offset(x, 0), Offset(x, size.height), grid);
+    final a = dark ? 0.20 : 0.26;
+    blob(Offset(size.width * 0.12, size.height * 0.08), size.width * 0.55,
+        VisualTheme.nova.withValues(alpha: a));
+    blob(Offset(size.width * 0.92, size.height * 0.38), size.width * 0.48,
+        VisualTheme.sky.withValues(alpha: a * 0.7));
+    blob(Offset(size.width * 0.40, size.height * 0.92), size.width * 0.62,
+        VisualTheme.flare.withValues(alpha: a * 0.45));
+
+    final wave = Paint()
+      ..color = (dark ? VisualTheme.nova : VisualTheme.nova).withValues(alpha: dark ? 0.10 : 0.08)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2;
+    for (var k = 0; k < 4; k++) {
+      final path = Path();
+      final y0 = size.height * (0.22 + k * 0.18);
+      path.moveTo(0, y0);
+      for (var x = 0.0; x <= size.width; x += 8) {
+        path.lineTo(x, y0 + sin((x / size.width) * pi * 3 + k) * 10);
+      }
+      canvas.drawPath(path, wave);
     }
-    for (var y = 0.0; y < size.height; y += step) {
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), grid);
+
+    final rnd = Random(11);
+    final bubble = Paint()
+      ..color = dark
+          ? Colors.white.withValues(alpha: 0.10)
+          : VisualTheme.nova.withValues(alpha: 0.12)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1;
+    for (var i = 0; i < 28; i++) {
+      canvas.drawCircle(
+        Offset(rnd.nextDouble() * size.width, rnd.nextDouble() * size.height),
+        rnd.nextDouble() * 7 + 2,
+        bubble,
+      );
     }
   }
 
   @override
-  bool shouldRepaint(covariant _StrataPainter old) => old.dark != dark;
+  bool shouldRepaint(covariant _TidePainter old) => old.dark != dark;
 }
 
 // =====================================================================
-//  Bottom navigation — flush granite bar, rust underline on active
+//  Bottom navigation — floating wave capsule
 // =====================================================================
 
 class OrbitDock extends StatelessWidget {
@@ -70,13 +95,13 @@ class OrbitDock extends StatelessWidget {
   final ValueChanged<int> onSelect;
   const OrbitDock({super.key, required this.index, required this.onSelect});
 
-  static const _labels = ['Field', 'Sites', 'Split', 'Assay', 'Shed'];
+  static const _labels = ['Shore', 'Pools', 'Dive', 'Tide', 'Hut'];
   static const _icons = [
-    Icons.terrain_rounded,
-    Icons.layers_rounded,
-    Icons.hardware_rounded,
-    Icons.analytics_rounded,
-    Icons.warehouse_rounded,
+    Icons.waves_rounded,
+    Icons.water_rounded,
+    Icons.scuba_diving_rounded,
+    Icons.water_drop_rounded,
+    Icons.cottage_rounded,
   ];
   static const _tints = [
     VisualTheme.nova,
@@ -89,18 +114,19 @@ class OrbitDock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
-    return Material(
-      color: dark ? VisualTheme.nightSurface : VisualTheme.surface,
-      child: SafeArea(
-        top: false,
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
         child: Container(
-          height: 64,
+          height: 70,
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
           decoration: BoxDecoration(
-            border: Border(
-              top: BorderSide(
-                color: dark ? const Color(0x337BA3BC) : const Color(0x332C5F7C),
-                width: 1,
-              ),
+            color: dark ? VisualTheme.nightSurface : VisualTheme.surface,
+            borderRadius: BorderRadius.circular(35),
+            boxShadow: VisualTheme.softShadow(dark),
+            border: Border.all(
+              color: dark ? const Color(0x335EC4B4) : const Color(0x331A8A7A),
             ),
           ),
           child: Row(
@@ -146,23 +172,25 @@ class _DockItem extends StatelessWidget {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
-      child: Column(
-        children: [
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 160),
-            height: 3,
-            color: active ? tint : Colors.transparent,
-          ),
-          const Spacer(),
-          Icon(icon, size: 22, color: active ? tint : idle),
-          const SizedBox(height: 2),
-          Text(
-            label,
-            maxLines: 1,
-            style: VisualTheme.tag(9, color: active ? tint : idle, w: FontWeight.w700),
-          ),
-          const SizedBox(height: 8),
-        ],
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        margin: const EdgeInsets.symmetric(horizontal: 2),
+        decoration: BoxDecoration(
+          color: active ? tint.withValues(alpha: dark ? 0.24 : 0.14) : Colors.transparent,
+          borderRadius: BorderRadius.circular(28),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, size: 22, color: active ? tint : idle),
+            const SizedBox(height: 2),
+            Text(
+              label,
+              maxLines: 1,
+              style: VisualTheme.tag(9, color: active ? tint : idle, w: FontWeight.w800),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -192,18 +220,11 @@ class SectionHead extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Transform.rotate(
-            angle: pi / 4,
-            child: Container(
-              width: 8,
-              height: 8,
-              margin: const EdgeInsets.only(right: 10),
-              color: VisualTheme.nova,
-            ),
-          ),
+          Icon(Icons.water_drop_rounded, size: 14, color: VisualTheme.nova),
+          const SizedBox(width: 8),
           Expanded(
             child: Text(title,
-                style: VisualTheme.heading(17, color: VisualTheme.inkOf(context), w: FontWeight.w700)),
+                style: VisualTheme.heading(18, color: VisualTheme.inkOf(context), w: FontWeight.w700)),
           ),
           if (action != null)
             GestureDetector(
@@ -223,7 +244,7 @@ class SectionHead extends StatelessWidget {
 }
 
 // =====================================================================
-//  Field tag
+//  Pill tag
 // =====================================================================
 
 class TinyPill extends StatelessWidget {
@@ -242,17 +263,16 @@ class TinyPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: icon == null ? 8 : 7, vertical: 3),
+      padding: EdgeInsets.symmetric(horizontal: icon == null ? 10 : 8, vertical: 4),
       decoration: BoxDecoration(
-        color: solid ? color : color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(VisualTheme.rS),
-        border: Border.all(color: color.withValues(alpha: solid ? 0 : 0.4), width: 1),
+        color: solid ? color : color.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(20),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           if (icon != null) ...[
-            Icon(icon, size: 11, color: solid ? Colors.white : color),
+            Icon(icon, size: 12, color: solid ? Colors.white : color),
             const SizedBox(width: 4),
           ],
           Flexible(
@@ -260,7 +280,7 @@ class TinyPill extends StatelessWidget {
               label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: VisualTheme.tag(10, color: solid ? Colors.white : color),
+              style: VisualTheme.tag(10.5, color: solid ? Colors.white : color),
             ),
           ),
         ],
@@ -270,7 +290,7 @@ class TinyPill extends StatelessWidget {
 }
 
 // =====================================================================
-//  Stratum tile
+//  Pool tile
 // =====================================================================
 
 class BentoTile extends StatelessWidget {
@@ -297,11 +317,6 @@ class BentoTile extends StatelessWidget {
         color: fill ?? VisualTheme.surfaceOf(context),
         borderRadius: BorderRadius.circular(radius),
         boxShadow: fill == null ? VisualTheme.softShadow(dark) : null,
-        border: fill == null
-            ? Border.all(
-                color: dark ? const Color(0x337BA3BC) : const Color(0x332C5F7C),
-              )
-            : null,
       ),
       child: child,
     );
@@ -314,7 +329,7 @@ class BentoTile extends StatelessWidget {
   }
 }
 
-/// A stat block: label first, then a large number, then a thin stratum bar.
+/// A stat pool: round icon, then number, then label.
 class StatBento extends StatelessWidget {
   final String value;
   final String label;
@@ -336,46 +351,39 @@ class StatBento extends StatelessWidget {
   Widget build(BuildContext context) {
     return BentoTile(
       onTap: onTap,
-      padding: EdgeInsets.zero,
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Container(height: 4, color: tint),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Icon(icon, size: 16, color: tint),
-                    const SizedBox(width: 6),
-                    Expanded(
-                      child: Text(label,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: VisualTheme.tag(10, color: VisualTheme.mutedOf(context))),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerLeft,
-                  child: Text(value,
-                      style: VisualTheme.display(28, color: VisualTheme.inkOf(context))),
-                ),
-                if (caption != null) ...[
-                  const SizedBox(height: 4),
-                  Text(caption!,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: VisualTheme.body(11, color: tint, w: FontWeight.w600)),
-                ],
-              ],
+          Container(
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(
+              color: tint.withValues(alpha: 0.15),
+              shape: BoxShape.circle,
             ),
+            child: Icon(icon, size: 18, color: tint),
           ),
+          const SizedBox(height: 12),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(value,
+                style: VisualTheme.display(28, color: VisualTheme.inkOf(context))),
+          ),
+          const SizedBox(height: 2),
+          Text(label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: VisualTheme.body(13, color: VisualTheme.mutedOf(context), w: FontWeight.w700)),
+          if (caption != null) ...[
+            const SizedBox(height: 2),
+            Text(caption!,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: VisualTheme.body(11, color: tint, w: FontWeight.w800)),
+          ],
         ],
       ),
     );
@@ -383,11 +391,11 @@ class StatBento extends StatelessWidget {
 }
 
 // =====================================================================
-//  Diamond gauge + meter bar
+//  Ring gauge + meter bar
 // =====================================================================
 
 class RingGauge extends StatelessWidget {
-  final double value; // 0..1
+  final double value;
   final double size;
   final double stroke;
   final Color color;
@@ -408,11 +416,11 @@ class RingGauge extends StatelessWidget {
       width: size,
       height: size,
       child: CustomPaint(
-        painter: _DiamondPainter(
+        painter: _RingPainter(
           value: value.clamp(0.0, 1.0),
           color: color,
           stroke: stroke,
-          track: dark ? const Color(0x33FFFFFF) : const Color(0x332C5F7C),
+          track: dark ? const Color(0x33FFFFFF) : const Color(0x221A8A7A),
         ),
         child: center == null ? null : Center(child: center),
       ),
@@ -420,58 +428,39 @@ class RingGauge extends StatelessWidget {
   }
 }
 
-class _DiamondPainter extends CustomPainter {
+class _RingPainter extends CustomPainter {
   final double value;
   final Color color;
   final Color track;
   final double stroke;
-  _DiamondPainter({required this.value, required this.color, required this.track, required this.stroke});
-
-  Path _diamond(Size size) {
-    final p = Path();
-    final cx = size.width / 2;
-    final cy = size.height / 2;
-    final r = (size.width - stroke) / 2;
-    p.moveTo(cx, cy - r);
-    p.lineTo(cx + r, cy);
-    p.lineTo(cx, cy + r);
-    p.lineTo(cx - r, cy);
-    p.close();
-    return p;
-  }
+  _RingPainter({required this.value, required this.color, required this.track, required this.stroke});
 
   @override
   void paint(Canvas canvas, Size size) {
-    final path = _diamond(size);
-    canvas.drawPath(
-      path,
-      Paint()
-        ..color = track
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = stroke
-        ..strokeJoin = StrokeJoin.miter,
-    );
+    final rect = Rect.fromLTWH(stroke / 2, stroke / 2, size.width - stroke, size.height - stroke);
+    final base = Paint()
+      ..color = track
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = stroke
+      ..strokeCap = StrokeCap.round;
+    canvas.drawArc(rect, 0, 2 * pi, false, base);
+
     if (value <= 0) return;
-    canvas.save();
-    canvas.clipRect(Rect.fromLTWH(0, size.height * (1 - value), size.width, size.height * value));
-    canvas.drawPath(
-      path,
-      Paint()
-        ..color = color
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = stroke
-        ..strokeJoin = StrokeJoin.miter,
-    );
-    canvas.restore();
+    final arc = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = stroke
+      ..strokeCap = StrokeCap.round;
+    canvas.drawArc(rect, -pi / 2, 2 * pi * value, false, arc);
   }
 
   @override
-  bool shouldRepaint(covariant _DiamondPainter old) =>
+  bool shouldRepaint(covariant _RingPainter old) =>
       old.value != value || old.color != color || old.track != track;
 }
 
 class MeterBar extends StatelessWidget {
-  final double value; // 0..1
+  final double value;
   final Color color;
   final double height;
   const MeterBar({super.key, required this.value, required this.color, this.height = 7});
@@ -480,11 +469,11 @@ class MeterBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
     return ClipRRect(
-      borderRadius: BorderRadius.circular(1),
+      borderRadius: BorderRadius.circular(height),
       child: LinearProgressIndicator(
         value: value.clamp(0.0, 1.0),
         minHeight: height,
-        backgroundColor: dark ? const Color(0x33FFFFFF) : const Color(0x332C5F7C),
+        backgroundColor: dark ? const Color(0x33FFFFFF) : const Color(0x221A8A7A),
         valueColor: AlwaysStoppedAnimation(color),
       ),
     );
@@ -492,7 +481,7 @@ class MeterBar extends StatelessWidget {
 }
 
 // =====================================================================
-//  Specimen row and Site tile
+//  Spec row and Pool tile
 // =====================================================================
 
 class CueTile extends StatelessWidget {
@@ -518,68 +507,70 @@ class CueTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
     return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.only(bottom: 10),
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(VisualTheme.rL),
         child: Container(
+          padding: const EdgeInsets.fromLTRB(14, 14, 10, 14),
           decoration: BoxDecoration(
             color: VisualTheme.surfaceOf(context),
             borderRadius: BorderRadius.circular(VisualTheme.rL),
             boxShadow: VisualTheme.softShadow(dark),
-            border: Border.all(
-              color: dark ? const Color(0x337BA3BC) : const Color(0x332C5F7C),
-            ),
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+          child: Row(
             children: [
-              Container(height: 4, color: accent),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(12, 10, 8, 12),
-                child: Row(
+              Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: accent.withValues(alpha: 0.15),
+                  shape: BoxShape.circle,
+                ),
+                child: Center(
+                  child: Text(
+                    kind.isEmpty ? '?' : kind.characters.first.toUpperCase(),
+                    style: VisualTheme.display(18, color: accent),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                    Text(title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: VisualTheme.heading(16,
+                            color: VisualTheme.inkOf(context), w: FontWeight.w700)),
+                    const SizedBox(height: 3),
+                    Text(meta,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: VisualTheme.body(12.5, color: VisualTheme.mutedOf(context))),
+                    if (recall != null) ...[
+                      const SizedBox(height: 8),
+                      Row(
                         children: [
-                          Text(kind.toUpperCase(), style: VisualTheme.tag(10, color: accent)),
-                          const SizedBox(height: 4),
-                          Text(title,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: VisualTheme.heading(16,
-                                  color: VisualTheme.inkOf(context), w: FontWeight.w700)),
-                          const SizedBox(height: 3),
-                          Text(meta,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: VisualTheme.body(12.5, color: VisualTheme.mutedOf(context))),
-                          if (recall != null) ...[
-                            const SizedBox(height: 8),
-                            Row(
-                              children: [
-                                TinyPill(
-                                    label: recall!,
-                                    color: VisualTheme.getConditionColor(recall!)),
-                                const SizedBox(width: 8),
-                                Expanded(
-                                  child: MeterBar(
-                                    value: VisualTheme.recallStrength(recall!),
-                                    color: VisualTheme.getConditionColor(recall!),
-                                    height: 4,
-                                  ),
-                                ),
-                              ],
+                          TinyPill(
+                              label: recall!,
+                              color: VisualTheme.getConditionColor(recall!)),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: MeterBar(
+                              value: VisualTheme.recallStrength(recall!),
+                              color: VisualTheme.getConditionColor(recall!),
+                              height: 5,
                             ),
-                          ],
+                          ),
                         ],
                       ),
-                    ),
-                    if (trailing != null) trailing!,
+                    ],
                   ],
                 ),
               ),
+              if (trailing != null) trailing!,
             ],
           ),
         ),
@@ -612,41 +603,30 @@ class MissionTile extends StatelessWidget {
     final pct = target == 0 ? 0.0 : (filled / target).clamp(0.0, 1.0);
     return BentoTile(
       onTap: onTap,
-      padding: EdgeInsets.zero,
+      padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Expanded(child: Container(height: 5, color: accent.withValues(alpha: 0.55))),
-              Expanded(child: Container(height: 5, color: accent)),
-              Expanded(child: Container(height: 5, color: accent.withValues(alpha: 0.75))),
-            ],
+          TinyPill(label: code, color: accent, icon: VisualTheme.trackIcon(track)),
+          const SizedBox(height: 12),
+          RingGauge(
+            value: pct,
+            color: accent,
+            size: 54,
+            stroke: 6,
+            center: Text('$filled',
+                style: VisualTheme.display(16, color: VisualTheme.inkOf(context))),
           ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                TinyPill(label: code, color: accent, icon: VisualTheme.trackIcon(track)),
-                const SizedBox(height: 10),
-                Text(name,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: VisualTheme.heading(15, color: VisualTheme.inkOf(context), w: FontWeight.w700)),
-                const SizedBox(height: 6),
-                Text('$track · $filled/$target chips',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: VisualTheme.body(12, color: VisualTheme.mutedOf(context))),
-                const SizedBox(height: 10),
-                MeterBar(value: pct, color: accent, height: 5),
-                const SizedBox(height: 6),
-                Text('${(pct * 100).round()}% of target',
-                    style: VisualTheme.tag(10, color: accent)),
-              ],
-            ),
-          ),
+          const SizedBox(height: 10),
+          Text(name,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: VisualTheme.heading(15, color: VisualTheme.inkOf(context), w: FontWeight.w700)),
+          const SizedBox(height: 4),
+          Text('$track · $filled/$target specs',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: VisualTheme.body(12, color: VisualTheme.mutedOf(context))),
         ],
       ),
     );
@@ -682,19 +662,16 @@ class EmptyOrbit extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Transform.rotate(
-              angle: pi / 4,
-              child: Container(
-                width: 64,
-                height: 64,
-                color: tint.withValues(alpha: 0.14),
-                child: Transform.rotate(
-                  angle: -pi / 4,
-                  child: Icon(icon, size: 30, color: tint),
-                ),
+            Container(
+              width: 82,
+              height: 82,
+              decoration: BoxDecoration(
+                color: tint.withValues(alpha: 0.13),
+                shape: BoxShape.circle,
               ),
+              child: Icon(icon, size: 36, color: tint),
             ),
-            const SizedBox(height: 22),
+            const SizedBox(height: 18),
             Text(title,
                 textAlign: TextAlign.center,
                 style: VisualTheme.heading(21, color: VisualTheme.inkOf(context), w: FontWeight.w700)),

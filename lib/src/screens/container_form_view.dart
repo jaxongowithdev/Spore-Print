@@ -19,9 +19,9 @@ class _ContainerFormViewState extends State<ContainerFormView> {
   late TextEditingController _codeController;
   late TextEditingController _capacityController;
   String _track = VisualTheme.tracks.first;
-  String _stage = 'Survey';
+  String _stage = 'Slack';
 
-  static const _stages = ['Survey', 'Sample', 'Cut', 'Polish', 'Label'];
+  static const _stages = ['Slack', 'Flood', 'High', 'Ebb', 'Low'];
 
   @override
   void initState() {
@@ -35,7 +35,7 @@ class _ContainerFormViewState extends State<ContainerFormView> {
         ? room
         : VisualTheme.tracks.first;
     final shelf = widget.container?.shelf;
-    _stage = (shelf != null && _stages.contains(shelf)) ? shelf : 'Survey';
+    _stage = (shelf != null && _stages.contains(shelf)) ? shelf : 'Slack';
   }
 
   @override
@@ -65,10 +65,10 @@ class _ContainerFormViewState extends State<ContainerFormView> {
       }
       if (mounted) Navigator.pop(context, true);
     } catch (e) {
-      debugPrint('Could not save site: $e');
+      debugPrint('Could not save pool: $e');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('That site code is already in use.')),
+          const SnackBar(content: Text('That pool code is already in use.')),
         );
       }
     }
@@ -93,10 +93,10 @@ class _ContainerFormViewState extends State<ContainerFormView> {
                     ),
                   ],
                 ),
-                Text(isEditing ? 'Edit site' : 'New site',
+                Text(isEditing ? 'Edit pool' : 'New pool',
                     style: VisualTheme.display(30, color: VisualTheme.inkOf(context))),
                 const SizedBox(height: 6),
-                Text('Name the topic, give it a code, set how many chips you are aiming for.',
+                Text('Name the topic, give it a code, set how many specs you are aiming for.',
                     style: VisualTheme.body(14, color: VisualTheme.mutedOf(context))),
                 const SizedBox(height: 24),
                 BentoTile(
@@ -106,11 +106,11 @@ class _ContainerFormViewState extends State<ContainerFormView> {
                         key: const ValueKey('name_field'),
                         controller: _nameController,
                         decoration: const InputDecoration(
-                          labelText: 'Site name',
-                          hintText: 'e.g. Mohs minerals',
+                          labelText: 'Pool name',
+                          hintText: 'e.g. Shorebirds',
                         ),
                         validator: (v) =>
-                            (v == null || v.trim().isEmpty) ? 'Name this site' : null,
+                            (v == null || v.trim().isEmpty) ? 'Name this pool' : null,
                       ),
                       const SizedBox(height: 14),
                       TextFormField(
@@ -118,8 +118,8 @@ class _ContainerFormViewState extends State<ContainerFormView> {
                         controller: _codeController,
                         textCapitalization: TextCapitalization.characters,
                         decoration: const InputDecoration(
-                          labelText: 'Site code',
-                          hintText: 'e.g. QRY-04',
+                          labelText: 'Pool code',
+                          hintText: 'e.g. KLP-04',
                         ),
                         validator: (v) =>
                             (v == null || v.trim().isEmpty) ? 'Add a short code' : null,
@@ -129,7 +129,7 @@ class _ContainerFormViewState extends State<ContainerFormView> {
                         key: const ValueKey('capacity_field'),
                         controller: _capacityController,
                         keyboardType: TextInputType.number,
-                        decoration: const InputDecoration(labelText: 'Target chip count'),
+                        decoration: const InputDecoration(labelText: 'Target spec count'),
                         validator: (v) {
                           final n = int.tryParse(v?.trim() ?? '');
                           return (n == null || n <= 0) ? 'Use a positive number' : null;
@@ -168,7 +168,7 @@ class _ContainerFormViewState extends State<ContainerFormView> {
                   key: const ValueKey('save_button'),
                   onPressed: _save,
                   style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
-                  child: Text(isEditing ? 'Save site' : 'Open site'),
+                  child: Text(isEditing ? 'Save pool' : 'Open pool'),
                 ),
               ],
             ),

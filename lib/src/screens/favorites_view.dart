@@ -43,7 +43,7 @@ class _FavoritesViewState extends State<FavoritesView> {
         _isLoading = false;
       });
     } catch (e) {
-      debugPrint('Error loading split queue: $e');
+      debugPrint('Error loading dive queue: $e');
       if (mounted) setState(() => _isLoading = false);
     }
   }
@@ -66,7 +66,7 @@ class _FavoritesViewState extends State<FavoritesView> {
                     ),
                     const SizedBox(width: 4),
                     Expanded(
-                      child: Text('Split queue',
+                      child: Text('Dive queue',
                           style: VisualTheme.display(28, color: VisualTheme.inkOf(context))),
                     ),
                     if (_deck != null)
@@ -83,7 +83,7 @@ class _FavoritesViewState extends State<FavoritesView> {
                             tint: VisualTheme.sun,
                             title: 'Queue is empty',
                             body:
-                                'Star the chips you want in tonight’s run — they queue up in the split.',
+                                'Star the specs you want in tonight’s run — they queue up in the dive.',
                           )
                         : RefreshIndicator(
                             onRefresh: _load,

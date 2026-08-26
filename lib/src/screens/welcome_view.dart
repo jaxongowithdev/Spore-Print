@@ -20,31 +20,31 @@ class _WelcomeViewState extends State<WelcomeView> {
 
   static const _pages = [
     (
-      'Quarry Card',
-      'A memory-training notebook for geology class. Sites hold the topic, chips hold the picture that makes a rock stick.',
-      Icons.hexagon_rounded,
+      'Kelp Field',
+      'A memory-training pool for the shore. Pools hold the topic, specs hold the picture that makes a species stick.',
+      Icons.waves_rounded,
       VisualTheme.nova,
     ),
     (
-      'Sites',
-      'One site per topic — common igneous rocks, Mohs minerals, coastal landforms. Set a target and fill it with chips.',
-      Icons.layers_rounded,
+      'Pools',
+      'One pool per topic — tidepool animals, kelp types, shorebirds. Set a target and fill it with specs.',
+      Icons.water_rounded,
       VisualTheme.sky,
     ),
     (
-      'Chips and anchors',
+      'Specs and anchors',
       'The front is what you get asked. The anchor is the odd picture that answers it. Add a photo if it helps.',
       Icons.style_rounded,
       VisualTheme.flare,
     ),
     (
-      'Split, then grade',
-      'The split room queues your weakest chips first. Flip, say the answer out loud, and grade yourself honestly.',
-      Icons.hardware_rounded,
+      'Dive, then grade',
+      'The dive queues your weakest specs first. Flip, say the answer out loud, and grade yourself honestly.',
+      Icons.scuba_diving_rounded,
       VisualTheme.rose,
     ),
     (
-      'Stays in the shed',
+      'Stays in the hut',
       'No account, no signal, no tracking. Everything lives on this phone and exports as one file whenever you want.',
       Icons.lock_rounded,
       VisualTheme.plum,
@@ -69,54 +69,22 @@ class _WelcomeViewState extends State<WelcomeView> {
 
   Future<void> _seedStarterPack(StorageManager storage) async {
     final missionId = await storage.createContainer(ContainerModel(
-      name: 'Common rock types',
-      code: 'QRY-01',
-      room: 'Igneous',
-      shelf: 'Sample',
+      name: 'Tidepool regulars',
+      code: 'KLP-01',
+      room: 'Tidepools',
+      shelf: 'Flood',
       capacity: 8,
     ));
 
     const seeds = [
-      (
-        'Coarse crystals, salt-and-pepper look',
-        'Granite — a kitchen counter of black specks in pale stone.',
-        'Image'
-      ),
-      (
-        'Dark, fine-grained volcanic rock',
-        'Basalt — a pan of cooled brownie, almost black.',
-        'Story'
-      ),
-      (
-        'Fizzes with dilute acid',
-        'Limestone — a chalk stick fizzing in a glass of vinegar.',
-        'Hardness'
-      ),
-      (
-        'Gritty layers you can often see',
-        'Sandstone — a stacked sandwich of beach sand.',
-        'Sketch'
-      ),
-      (
-        'Limestone cooked and recrystallised',
-        'Marble — a swirled bathroom tile that used to be chalk.',
-        'Link'
-      ),
-      (
-        'Glassy volcanic rock, sharp edges',
-        'Obsidian — a black mirror shard from a campfire.',
-        'Image'
-      ),
-      (
-        'Light, full of frozen bubbles',
-        'Pumice — a sponge that floats in the bath.',
-        'Story'
-      ),
-      (
-        'Splits into thin sheets',
-        'Slate — a stack of grey roof tiles you can peel.',
-        'Sketch'
-      ),
+      ('Sticky green blobs that close when you poke them', 'Anemone — a jam doughnut glued to the rock.', 'Image'),
+      ('Blue-black clusters that clamp shut', 'Mussel — a purse snapped closed on the seawall.', 'Story'),
+      ('A borrowed shell walking sideways', 'Hermit crab — a tenant dragging a rented house.', 'Sketch'),
+      ('Olive bladders that pop underfoot', 'Bladderwrack — a string of packing bubbles on the strand.', 'Color'),
+      ('A cone glued tight to the rock', 'Limpet — a Chinese hat nobody can lift.', 'Image'),
+      ('Five arms, no hurry', 'Starfish — a slow orange asterisk on the pool floor.', 'Story'),
+      ('White volcanoes crusting the pier', 'Barnacle — a tiny volcano that kicks food in with its feet.', 'Sketch'),
+      ('A dark spiral the size of a fingernail', 'Periwinkle — a period mark walking on wet stone.', 'Image'),
     ];
 
     for (final s in seeds) {
@@ -125,10 +93,10 @@ class _WelcomeViewState extends State<WelcomeView> {
         name: s.$1,
         category: s.$3,
         notes: s.$2,
-        condition: 'Chip',
+        condition: 'Drift',
         quantity: 0,
-        keywords: 'rocks, starter',
-        estimatedValue: VisualTheme.recallStrength('Chip') * 100,
+        keywords: 'tidepool, starter',
+        estimatedValue: VisualTheme.recallStrength('Drift') * 100,
       ));
     }
   }
@@ -170,16 +138,16 @@ class _WelcomeViewState extends State<WelcomeView> {
                         children: [
                           const Spacer(),
                           Container(
-                            width: 100,
-                            height: 100,
+                            width: 108,
+                            height: 108,
                             decoration: BoxDecoration(
                               color: p.$4,
-                              borderRadius: BorderRadius.circular(8),
+                              shape: BoxShape.circle,
                               boxShadow: [
                                 BoxShadow(
                                   color: p.$4.withValues(alpha: 0.32),
-                                  blurRadius: 18,
-                                  offset: const Offset(0, 8),
+                                  blurRadius: 22,
+                                  offset: const Offset(0, 10),
                                 ),
                               ],
                             ),
@@ -208,13 +176,13 @@ class _WelcomeViewState extends State<WelcomeView> {
                       AnimatedContainer(
                         duration: const Duration(milliseconds: 220),
                         margin: const EdgeInsets.only(right: 6),
-                        width: i == _page ? 20 : 7,
-                        height: 5,
+                        width: i == _page ? 22 : 8,
+                        height: 8,
                         decoration: BoxDecoration(
                           color: i == _page
                               ? _pages[_page].$4
                               : VisualTheme.mutedOf(context).withValues(alpha: 0.3),
-                          borderRadius: BorderRadius.circular(1),
+                          borderRadius: BorderRadius.circular(8),
                         ),
                       ),
                   ],
@@ -234,7 +202,7 @@ class _WelcomeViewState extends State<WelcomeView> {
                             child: CircularProgressIndicator(
                                 strokeWidth: 2.4, color: Colors.white),
                           )
-                        : const Text('Start with the rock pack'),
+                        : const Text('Start with the tidepool pack'),
                   ),
                   const SizedBox(height: 10),
                   OutlinedButton(
