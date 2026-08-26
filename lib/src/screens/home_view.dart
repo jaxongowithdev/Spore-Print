@@ -42,11 +42,11 @@ class _HomeViewState extends State<HomeView> {
   ];
 
   static const _briefings = [
-    'Say the fact out loud before you flip the cell. Recall beats reread.',
-    'Anchor every fact to a hive you already keep — nuc, super, flow.',
-    'Three short smokes across a week beat one long one on Sunday night.',
-    'A cell that keeps getting robbed needs a stranger picture, not another reread.',
-    'Call a cell Cured only after you recall it cold, twice, on different days.',
+    'Say the fact out loud before you flip the call. Recall beats reread.',
+    'Anchor every fact to a net you already work — 40m, 2m, a contest.',
+    'Three short keys across a week beat one long one on Sunday night.',
+    'A call that keeps taking QRM needs a stranger picture, not another reread.',
+    'Log a call Solid only after you recall it cold, twice, on different days.',
   ];
 
   @override
@@ -80,16 +80,16 @@ class _HomeViewState extends State<HomeView> {
         _isLoading = false;
       });
     } catch (e) {
-      debugPrint('Error loading yard: $e');
+      debugPrint('Error loading shack: $e');
       if (mounted) setState(() => _isLoading = false);
     }
   }
 
   String get _greeting {
     final h = DateTime.now().hour;
-    if (h < 12) return 'Morning, keeper';
-    if (h < 18) return 'Afternoon, keeper';
-    return 'Evening, keeper';
+    if (h < 12) return 'Morning, op';
+    if (h < 18) return 'Afternoon, op';
+    return 'Evening, op';
   }
 
   @override
@@ -121,7 +121,7 @@ class _HomeViewState extends State<HomeView> {
                                   style: VisualTheme.body(13.5,
                                       color: VisualTheme.mutedOf(context), w: FontWeight.w700)),
                               const SizedBox(height: 2),
-                              Text('The yard',
+                              Text('The shack',
                                   style: VisualTheme.display(32, color: VisualTheme.inkOf(context))),
                             ],
                           ),
@@ -154,7 +154,7 @@ class _HomeViewState extends State<HomeView> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('CELLS IN THE HIVE',
+                                Text('CALLS ON THE NET',
                                     style: VisualTheme.tag(11,
                                         color: Colors.white.withValues(alpha: 0.72))),
                                 const SizedBox(height: 8),
@@ -162,8 +162,8 @@ class _HomeViewState extends State<HomeView> {
                                     style: VisualTheme.display(46, color: Colors.white)),
                                 Text(
                                   total == 0
-                                      ? 'no cells filed yet'
-                                      : 'cells across $missionCount ${missionCount == 1 ? 'hive' : 'hives'}',
+                                      ? 'no calls filed yet'
+                                      : 'calls across $missionCount ${missionCount == 1 ? 'net' : 'nets'}',
                                   style: VisualTheme.body(13.5,
                                       color: Colors.white.withValues(alpha: 0.85)),
                                 ),
@@ -187,7 +187,7 @@ class _HomeViewState extends State<HomeView> {
                               children: [
                                 Text('${(mastery * 100).round()}%',
                                     style: VisualTheme.display(20, color: Colors.white)),
-                                Text('cured',
+                                Text('solid',
                                     style: VisualTheme.tag(9,
                                         color: Colors.white.withValues(alpha: 0.75))),
                               ],
@@ -205,9 +205,9 @@ class _HomeViewState extends State<HomeView> {
                         Expanded(
                           child: StatBento(
                             value: '${_deck.length}',
-                            label: 'In the smoke queue',
-                            caption: _deck.isEmpty ? 'star a cell' : 'ready to run',
-                            icon: Icons.air_rounded,
+                            label: 'In the key queue',
+                            caption: _deck.isEmpty ? 'star a call' : 'ready to run',
+                            icon: Icons.graphic_eq_rounded,
                             tint: VisualTheme.flare,
                             onTap: () => widget.onJump?.call(2),
                           ),
@@ -216,9 +216,9 @@ class _HomeViewState extends State<HomeView> {
                         Expanded(
                           child: StatBento(
                             value: '$missionCount',
-                            label: 'Hives',
+                            label: 'Nets',
                             caption: '${_stats?['emptyContainers'] ?? 0} still empty',
-                            icon: Icons.grid_view_rounded,
+                            icon: Icons.hub_rounded,
                             tint: VisualTheme.sky,
                             onTap: () => widget.onJump?.call(1),
                           ),
@@ -232,7 +232,7 @@ class _HomeViewState extends State<HomeView> {
                         Expanded(
                           child: StatBento(
                             value: '$_locked',
-                            label: 'Cured cells',
+                            label: 'Solid calls',
                             caption: 'recalled cold',
                             icon: Icons.check_circle_rounded,
                             tint: VisualTheme.mint,
@@ -243,7 +243,7 @@ class _HomeViewState extends State<HomeView> {
                         Expanded(
                           child: StatBento(
                             value: '${total - _locked}',
-                            label: 'Still drawn',
+                            label: 'Still hash',
                             caption: 'run these first',
                             icon: Icons.trending_up_rounded,
                             tint: VisualTheme.rose,
@@ -255,7 +255,7 @@ class _HomeViewState extends State<HomeView> {
 
                     // ---------- missions strip ----------
                     SectionHead(
-                      title: 'Hives in the yard',
+                      title: 'Nets in the shack',
                       action: 'All',
                       onAction: () => widget.onJump?.call(1),
                     ),
@@ -283,10 +283,10 @@ class _HomeViewState extends State<HomeView> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text('Open your first hive',
+                                  Text('Open your first net',
                                       style: VisualTheme.heading(16,
                                           color: VisualTheme.inkOf(context), w: FontWeight.w700)),
-                                  Text('Queens, forage, disease…',
+                                  Text('CW, antennas, rules…',
                                       style: VisualTheme.body(12.5,
                                           color: VisualTheme.mutedOf(context))),
                                 ],
@@ -349,7 +349,7 @@ class _HomeViewState extends State<HomeView> {
                                     const Spacer(),
                                     MeterBar(value: pct, color: accent, height: 6),
                                     const SizedBox(height: 6),
-                                    Text('$count / ${m.capacity} cells',
+                                    Text('$count / ${m.capacity} calls',
                                         style: VisualTheme.body(11.5,
                                             color: VisualTheme.mutedOf(context))),
                                   ],
@@ -361,9 +361,9 @@ class _HomeViewState extends State<HomeView> {
                       ),
 
                     // ---------- drill call to action ----------
-                    const SectionHead(title: 'Tonight’s smoke'),
+                    const SectionHead(title: 'Tonight’s key'),
                     BentoTile(
-                      fill: VisualTheme.getConditionColor('Nectar').withValues(alpha: 0.12),
+                      fill: VisualTheme.getConditionColor('Fade').withValues(alpha: 0.12),
                       onTap: () => widget.onJump?.call(2),
                       child: Row(
                         children: [
@@ -382,14 +382,14 @@ class _HomeViewState extends State<HomeView> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('Light a smoke',
+                                Text('Tap the key',
                                     style: VisualTheme.heading(17,
                                         color: VisualTheme.inkOf(context), w: FontWeight.w700)),
                                 const SizedBox(height: 2),
                                 Text(
                                   total == 0
-                                      ? 'Add a few cells and the queue fills itself.'
-                                      : 'Weakest cells first — flip, answer, grade.',
+                                      ? 'Add a few calls and the queue fills itself.'
+                                      : 'Weakest calls first — flip, answer, grade.',
                                   style: VisualTheme.body(13,
                                       color: VisualTheme.mutedOf(context)),
                                 ),
@@ -427,7 +427,7 @@ class _HomeViewState extends State<HomeView> {
                     ],
 
                     // ---------- briefing ----------
-                    const SectionHead(title: 'Yard note'),
+                    const SectionHead(title: 'Shack note'),
                     BentoTile(
                       fill: VisualTheme.veilOf(context),
                       child: Row(
@@ -457,7 +457,7 @@ class _HomeViewState extends State<HomeView> {
           if (r == true) _loadData();
         },
         icon: const Icon(Icons.add_rounded),
-        label: const Text('New cell'),
+        label: const Text('New call'),
       ),
     );
   }

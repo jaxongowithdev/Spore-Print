@@ -1,16 +1,16 @@
-// Hive Comb — local preferences
+// Skip Morse — local preferences
 class UserPreferences {
   final String theme; // 'light', 'dark', 'system'
   final String language; // 'en', 'vi', etc.
-  final String capacityUnit; // label for a hive slot
-  final String defaultBoxPrefix; // hive code prefix
+  final String capacityUnit; // label for a net slot
+  final String defaultBoxPrefix; // net code prefix
   final bool showOnboarding;
 
   UserPreferences({
     this.theme = 'system',
     this.language = 'en',
-    this.capacityUnit = 'cells',
-    this.defaultBoxPrefix = 'HVC',
+    this.capacityUnit = 'calls',
+    this.defaultBoxPrefix = 'SKP',
     this.showOnboarding = true,
   });
 
@@ -28,8 +28,8 @@ class UserPreferences {
     return UserPreferences(
       theme: map['theme'] as String? ?? 'system',
       language: map['language'] as String? ?? 'en',
-      capacityUnit: map['capacityUnit'] as String? ?? 'cells',
-      defaultBoxPrefix: map['defaultBoxPrefix'] as String? ?? 'HVC',
+      capacityUnit: map['capacityUnit'] as String? ?? 'calls',
+      defaultBoxPrefix: map['defaultBoxPrefix'] as String? ?? 'SKP',
       showOnboarding: (map['showOnboarding'] as int? ?? 1) == 1,
     );
   }

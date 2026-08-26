@@ -20,31 +20,31 @@ class _WelcomeViewState extends State<WelcomeView> {
 
   static const _pages = [
     (
-      'Hive Comb',
-      'A memory-training yard for the apiary. Hives hold the topic, cells hold the picture that makes a bee fact stick.',
-      Icons.emoji_nature_rounded,
+      'Skip Morse',
+      'A memory-training shack for ham radio. Nets hold the topic, calls hold the picture that makes a QSO stick.',
+      Icons.cell_tower_rounded,
       VisualTheme.nova,
     ),
     (
-      'Hives',
-      'One hive per topic — queens, forage, disease. Set a target and fill it with cells.',
-      Icons.grid_view_rounded,
+      'Nets',
+      'One net per topic — CW, antennas, rules. Set a target and fill it with calls.',
+      Icons.hub_rounded,
       VisualTheme.sky,
     ),
     (
-      'Cells and anchors',
+      'Calls and anchors',
       'The front is what you get asked. The anchor is the odd picture that answers it. Add a photo if it helps.',
       Icons.edit_rounded,
       VisualTheme.flare,
     ),
     (
-      'Smoke, then grade',
-      'The smoke queues your weakest cells first. Flip, say the answer out loud, and grade yourself honestly.',
-      Icons.air_rounded,
+      'Key, then grade',
+      'The key queues your weakest calls first. Flip, say the answer out loud, and grade yourself honestly.',
+      Icons.graphic_eq_rounded,
       VisualTheme.rose,
     ),
     (
-      'Stays in the shed',
+      'Stays in the cabinet',
       'No account, no signal, no tracking. Everything lives on this phone and exports as one file whenever you want.',
       Icons.lock_rounded,
       VisualTheme.plum,
@@ -69,22 +69,22 @@ class _WelcomeViewState extends State<WelcomeView> {
 
   Future<void> _seedStarterPack(StorageManager storage) async {
     final missionId = await storage.createContainer(ContainerModel(
-      name: 'Yard regulars',
-      code: 'HVC-01',
-      room: 'Bees',
-      shelf: 'Brood',
+      name: 'Shack regulars',
+      code: 'SKP-01',
+      room: 'CW',
+      shelf: 'Tune',
       capacity: 8,
     ));
 
     const seeds = [
-      ('Six-sided rooms packed edge to edge', 'Comb — a city of wax rooms sharing walls.', 'Image'),
-      ('The only bee that lays the eggs', 'Queen — a long abdomen and a court of attendants.', 'Story'),
-      ('Fat males who never forage', 'Drone — big eyes, no stinger, born from an unfertilised egg.', 'Sketch'),
-      ('The workers’ winter food', 'Honey — nectar evaporated until it will not spoil.', 'Image'),
-      ('Yellow baskets on the hind legs', 'Pollen — protein packed on the corbicula.', 'Story'),
-      ('Sticky tree resin at the entrance', 'Propolis — the hive’s varnish and medicine.', 'Sketch'),
-      ('A cloud of bees leaving with a queen', 'Swarm — the old queen takes half the city with her.', 'Image'),
-      ('A rust-red disc riding a bee’s back', 'Varroa — a mite that sits between the segments.', 'Number'),
+      ('Three long tones that mean the letter O', 'O — dah dah dah, a long open mouth.', 'Sound'),
+      ('Where you are sitting, in three letters', 'QTH — your station’s address on the air.', 'Acronym'),
+      ('Best regards, in two digits', '73 — a handshake you send instead of saying goodbye.', 'Number'),
+      ('Noise that sits on top of the signal', 'QRM — someone else talking on your frequency.', 'Story'),
+      ('Running the radio on a whisper of power', 'QRP — five watts, a candle instead of a floodlight.', 'Image'),
+      ('Three numbers that grade a contact', 'RST — readability, strength, tone, said in order.', 'Chunk'),
+      ('Transmit on one frequency, listen on another', 'Split — you shout from the balcony, they answer from the street.', 'Story'),
+      ('A crowd all calling the same station', 'Pileup — a flock of birds on one wire.', 'Image'),
     ];
 
     for (final s in seeds) {
@@ -93,10 +93,10 @@ class _WelcomeViewState extends State<WelcomeView> {
         name: s.$1,
         category: s.$3,
         notes: s.$2,
-        condition: 'Drawn',
+        condition: 'Hash',
         quantity: 0,
-        keywords: 'bee, starter',
-        estimatedValue: VisualTheme.recallStrength('Drawn') * 100,
+        keywords: 'cw, starter',
+        estimatedValue: VisualTheme.recallStrength('Hash') * 100,
       ));
     }
   }
@@ -142,9 +142,9 @@ class _WelcomeViewState extends State<WelcomeView> {
                             height: 96,
                             decoration: BoxDecoration(
                               color: p.$4,
-                              borderRadius: BorderRadius.circular(VisualTheme.rXL),
+                              shape: BoxShape.circle,
                             ),
-                            child: Icon(p.$3, size: 44, color: Colors.white),
+                            child: Icon(p.$3, size: 44, color: const Color(0xFF0A100E)),
                           ),
                           const SizedBox(height: 32),
                           Text('PAGE ${i + 1} OF ${_pages.length}',
@@ -169,13 +169,13 @@ class _WelcomeViewState extends State<WelcomeView> {
                       AnimatedContainer(
                         duration: const Duration(milliseconds: 220),
                         margin: const EdgeInsets.only(right: 6),
-                        width: i == _page ? 22 : 8,
-                        height: 8,
+                        width: i == _page ? 18 : 6,
+                        height: 6,
                         decoration: BoxDecoration(
                           color: i == _page
                               ? _pages[_page].$4
                               : VisualTheme.mutedOf(context).withValues(alpha: 0.3),
-                          borderRadius: BorderRadius.circular(99),
+                          borderRadius: BorderRadius.circular(1),
                         ),
                       ),
                   ],
@@ -196,7 +196,7 @@ class _WelcomeViewState extends State<WelcomeView> {
                             child: CircularProgressIndicator(
                                 strokeWidth: 2.4, color: Colors.white),
                           )
-                        : const Text('Start with the yard pack'),
+                        : const Text('Start with the shack pack'),
                   ),
                   const SizedBox(height: 10),
                   OutlinedButton(

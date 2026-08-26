@@ -1,34 +1,34 @@
-# Hive Comb
+# Skip Morse
 
-An offline memory-training yard for the apiary. Build **hives** around one topic, file **cells** with an anchor picture, then run a **smoke** that queues your weakest cells first.
+An offline memory-training shack for ham radio. Build **nets** around one topic, file **calls** with an anchor picture, then run a **key** that queues your weakest calls first.
 
-**App Name:** Hive Comb
-**Subtitle:** Apiary memory, offline
+**App Name:** Skip Morse
+**Subtitle:** Ham memory, offline
 **Category:** Education
-**Bundle ID:** com.app.hivecomb.build
-**Database:** `hive_comb.db`
+**Bundle ID:** com.app.skipmorse.build
+**Database:** `skip_morse.db`
 
 ## Shape of the app
 
-A floating honeycomb pill dock with five labelled tabs. Content is laid out as round wax cards on wax paper with a comb wash — Fraunces for headings, Nunito for body.
+A flush radio-faceplate dock with five labelled tabs. Content is laid out as chassis cards on panel cream with CRT scanlines — Oxanium for headings, IBM Plex Sans for body.
 
-- **Yard** — dashboard: cells-in-the-hive hero, stat stamps, hive strip, smoke call-to-action, yard note
-- **Hives** — grid of hive tickets with fill hexes, filterable by track
-- **Smoke** — pick a source and run length, flip cells, grade yourself, get a run score
-- **Flow** — recall spread, breakdown by track and cell type, total reps
-- **Shed** — appearance, JSON export/restore, recall-level glossary, privacy
+- **Shack** — dashboard: calls-on-the-net hero, stat stamps, net strip, key call-to-action, shack note
+- **Nets** — grid of net tickets with S-meter fill, filterable by track
+- **Key** — pick a source and run length, flip calls, grade yourself, get a run score
+- **Meter** — recall spread, breakdown by track and call type, total reps
+- **Cabinet** — appearance, JSON export/restore, recall-level glossary, privacy
 
-Secondary screens: smoke queue (starred cells), move log (reassign timeline), search, cell detail, hive detail, forms, onboarding.
+Secondary screens: key queue (starred calls), move log (reassign timeline), search, call detail, net detail, forms, onboarding.
 
 ## Domain
 
 | Concept | Meaning |
 | --- | --- |
-| Hive | One themed set of cells (code, track, stage, target count) |
-| Cell | One slip: front question, anchor answer, type, tags, photo |
-| Recall level | Drawn → Nectar → Capped → Cured, or Rob when missed |
-| Reps | How many times the cell has been graded in a smoke |
-| Move log | Every reassign of a cell between hives |
+| Net | One themed set of calls (code, track, stage, target count) |
+| Call | One slip: front question, anchor answer, type, tags, photo |
+| Recall level | Hash → Fade → Copy → Solid, or QRM when missed |
+| Reps | How many times the call has been graded on the key |
+| Move log | Every reassign of a call between nets |
 
 Listing copy lives in `meta-data-apple-store.txt`.
 

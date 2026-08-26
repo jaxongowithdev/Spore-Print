@@ -40,7 +40,7 @@ class _ContainerDetailViewState extends State<ContainerDetailView> {
         _isLoading = false;
       });
     } catch (e) {
-      debugPrint('Error loading hive: $e');
+      debugPrint('Error loading net: $e');
       if (mounted) setState(() => _isLoading = false);
     }
   }
@@ -49,8 +49,8 @@ class _ContainerDetailViewState extends State<ContainerDetailView> {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text('Toss this hive?'),
-        content: const Text('Every cell filed under it is removed with it.'),
+        title: const Text('Toss this net?'),
+        content: const Text('Every call filed under it is removed with it.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Keep')),
           FilledButton(
@@ -78,7 +78,7 @@ class _ContainerDetailViewState extends State<ContainerDetailView> {
 
     final m = _mission!;
     final cues = _cues ?? [];
-    final locked = cues.where((c) => c.condition == 'Cured').length;
+    final locked = cues.where((c) => c.condition == 'Solid').length;
     final pct = m.capacity == 0 ? 0.0 : (cues.length / m.capacity).clamp(0.0, 1.0);
 
     return Scaffold(
@@ -100,8 +100,8 @@ class _ContainerDetailViewState extends State<ContainerDetailView> {
                     PopupMenuButton<String>(
                       icon: const Icon(Icons.more_horiz_rounded),
                       itemBuilder: (_) => const [
-                        PopupMenuItem(value: 'edit', child: Text('Edit hive')),
-                        PopupMenuItem(value: 'delete', child: Text('Toss hive')),
+                        PopupMenuItem(value: 'edit', child: Text('Edit net')),
+                        PopupMenuItem(value: 'delete', child: Text('Toss net')),
                       ],
                       onSelected: (v) {
                         if (v == 'edit') {
@@ -167,7 +167,7 @@ class _ContainerDetailViewState extends State<ContainerDetailView> {
                     Expanded(
                       child: StatBento(
                         value: '$locked',
-                        label: 'Cured',
+                        label: 'Solid',
                         icon: Icons.check_circle_rounded,
                         tint: VisualTheme.mint,
                       ),
@@ -200,7 +200,7 @@ class _ContainerDetailViewState extends State<ContainerDetailView> {
                   BentoTile(
                     fill: VisualTheme.veilOf(context),
                     child: Text(
-                      'Nothing filed here yet. A cell is one fact plus the picture that makes it stick.',
+                      'Nothing filed here yet. A call is one fact plus the picture that makes it stick.',
                       style: VisualTheme.body(14, color: VisualTheme.mutedOf(context)),
                     ),
                   )
@@ -224,7 +224,7 @@ class _ContainerDetailViewState extends State<ContainerDetailView> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         key: const ValueKey('add_item_button'),
-        heroTag: 'fab_hive_detail',
+        heroTag: 'fab_net_detail',
         onPressed: () async {
           final r = await Navigator.push(
             context,

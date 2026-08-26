@@ -51,7 +51,7 @@ class _ContainerListViewState extends State<ContainerListView> {
         _isLoading = false;
       });
     } catch (e) {
-      debugPrint('Error loading hives: $e');
+      debugPrint('Error loading nets: $e');
       if (mounted) setState(() => _isLoading = false);
     }
   }
@@ -91,7 +91,7 @@ class _ContainerListViewState extends State<ContainerListView> {
                             Row(
                               children: [
                                 Expanded(
-                                  child: Text('Hives',
+                                  child: Text('Nets',
                                       style: VisualTheme.display(32,
                                           color: VisualTheme.inkOf(context))),
                                 ),
@@ -109,7 +109,7 @@ class _ContainerListViewState extends State<ContainerListView> {
                                 ),
                               ],
                             ),
-                            Text('Each hive is one themed set of cells.',
+                            Text('Each net is one themed set of calls.',
                                 style: VisualTheme.body(14,
                                     color: VisualTheme.mutedOf(context))),
                             const SizedBox(height: 16),
@@ -167,12 +167,12 @@ class _ContainerListViewState extends State<ContainerListView> {
                       SliverFillRemaining(
                         hasScrollBody: false,
                         child: EmptyOrbit(
-                          icon: Icons.grid_view_rounded,
+                          icon: Icons.hub_rounded,
                           tint: VisualTheme.sky,
-                          title: 'No hives here',
+                          title: 'No nets here',
                           body:
-                              'A hive holds one topic — queens, forage, disease.',
-                          actionLabel: 'Open a hive',
+                              'A net holds one topic — CW, antennas, rules.',
+                          actionLabel: 'Open a net',
                           onAction: () async {
                             final r = await Navigator.push(context,
                                 MaterialPageRoute(builder: (_) => const ContainerFormView()));
@@ -221,7 +221,7 @@ class _ContainerListViewState extends State<ContainerListView> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         key: const ValueKey('fab_add_container'),
-        heroTag: 'fab_hives',
+        heroTag: 'fab_nets',
         onPressed: () async {
           final r = await Navigator.push(
               context, MaterialPageRoute(builder: (_) => const ContainerFormView()));

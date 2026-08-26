@@ -25,7 +25,7 @@ class _UserScreenState extends State<UserScreen> {
 
   Future<void> _initializeApp() async {
     try {
-      debugPrint('Hive Comb opening the yard…');
+      debugPrint('Skip Morse opening the shack…');
       await _storage.database;
       final prefs = await _storage.getPreferences();
       setState(() {
@@ -68,7 +68,7 @@ class _UserScreenState extends State<UserScreen> {
     }
 
     return MaterialApp(
-      title: 'Hive Comb',
+      title: 'Skip Morse',
       debugShowCheckedModeBanner: false,
       theme: VisualTheme.lightTheme,
       darkTheme: VisualTheme.darkTheme,
@@ -106,15 +106,15 @@ class _BootScreen extends StatelessWidget {
               height: 88,
               decoration: BoxDecoration(
                 color: Colors.white.withValues(alpha: 0.16),
-                borderRadius: BorderRadius.circular(28),
+                shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.emoji_nature_rounded, size: 44, color: Colors.white),
+              child: const Icon(Icons.cell_tower_rounded, size: 44, color: Color(0xFF0A100E)),
             ),
             const SizedBox(height: 22),
-            Text('Hive Comb', style: VisualTheme.display(34, color: Colors.white)),
+            Text('Skip Morse', style: VisualTheme.display(34, color: const Color(0xFF0A100E))),
             const SizedBox(height: 6),
             Text(
-              'Lighting the smoker…',
+              'Warming the tubes…',
               style: VisualTheme.body(15, color: Colors.white.withValues(alpha: 0.8)),
             ),
           ],

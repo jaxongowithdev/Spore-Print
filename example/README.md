@@ -1,4 +1,4 @@
-# Hive Comb — example app
+# Skip Morse — example app
 
 Run the Flutter host:
 

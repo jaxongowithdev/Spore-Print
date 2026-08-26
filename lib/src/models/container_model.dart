@@ -1,7 +1,7 @@
-// A Hive — one themed set of cells the keeper is training on.
-// `room`  -> track (Bees, Queens, Forage ...)
-// `shelf` -> stage (Egg, Brood, Super, Extract, Jar)
-// `capacity` -> target number of cells
+// A Net — one themed set of calls the op is training on.
+// `room`  -> track (HF, VHF, CW ...)
+// `shelf` -> stage (Tune, Call, Log, Confirm, File)
+// `capacity` -> target number of calls
 class ContainerModel {
   final int? id;
   final String name;

@@ -1,4 +1,4 @@
-/// Hive Comb — offline memory-training yard for the apiary.
+/// Skip Morse — offline memory-training shack for ham radio.
 library;
 
 export 'src/screens/user_screen.dart';

@@ -1,3 +1,3 @@
-# Hive Comb
+# Skip Morse
 
-Offline memory-training yard for the apiary. Hives, cells, smoke drills, flow stats and a move log — stored on device, no account, no network.
+Offline memory-training shack for ham radio. Nets, calls, key drills, meter stats and a move log — stored on device, no account, no network.

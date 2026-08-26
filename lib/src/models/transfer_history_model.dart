@@ -1,4 +1,4 @@
-// Reassign log — a cell moving from one hive to another
+// Reassign log — a call moving from one net to another
 class TransferHistoryModel {
   final int? id;
   final int itemId;

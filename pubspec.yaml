@@ -1,5 +1,5 @@
 name: user_screen
-description: "Hive Comb - Build hives of bee facts, pin each cell to a picture, then smoke the weakest ones first. Completely offline."
+description: "Skip Morse - Build nets of ham facts, pin each call to a picture, then key the weakest ones first. Completely offline."
 version: 1.0.0+2
 
 environment:

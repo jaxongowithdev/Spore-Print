@@ -43,7 +43,7 @@ class _FavoritesViewState extends State<FavoritesView> {
         _isLoading = false;
       });
     } catch (e) {
-      debugPrint('Error loading smoke queue: $e');
+      debugPrint('Error loading key queue: $e');
       if (mounted) setState(() => _isLoading = false);
     }
   }
@@ -66,7 +66,7 @@ class _FavoritesViewState extends State<FavoritesView> {
                     ),
                     const SizedBox(width: 4),
                     Expanded(
-                      child: Text('Smoke queue',
+                      child: Text('Key queue',
                           style: VisualTheme.display(28, color: VisualTheme.inkOf(context))),
                     ),
                     if (_deck != null)
@@ -83,7 +83,7 @@ class _FavoritesViewState extends State<FavoritesView> {
                             tint: VisualTheme.sun,
                             title: 'Queue is empty',
                             body:
-                                'Star the cells you want in tonight’s run — they queue up in the smoke.',
+                                'Star the calls you want in tonight’s run — they queue up in the key.',
                           )
                         : RefreshIndicator(
                             onRefresh: _load,

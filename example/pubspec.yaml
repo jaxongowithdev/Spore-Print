@@ -1,5 +1,5 @@
-name: hive_comb_example
-description: "Hive Comb - Apiary memory"
+name: skip_morse_example
+description: "Skip Morse - Ham memory"
 publish_to: 'none'
 version: 1.0.0+1
 environment:
