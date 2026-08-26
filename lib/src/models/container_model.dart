@@ -1,7 +1,7 @@
-// A Galley — one themed set of sorts the printer is training on.
-// `room`  -> track (Type, Ink, Press ...)
-// `shelf` -> stage (Compose, Lock, Ink, Print, Dry)
-// `capacity` -> target number of sorts
+// A Patch — one themed set of finds the forager is training on.
+// `room`  -> track (Habitat, Cap, Gills ...)
+// `shelf` -> stage (Spot, Pick, Spore, Dry, Log)
+// `capacity` -> target number of finds
 class ContainerModel {
   final int? id;
   final String name;

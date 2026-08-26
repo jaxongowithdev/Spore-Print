@@ -1,4 +1,4 @@
-// A Sort — one memorised type fact inside a galley.
+// A Find — one memorised fungi fact inside a patch.
 // `quantity` -> reps done, `condition` -> recall level,
 // `estimatedValue` -> mastery score 0-100, `purchaseDate` -> last drilled
 class InventoryItemModel {
@@ -7,7 +7,7 @@ class InventoryItemModel {
   final String name;
   final String category;
   final int quantity;
-  final String condition; // Fresh, Set, Proofed, Printed, Pied
+  final String condition; // Pin, Gill, Veil, Named, False
   final String? purchaseDate;
   final double? estimatedValue;
   final String? notes;
@@ -23,7 +23,7 @@ class InventoryItemModel {
     required this.name,
     required this.category,
     this.quantity = 1,
-    this.condition = 'Fresh',
+    this.condition = 'Pin',
     this.purchaseDate,
     this.estimatedValue,
     this.notes,
@@ -61,7 +61,7 @@ class InventoryItemModel {
       name: map['name'] as String,
       category: map['category'] as String,
       quantity: map['quantity'] as int? ?? 1,
-      condition: map['condition'] as String? ?? 'Fresh',
+      condition: map['condition'] as String? ?? 'Pin',
       purchaseDate: map['purchaseDate'] as String?,
       estimatedValue: map['estimatedValue'] as double?,
       notes: map['notes'] as String?,

@@ -20,31 +20,31 @@ class _WelcomeViewState extends State<WelcomeView> {
 
   static const _pages = [
     (
-      'Quoin Press',
-      'A memory-training shop for type. Galleys hold the topic, sorts hold the picture that makes a term stick.',
-      Icons.print_rounded,
+      'Spore Print',
+      'A memory-training glade for fungi. Patches hold the topic, finds hold the picture that makes a cap stick.',
+      Icons.park_rounded,
       VisualTheme.nova,
     ),
     (
-      'Galleys',
-      'One galley per topic — type, ink, press. Set a target and fill it with sorts.',
-      Icons.view_agenda_rounded,
+      'Patches',
+      'One patch per topic — habitat, gills, lookalikes. Set a target and fill it with finds.',
+      Icons.hub_rounded,
       VisualTheme.sky,
     ),
     (
-      'Sorts and anchors',
+      'Finds and anchors',
       'The front is what you get asked. The anchor is the odd picture that answers it. Add a photo if it helps.',
       Icons.edit_rounded,
       VisualTheme.flare,
     ),
     (
-      'Proof, then grade',
-      'The proof queues your weakest sorts first. Flip, say the answer out loud, and grade yourself honestly.',
-      Icons.print_rounded,
+      'Key, then grade',
+      'The key queues your weakest finds first. Flip, say the answer out loud, and grade yourself honestly.',
+      Icons.vpn_key_rounded,
       VisualTheme.rose,
     ),
     (
-      'Stays in the chase',
+      'Stays in the satchel',
       'No account, no signal, no tracking. Everything lives on this phone and exports as one file whenever you want.',
       Icons.lock_rounded,
       VisualTheme.plum,
@@ -69,22 +69,22 @@ class _WelcomeViewState extends State<WelcomeView> {
 
   Future<void> _seedStarterPack(StorageManager storage) async {
     final missionId = await storage.createContainer(ContainerModel(
-      name: 'Shop regulars',
-      code: 'QPN-01',
-      room: 'Type',
-      shelf: 'Compose',
+      name: 'Wood regulars',
+      code: 'SPR-01',
+      room: 'Habitat',
+      shelf: 'Spot',
       capacity: 8,
     ));
 
     const seeds = [
-      ('The square of metal that is one em wide', 'Em-quad — a cube of type, as wide as it is high.', 'Plate'),
-      ('The strips that open the space between lines', 'Leading — thin slats that push the lines apart.', 'Story'),
-      ('Closing the gap between two letters', 'Kerning — two sorts leaning into each other.', 'Cut'),
-      ('The iron frame that holds the forme', 'Chase — a window the type lives inside.', 'Plate'),
-      ('The wedge that locks the furniture', 'Quoin — a little key that tightens the whole page.', 'Story'),
-      ('The packing sheet on the platen', 'Tympan — a blanket the paper sleeps on.', 'Cut'),
-      ('The flat plate that kisses the type', 'Platen — a door that closes on the ink.', 'Plate'),
-      ('The blocks that fill the empty space', 'Furniture — wood that is not type, but holds type still.', 'Number'),
+      ('A honeycomb sponge in a burnt woodlot', 'Morel — a hollow cone of pits, never gills.', 'Photo'),
+      ('A golden funnel that smells of apricot', 'Chanterelle — false gills that run down the stem.', 'Story'),
+      ('Shelves stacked on a dying log', 'Oyster — a fan of gills, no real stem to speak of.', 'Sketch'),
+      ('A fat cap with pores instead of gills', 'Bolete — a sponge underside, not blades.', 'Photo'),
+      ('A white globe that puffs a cloud', 'Puffball — no stem, no gills, just a bag of dust.', 'Story'),
+      ('An inky cylinder that melts from the edge', 'Shaggy mane — scales like wet ink, auto-digests.', 'Sketch'),
+      ('Orange shelves on a wound in oak', 'Chicken of the woods — sulphur brackets, no gills.', 'Photo'),
+      ('A ruffled grey coral at a tree base', 'Hen of the woods — many caps from one dark stem.', 'Number'),
     ];
 
     for (final s in seeds) {
@@ -93,10 +93,10 @@ class _WelcomeViewState extends State<WelcomeView> {
         name: s.$1,
         category: s.$3,
         notes: s.$2,
-        condition: 'Fresh',
+        condition: 'Pin',
         quantity: 0,
-        keywords: 'type, starter',
-        estimatedValue: VisualTheme.recallStrength('Fresh') * 100,
+        keywords: 'habitat, starter',
+        estimatedValue: VisualTheme.recallStrength('Pin') * 100,
       ));
     }
   }
@@ -138,9 +138,12 @@ class _WelcomeViewState extends State<WelcomeView> {
                         children: [
                           const Spacer(),
                           Container(
-                            width: 96,
-                            height: 96,
-                            color: p.$4,
+                            width: 108,
+                            height: 108,
+                            decoration: BoxDecoration(
+                              color: p.$4,
+                              shape: BoxShape.circle,
+                            ),
                             child: Icon(p.$3, size: 44, color: Colors.white),
                           ),
                           const SizedBox(height: 32),
@@ -167,12 +170,12 @@ class _WelcomeViewState extends State<WelcomeView> {
                         duration: const Duration(milliseconds: 220),
                         margin: const EdgeInsets.only(right: 6),
                         width: i == _page ? 22 : 8,
-                        height: 6,
+                        height: 8,
                         decoration: BoxDecoration(
                           color: i == _page
                               ? _pages[_page].$4
                               : VisualTheme.mutedOf(context).withValues(alpha: 0.3),
-                          borderRadius: BorderRadius.circular(2),
+                          borderRadius: BorderRadius.circular(99),
                         ),
                       ),
                   ],
@@ -193,7 +196,7 @@ class _WelcomeViewState extends State<WelcomeView> {
                             child: CircularProgressIndicator(
                                 strokeWidth: 2.4, color: Colors.white),
                           )
-                        : const Text('Start with the shop pack'),
+                        : const Text('Start with the wood pack'),
                   ),
                   const SizedBox(height: 10),
                   OutlinedButton(

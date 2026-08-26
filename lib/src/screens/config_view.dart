@@ -52,10 +52,10 @@ class _ConfigViewState extends State<ConfigView> {
           XFile.fromData(
             Uint8List.fromList(utf8.encode(jsonString)),
             mimeType: 'application/json',
-            name: 'quoin_press_${DateTime.now().millisecondsSinceEpoch}.json',
+            name: 'spore_print_${DateTime.now().millisecondsSinceEpoch}.json',
           )
         ],
-        text: 'Quoin Press backup',
+        text: 'Spore Print backup',
       );
       if (mounted) {
         ScaffoldMessenger.of(context)
@@ -74,7 +74,7 @@ class _ConfigViewState extends State<ConfigView> {
       context: context,
       builder: (_) => AlertDialog(
         title: const Text('Restore from a backup?'),
-        content: const Text('Every galley and sort on this phone is replaced by the file you pick.'),
+        content: const Text('Every patch and find on this phone is replaced by the file you pick.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
           FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Restore')),
@@ -112,7 +112,7 @@ class _ConfigViewState extends State<ConfigView> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(18, 6, 18, 24),
           children: [
-            Text('Chase',
+            Text('Satchel',
                 style: VisualTheme.display(32, color: VisualTheme.inkOf(context))),
             const SizedBox(height: 4),
             Text('Everything here stays on this phone.',
@@ -131,14 +131,14 @@ class _ConfigViewState extends State<ConfigView> {
                       color: Colors.white.withValues(alpha: 0.18),
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(Icons.print_rounded, color: Colors.white, size: 30),
+                    child: const Icon(Icons.park_rounded, color: Colors.white, size: 30),
                   ),
                   const SizedBox(width: 16),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Quoin Press',
+                        Text('Spore Print',
                             style: VisualTheme.display(24, color: Colors.white)),
                         const SizedBox(height: 3),
                         Text('Version 1.0.0 · offline',
@@ -157,8 +157,8 @@ class _ConfigViewState extends State<ConfigView> {
               child: Column(
                 children: [
                   for (final e in const [
-                    ('light', 'Daylight', Icons.light_mode_rounded),
-                    ('dark', 'After hours', Icons.dark_mode_rounded),
+                    ('light', 'Dawn', Icons.light_mode_rounded),
+                    ('dark', 'Canopy', Icons.dark_mode_rounded),
                     ('system', 'Match my phone', Icons.smartphone_rounded),
                   ])
                     _Row(
@@ -188,7 +188,7 @@ class _ConfigViewState extends State<ConfigView> {
                     key: const ValueKey('backup_button'),
                     icon: Icons.ios_share_rounded,
                     label: 'Export a backup',
-                    sub: 'One JSON file with every galley and mark',
+                    sub: 'One JSON file with every patch and mark',
                     tint: VisualTheme.mint,
                     onTap: _export,
                   ),
@@ -204,18 +204,18 @@ class _ConfigViewState extends State<ConfigView> {
               ),
             ),
 
-            const SectionHead(title: 'How the proof works'),
+            const SectionHead(title: 'How the key works'),
             BentoTile(
               fill: VisualTheme.veilOf(context),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   for (final line in const [
-                    ('Fresh', 'Just filed — never recalled cold.'),
-                    ('Set', 'You got there, but it took a while.'),
-                    ('Proofed', 'Recalled without help.'),
-                    ('Printed', 'Instant, twice, on different days.'),
-                    ('Pied', 'Missed it — back to the front of the queue.'),
+                    ('Pin', 'Just filed — never recalled cold.'),
+                    ('Gill', 'You got there, but it took a while.'),
+                    ('Veil', 'Recalled without help.'),
+                    ('Named', 'Instant, twice, on different days.'),
+                    ('False', 'Missed it — back to the front of the queue.'),
                   ])
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 6),
@@ -251,7 +251,7 @@ class _ConfigViewState extends State<ConfigView> {
                           color: VisualTheme.inkOf(context), w: FontWeight.w700)),
                   const SizedBox(height: 6),
                   Text(
-                    'Galleys, sorts, pictures and proof history live in this app’s own storage. Camera and photo library are only used when you attach a picture to a sort.',
+                    'Patches, finds, pictures and key history live in this app’s own storage. Camera and photo library are only used when you attach a picture to a find.',
                     style: VisualTheme.body(13.5, color: VisualTheme.mutedOf(context)),
                   ),
                 ],

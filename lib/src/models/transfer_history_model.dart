@@ -1,4 +1,4 @@
-// Reassign log — a sort moving from one galley to another
+// Reassign log — a find moving from one patch to another
 class TransferHistoryModel {
   final int? id;
   final int itemId;

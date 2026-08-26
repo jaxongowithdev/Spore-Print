@@ -1,4 +1,4 @@
-# Quoin Press — example app
+# Spore Print — example app
 
 Run the Flutter host:
 

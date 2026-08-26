@@ -13,7 +13,7 @@ class StorageManager {
 
   Future<Database> get database async {
     if (_database != null) return _database!;
-    _database = await _initDB('quoin_press.db');
+    _database = await _initDB('spore_print.db');
     return _database!;
   }
 
@@ -52,7 +52,7 @@ class StorageManager {
         name TEXT NOT NULL,
         category TEXT NOT NULL,
         quantity INTEGER NOT NULL DEFAULT 1,
-        condition TEXT NOT NULL DEFAULT 'Fresh',
+        condition TEXT NOT NULL DEFAULT 'Pin',
         purchaseDate TEXT,
         estimatedValue REAL,
         notes TEXT,
@@ -84,8 +84,8 @@ class StorageManager {
         id INTEGER PRIMARY KEY CHECK (id = 1),
         theme TEXT NOT NULL DEFAULT 'system',
         language TEXT NOT NULL DEFAULT 'en',
-        capacityUnit TEXT NOT NULL DEFAULT 'sorts',
-        defaultBoxPrefix TEXT NOT NULL DEFAULT 'QPN',
+        capacityUnit TEXT NOT NULL DEFAULT 'finds',
+        defaultBoxPrefix TEXT NOT NULL DEFAULT 'SPR',
         showOnboarding INTEGER NOT NULL DEFAULT 1
       )
     ''');
@@ -356,7 +356,7 @@ class StorageManager {
 
   // ============ Drill helpers ============
 
-  /// Sorts that need work first: Pied, then Set, then Fresh.
+  /// Finds that need work first: False, then Gill, then Pin.
   Future<List<InventoryItemModel>> getWeakCues({int limit = 30, int? containerId}) async {
     final db = await database;
     final where = containerId == null ? '' : 'WHERE containerId = $containerId';
@@ -364,10 +364,10 @@ class StorageManager {
       SELECT * FROM items
       $where
       ORDER BY CASE condition
-        WHEN 'Pied' THEN 0
-        WHEN 'Set' THEN 1
-        WHEN 'Fresh' THEN 2
-        WHEN 'Proofed' THEN 3
+        WHEN 'False' THEN 0
+        WHEN 'Gill' THEN 1
+        WHEN 'Pin' THEN 2
+        WHEN 'Veil' THEN 3
         ELSE 4 END, updatedAt ASC
       LIMIT $limit
     ''');
@@ -388,7 +388,7 @@ class StorageManager {
   Future<int> getLockedCount() async {
     final db = await database;
     return Sqflite.firstIntValue(await db.rawQuery(
-          "SELECT COUNT(*) FROM items WHERE condition = 'Printed'",
+          "SELECT COUNT(*) FROM items WHERE condition = 'Named'",
         )) ??
         0;
   }

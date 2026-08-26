@@ -1,34 +1,34 @@
-# Quoin Press
+# Spore Print
 
-An offline memory-training shop for type. Build **galleys** around one topic, file **sorts** with an anchor picture, then run a **proof** that queues your weakest sorts first.
+An offline memory-training glade for fungi. Build **patches** around one topic, file **finds** with an anchor picture, then run a **key** that queues your weakest finds first.
 
-**App Name:** Quoin Press
-**Subtitle:** Type memory, offline
+**App Name:** Spore Print
+**Subtitle:** Forage memory, offline
 **Category:** Education
-**Bundle ID:** com.app.quoinpress.build
-**Database:** `quoin_press.db`
+**Bundle ID:** com.app.sporeprint.build
+**Database:** `spore_print.db`
 
 ## Shape of the app
 
-A flush chase rail with five labelled tabs. Content is laid out as galley cards on cotton paper with hairline rules — Libre Bodoni for headings, IBM Plex Sans for body.
+A floating satchel-pill dock with five labelled tabs. Content is laid out as mushroom-cap cards on pale lichen with spore rings — Fraunces for headings, Figtree for body.
 
-- **Stone** — dashboard: sorts-on-the-stone hero, stat slugs, galley strip, proof call-to-action, shop note
-- **Galleys** — grid of galley tickets with platen fill, filterable by track
-- **Proof** — pick a source and run length, flip sorts, grade yourself, get a run score
-- **Impression** — recall spread, breakdown by track and sort type, total reps
-- **Chase** — appearance, JSON export/restore, recall-level glossary, privacy
+- **Glade** — dashboard: finds-in-the-glade hero, stat discs, patch strip, key call-to-action, glade note
+- **Patches** — grid of patch tickets with ring fill, filterable by track
+- **Key** — pick a source and run length, flip finds, grade yourself, get a run score
+- **Print** — recall spread, breakdown by track and find type, total reps
+- **Satchel** — appearance, JSON export/restore, recall-level glossary, privacy
 
-Secondary screens: proof queue (starred sorts), move log (reassign timeline), search, sort detail, galley detail, forms, onboarding.
+Secondary screens: key queue (starred finds), move log (reassign timeline), search, find detail, patch detail, forms, onboarding.
 
 ## Domain
 
 | Concept | Meaning |
 | --- | --- |
-| Galley | One themed set of sorts (code, track, stage, target count) |
-| Sort | One slip: front question, anchor answer, type, tags, photo |
-| Recall level | Fresh → Set → Proofed → Printed, or Pied when missed |
-| Reps | How many times the sort has been graded in a proof |
-| Move log | Every reassign of a sort between galleys |
+| Patch | One themed set of finds (code, track, stage, target count) |
+| Find | One card: front question, anchor answer, type, tags, photo |
+| Recall level | Pin → Gill → Veil → Named, or False when missed |
+| Reps | How many times the find has been graded in a key |
+| Move log | Every reassign of a find between patches |
 
 Listing copy lives in `meta-data-apple-store.txt`.
 

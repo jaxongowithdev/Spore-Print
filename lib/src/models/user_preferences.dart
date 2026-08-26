@@ -1,16 +1,16 @@
-// Quoin Press — local preferences
+// Spore Print — local preferences
 class UserPreferences {
   final String theme; // 'light', 'dark', 'system'
   final String language; // 'en', 'vi', etc.
-  final String capacityUnit; // label for a galley slot
-  final String defaultBoxPrefix; // galley code prefix
+  final String capacityUnit; // label for a patch slot
+  final String defaultBoxPrefix; // patch code prefix
   final bool showOnboarding;
 
   UserPreferences({
     this.theme = 'system',
     this.language = 'en',
-    this.capacityUnit = 'sorts',
-    this.defaultBoxPrefix = 'QPN',
+    this.capacityUnit = 'finds',
+    this.defaultBoxPrefix = 'SPR',
     this.showOnboarding = true,
   });
 
@@ -28,8 +28,8 @@ class UserPreferences {
     return UserPreferences(
       theme: map['theme'] as String? ?? 'system',
       language: map['language'] as String? ?? 'en',
-      capacityUnit: map['capacityUnit'] as String? ?? 'sorts',
-      defaultBoxPrefix: map['defaultBoxPrefix'] as String? ?? 'QPN',
+      capacityUnit: map['capacityUnit'] as String? ?? 'finds',
+      defaultBoxPrefix: map['defaultBoxPrefix'] as String? ?? 'SPR',
       showOnboarding: (map['showOnboarding'] as int? ?? 1) == 1,
     );
   }

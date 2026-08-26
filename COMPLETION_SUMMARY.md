@@ -1,3 +1,3 @@
-# Quoin Press
+# Spore Print
 
-Offline memory-training shop for type. Galleys, sorts, proof drills, impression stats and a move log — stored on device, no account, no network.
+Offline memory-training glade for fungi. Patches, finds, key drills, print stats and a move log — stored on device, no account, no network.

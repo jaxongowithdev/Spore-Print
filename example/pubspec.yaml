@@ -1,5 +1,5 @@
-name: quoin_press_example
-description: "Quoin Press - Type memory"
+name: spore_print_example
+description: "Spore Print - Forage memory"
 publish_to: 'none'
 version: 1.0.0+1
 environment:

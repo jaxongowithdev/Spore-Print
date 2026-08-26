@@ -19,9 +19,9 @@ class _ContainerFormViewState extends State<ContainerFormView> {
   late TextEditingController _codeController;
   late TextEditingController _capacityController;
   String _track = VisualTheme.tracks.first;
-  String _stage = 'Compose';
+  String _stage = 'Spot';
 
-  static const _stages = ['Compose', 'Lock', 'Ink', 'Print', 'Dry'];
+  static const _stages = ['Spot', 'Pick', 'Spore', 'Dry', 'Log'];
 
   @override
   void initState() {
@@ -35,7 +35,7 @@ class _ContainerFormViewState extends State<ContainerFormView> {
         ? room
         : VisualTheme.tracks.first;
     final shelf = widget.container?.shelf;
-    _stage = (shelf != null && _stages.contains(shelf)) ? shelf : 'Compose';
+    _stage = (shelf != null && _stages.contains(shelf)) ? shelf : 'Spot';
   }
 
   @override
@@ -68,7 +68,7 @@ class _ContainerFormViewState extends State<ContainerFormView> {
       debugPrint('Could not save net: $e');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('That galley code is already in use.')),
+          const SnackBar(content: Text('That patch code is already in use.')),
         );
       }
     }
@@ -93,10 +93,10 @@ class _ContainerFormViewState extends State<ContainerFormView> {
                     ),
                   ],
                 ),
-                Text(isEditing ? 'Edit galley' : 'New galley',
+                Text(isEditing ? 'Edit patch' : 'New patch',
                     style: VisualTheme.display(30, color: VisualTheme.inkOf(context))),
                 const SizedBox(height: 6),
-                Text('Name the topic, give it a code, set how many sorts you are aiming for.',
+                Text('Name the topic, give it a code, set how many finds you are aiming for.',
                     style: VisualTheme.body(14, color: VisualTheme.mutedOf(context))),
                 const SizedBox(height: 24),
                 BentoTile(
@@ -106,11 +106,11 @@ class _ContainerFormViewState extends State<ContainerFormView> {
                         key: const ValueKey('name_field'),
                         controller: _nameController,
                         decoration: const InputDecoration(
-                          labelText: 'Galley name',
-                          hintText: 'e.g. Type case',
+                          labelText: 'Patch name',
+                          hintText: 'e.g. Oak edges',
                         ),
                         validator: (v) =>
-                            (v == null || v.trim().isEmpty) ? 'Name this galley' : null,
+                            (v == null || v.trim().isEmpty) ? 'Name this patch' : null,
                       ),
                       const SizedBox(height: 14),
                       TextFormField(
@@ -118,8 +118,8 @@ class _ContainerFormViewState extends State<ContainerFormView> {
                         controller: _codeController,
                         textCapitalization: TextCapitalization.characters,
                         decoration: const InputDecoration(
-                          labelText: 'Galley code',
-                          hintText: 'e.g. QPN-04',
+                          labelText: 'Patch code',
+                          hintText: 'e.g. SPR-04',
                         ),
                         validator: (v) =>
                             (v == null || v.trim().isEmpty) ? 'Add a short code' : null,
@@ -129,7 +129,7 @@ class _ContainerFormViewState extends State<ContainerFormView> {
                         key: const ValueKey('capacity_field'),
                         controller: _capacityController,
                         keyboardType: TextInputType.number,
-                        decoration: const InputDecoration(labelText: 'Target sort count'),
+                        decoration: const InputDecoration(labelText: 'Target find count'),
                         validator: (v) {
                           final n = int.tryParse(v?.trim() ?? '');
                           return (n == null || n <= 0) ? 'Use a positive number' : null;
@@ -168,7 +168,7 @@ class _ContainerFormViewState extends State<ContainerFormView> {
                   key: const ValueKey('save_button'),
                   onPressed: _save,
                   style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
-                  child: Text(isEditing ? 'Save galley' : 'Open galley'),
+                  child: Text(isEditing ? 'Save patch' : 'Open patch'),
                 ),
               ],
             ),

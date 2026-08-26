@@ -25,7 +25,7 @@ class _UserScreenState extends State<UserScreen> {
 
   Future<void> _initializeApp() async {
     try {
-      debugPrint('Quoin Press opening the shop…');
+      debugPrint('Spore Print opening the glade…');
       await _storage.database;
       final prefs = await _storage.getPreferences();
       setState(() {
@@ -68,7 +68,7 @@ class _UserScreenState extends State<UserScreen> {
     }
 
     return MaterialApp(
-      title: 'Quoin Press',
+      title: 'Spore Print',
       debugShowCheckedModeBanner: false,
       theme: VisualTheme.lightTheme,
       darkTheme: VisualTheme.darkTheme,
@@ -106,15 +106,15 @@ class _BootScreen extends StatelessWidget {
               height: 88,
               decoration: BoxDecoration(
                 color: Colors.white.withValues(alpha: 0.16),
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(44),
               ),
-              child: const Icon(Icons.print_rounded, size: 44, color: Colors.white),
+              child: const Icon(Icons.park_rounded, size: 44, color: Colors.white),
             ),
             const SizedBox(height: 22),
-            Text('Quoin Press', style: VisualTheme.display(34, color: Colors.white)),
+            Text('Spore Print', style: VisualTheme.display(34, color: Colors.white)),
             const SizedBox(height: 6),
             Text(
-              'Locking the forme…',
+              'Lifting the leaf litter…',
               style: VisualTheme.body(15, color: Colors.white.withValues(alpha: 0.8)),
             ),
           ],

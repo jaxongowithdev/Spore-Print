@@ -1,4 +1,4 @@
-/// Quoin Press — offline memory-training shop for type.
+/// Spore Print — offline memory-training glade for fungi.
 library;
 
 export 'src/screens/user_screen.dart';

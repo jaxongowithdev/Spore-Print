@@ -1,8 +1,9 @@
+import 'dart:math';
 import 'package:flutter/material.dart';
 import '../utils/visual_theme.dart';
 
 // =====================================================================
-//  Background — cotton paper + hairline proof rules
+//  Background — forest mist + spore rings
 // =====================================================================
 
 class StarDust extends StatelessWidget {
@@ -14,16 +15,16 @@ class StarDust extends StatelessWidget {
     final dark = Theme.of(context).brightness == Brightness.dark;
     return Stack(
       children: [
-        Positioned.fill(child: CustomPaint(painter: _ProofSheetPainter(dark: dark))),
+        Positioned.fill(child: CustomPaint(painter: _SporePainter(dark: dark))),
         child,
       ],
     );
   }
 }
 
-class _ProofSheetPainter extends CustomPainter {
+class _SporePainter extends CustomPainter {
   final bool dark;
-  _ProofSheetPainter({required this.dark});
+  _SporePainter({required this.dark});
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -32,35 +33,39 @@ class _ProofSheetPainter extends CustomPainter {
       Paint()..color = dark ? VisualTheme.night : VisualTheme.canvas,
     );
 
-    final rule = Paint()
+    final speckle = Paint()
       ..color = dark
-          ? VisualTheme.nightInk.withValues(alpha: 0.06)
-          : VisualTheme.plum.withValues(alpha: 0.10)
-      ..strokeWidth = 1;
-
-    for (var y = 28.0; y < size.height; y += 28) {
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), rule);
+          ? VisualTheme.mint.withValues(alpha: 0.10)
+          : VisualTheme.flare.withValues(alpha: 0.08);
+    final rng = Random(19);
+    for (var i = 0; i < 120; i++) {
+      canvas.drawCircle(
+        Offset(rng.nextDouble() * size.width, rng.nextDouble() * size.height),
+        rng.nextDouble() * 1.8 + 0.3,
+        speckle,
+      );
     }
 
-    final margin = Paint()
-      ..color = VisualTheme.nova.withValues(alpha: dark ? 0.18 : 0.22)
+    final ring = Paint()
+      ..color = VisualTheme.nova.withValues(alpha: dark ? 0.10 : 0.12)
+      ..style = PaintingStyle.stroke
       ..strokeWidth = 1.2;
-    canvas.drawLine(Offset(18, 0), Offset(18, size.height), margin);
-
-    final tick = Paint()
-      ..color = VisualTheme.flare.withValues(alpha: dark ? 0.16 : 0.20)
-      ..strokeWidth = 1;
-    for (final x in [size.width * 0.33, size.width * 0.66]) {
-      canvas.drawLine(Offset(x, 0), Offset(x, size.height), tick);
+    for (final c in [
+      Offset(size.width * 0.82, 70),
+      Offset(28, size.height * 0.55),
+      Offset(size.width * 0.5, size.height * 0.92),
+    ]) {
+      canvas.drawCircle(c, 42, ring);
+      canvas.drawCircle(c, 68, ring);
     }
   }
 
   @override
-  bool shouldRepaint(covariant _ProofSheetPainter old) => old.dark != dark;
+  bool shouldRepaint(covariant _SporePainter old) => old.dark != dark;
 }
 
 // =====================================================================
-//  Bottom navigation — flush chase rail
+//  Bottom navigation — floating satchel pill
 // =====================================================================
 
 class OrbitDock extends StatelessWidget {
@@ -68,38 +73,36 @@ class OrbitDock extends StatelessWidget {
   final ValueChanged<int> onSelect;
   const OrbitDock({super.key, required this.index, required this.onSelect});
 
-  static const _labels = ['Stone', 'Galleys', 'Proof', 'Impression', 'Chase'];
+  static const _labels = ['Glade', 'Patches', 'Key', 'Print', 'Satchel'];
   static const _icons = [
-    Icons.layers_rounded,
-    Icons.view_agenda_rounded,
-    Icons.print_rounded,
-    Icons.equalizer_rounded,
-    Icons.inventory_2_rounded,
+    Icons.park_rounded,
+    Icons.hub_rounded,
+    Icons.vpn_key_rounded,
+    Icons.blur_on_rounded,
+    Icons.backpack_rounded,
   ];
   static const _tints = [
     VisualTheme.nova,
-    VisualTheme.sky,
-    VisualTheme.flare,
     VisualTheme.mint,
+    VisualTheme.flare,
     VisualTheme.sun,
+    VisualTheme.plum,
   ];
 
   @override
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
-    return Material(
-      color: dark ? VisualTheme.nightSurface : VisualTheme.plum,
-      elevation: 0,
-      child: SafeArea(
-        top: false,
-        child: Container(
-          decoration: BoxDecoration(
-            border: Border(
-              top: BorderSide(color: VisualTheme.nova, width: 3),
-            ),
-          ),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(14, 0, 14, 10),
+      child: Material(
+        color: dark ? VisualTheme.nightSurface : VisualTheme.flare,
+        elevation: 10,
+        shadowColor: VisualTheme.flare.withValues(alpha: 0.35),
+        borderRadius: BorderRadius.circular(32),
+        child: SafeArea(
+          top: false,
           child: SizedBox(
-            height: 62,
+            height: 68,
             child: Row(
               children: [
                 for (var i = 0; i < 5; i++)
@@ -110,7 +113,7 @@ class OrbitDock extends StatelessWidget {
                       tint: _tints[i],
                       active: i == index,
                       onTap: () => onSelect(i),
-                      onPaper: !dark,
+                      onMoss: !dark,
                     ),
                   ),
               ],
@@ -128,20 +131,20 @@ class _DockItem extends StatelessWidget {
   final Color tint;
   final bool active;
   final VoidCallback onTap;
-  final bool onPaper;
+  final bool onMoss;
   const _DockItem({
     required this.icon,
     required this.label,
     required this.tint,
     required this.active,
     required this.onTap,
-    required this.onPaper,
+    required this.onMoss,
   });
 
   @override
   Widget build(BuildContext context) {
-    final idle = onPaper ? Colors.white.withValues(alpha: 0.48) : VisualTheme.nightInk.withValues(alpha: 0.40);
-    final lit = onPaper ? VisualTheme.sun : tint;
+    final idle = onMoss ? Colors.white.withValues(alpha: 0.50) : VisualTheme.nightInk.withValues(alpha: 0.42);
+    final lit = onMoss ? VisualTheme.sun : tint;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
@@ -153,14 +156,17 @@ class _DockItem extends StatelessWidget {
           Text(
             label,
             maxLines: 1,
-            style: VisualTheme.tag(8.5, color: active ? lit : idle, w: FontWeight.w700),
+            style: VisualTheme.tag(9, color: active ? lit : idle, w: FontWeight.w700),
           ),
           const SizedBox(height: 5),
           AnimatedContainer(
-            duration: const Duration(milliseconds: 160),
-            width: active ? 18 : 0,
-            height: 3,
-            color: active ? VisualTheme.nova : Colors.transparent,
+            duration: const Duration(milliseconds: 180),
+            width: active ? 9 : 0,
+            height: active ? 9 : 0,
+            decoration: BoxDecoration(
+              color: active ? VisualTheme.nova : Colors.transparent,
+              shape: BoxShape.circle,
+            ),
           ),
         ],
       ),
@@ -193,9 +199,13 @@ class SectionHead extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Container(
-            width: 10,
-            height: 10,
-            color: VisualTheme.nova,
+            width: 12,
+            height: 12,
+            decoration: BoxDecoration(
+              color: VisualTheme.nova.withValues(alpha: 0.2),
+              shape: BoxShape.circle,
+              border: Border.all(color: VisualTheme.nova, width: 1.4),
+            ),
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -220,7 +230,7 @@ class SectionHead extends StatelessWidget {
 }
 
 // =====================================================================
-//  Stamp tag — type slug
+//  Stamp tag — spore disc
 // =====================================================================
 
 class TinyPill extends StatelessWidget {
@@ -239,10 +249,10 @@ class TinyPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: icon == null ? 8 : 7, vertical: 4),
+      padding: EdgeInsets.symmetric(horizontal: icon == null ? 10 : 8, vertical: 4),
       decoration: BoxDecoration(
         color: solid ? color : color.withValues(alpha: 0.14),
-        borderRadius: BorderRadius.circular(VisualTheme.rS),
+        borderRadius: BorderRadius.circular(99),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -266,7 +276,7 @@ class TinyPill extends StatelessWidget {
 }
 
 // =====================================================================
-//  Galley tile — hairline rule + type-high left bar
+//  Patch tile — mushroom-cap corners + lichen edge
 // =====================================================================
 
 class BentoTile extends StatelessWidget {
@@ -287,48 +297,37 @@ class BentoTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
-    final body = ClipRRect(
-      borderRadius: BorderRadius.circular(radius),
-      child: Stack(
-        children: [
-          Container(
-            padding: padding.add(
-              fill == null ? const EdgeInsets.only(left: 5) : EdgeInsets.zero,
-            ),
-            decoration: BoxDecoration(
-              color: fill ?? VisualTheme.surfaceOf(context),
-              boxShadow: fill == null ? VisualTheme.softShadow(dark) : null,
-              border: fill == null
-                  ? Border.all(
-                      color: dark
-                          ? VisualTheme.nightInk.withValues(alpha: 0.18)
-                          : VisualTheme.plum.withValues(alpha: 0.28),
-                      width: 1,
-                    )
-                  : null,
-            ),
-            child: child,
-          ),
-          if (fill == null)
-            Positioned(
-              left: 0,
-              top: 0,
-              bottom: 0,
-              child: Container(width: 5, color: VisualTheme.nova),
-            ),
-        ],
+    final shape = BorderRadius.only(
+      topLeft: Radius.circular(VisualTheme.rXL),
+      topRight: Radius.circular(VisualTheme.rXL),
+      bottomLeft: Radius.circular(VisualTheme.rM),
+      bottomRight: Radius.circular(VisualTheme.rM),
+    );
+    final body = Container(
+      padding: padding,
+      decoration: BoxDecoration(
+        color: fill ?? VisualTheme.surfaceOf(context),
+        borderRadius: shape,
+        boxShadow: fill == null ? VisualTheme.softShadow(dark) : null,
+        border: fill == null
+            ? Border.all(
+                color: VisualTheme.mint.withValues(alpha: dark ? 0.35 : 0.55),
+                width: 1.4,
+              )
+            : null,
       ),
+      child: child,
     );
     if (onTap == null) return body;
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(radius),
+      borderRadius: shape,
       child: body,
     );
   }
 }
 
-/// A stat sort: type slug, then number, then label.
+/// A stat find: spore disc, then number, then label.
 class StatBento extends StatelessWidget {
   final String value;
   final String label;
@@ -356,9 +355,12 @@ class StatBento extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            width: 28,
-            height: 28,
-            color: tint.withValues(alpha: 0.16),
+            width: 30,
+            height: 30,
+            decoration: BoxDecoration(
+              color: tint.withValues(alpha: 0.16),
+              shape: BoxShape.circle,
+            ),
             child: Icon(icon, size: 16, color: tint),
           ),
           const SizedBox(height: 12),
@@ -387,7 +389,7 @@ class StatBento extends StatelessWidget {
 }
 
 // =====================================================================
-//  Platen gauge + meter bar
+//  Spore-print ring + meter bar
 // =====================================================================
 
 class RingGauge extends StatelessWidget {
@@ -412,11 +414,11 @@ class RingGauge extends StatelessWidget {
       width: size,
       height: size,
       child: CustomPaint(
-        painter: _PlatenPainter(
+        painter: _SporeRingPainter(
           value: value.clamp(0.0, 1.0),
           color: color,
           stroke: stroke,
-          track: dark ? const Color(0x33FFFFFF) : const Color(0x331A1512),
+          track: dark ? const Color(0x33FFFFFF) : const Color(0x33C4782A),
         ),
         child: center == null ? null : Center(child: center),
       ),
@@ -424,43 +426,34 @@ class RingGauge extends StatelessWidget {
   }
 }
 
-class _PlatenPainter extends CustomPainter {
+class _SporeRingPainter extends CustomPainter {
   final double value;
   final Color color;
   final Color track;
   final double stroke;
-  _PlatenPainter({required this.value, required this.color, required this.track, required this.stroke});
+  _SporeRingPainter({required this.value, required this.color, required this.track, required this.stroke});
 
   @override
   void paint(Canvas canvas, Size size) {
-    final inset = stroke;
-    final rect = Rect.fromLTWH(inset, inset, size.width - stroke * 2, size.height - stroke * 2);
-
-    final frame = Paint()
+    final c = Offset(size.width / 2, size.height / 2);
+    final r = (size.width - stroke) / 2;
+    final base = Paint()
       ..color = track
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 2;
-    canvas.drawRect(rect, frame);
-
-    if (value > 0) {
-      final h = rect.height * value;
-      final fill = Rect.fromLTWH(rect.left, rect.bottom - h, rect.width, h);
-      canvas.drawRect(fill, Paint()..color = color.withValues(alpha: 0.55));
-    }
-
-    final mark = Paint()
+      ..strokeWidth = stroke
+      ..strokeCap = StrokeCap.round;
+    canvas.drawCircle(c, r, base);
+    if (value <= 0) return;
+    final arc = Paint()
       ..color = color
-      ..strokeWidth = 2
-      ..strokeCap = StrokeCap.square;
-    const tick = 6.0;
-    canvas.drawLine(Offset(rect.left, rect.top), Offset(rect.left + tick, rect.top), mark);
-    canvas.drawLine(Offset(rect.left, rect.top), Offset(rect.left, rect.top + tick), mark);
-    canvas.drawLine(Offset(rect.right, rect.top), Offset(rect.right - tick, rect.top), mark);
-    canvas.drawLine(Offset(rect.right, rect.top), Offset(rect.right, rect.top + tick), mark);
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = stroke
+      ..strokeCap = StrokeCap.round;
+    canvas.drawArc(Rect.fromCircle(center: c, radius: r), -pi / 2, 2 * pi * value, false, arc);
   }
 
   @override
-  bool shouldRepaint(covariant _PlatenPainter old) =>
+  bool shouldRepaint(covariant _SporeRingPainter old) =>
       old.value != value || old.color != color || old.track != track;
 }
 
@@ -474,11 +467,11 @@ class MeterBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
     return ClipRRect(
-      borderRadius: BorderRadius.circular(2),
+      borderRadius: BorderRadius.circular(99),
       child: LinearProgressIndicator(
         value: value.clamp(0.0, 1.0),
         minHeight: height,
-        backgroundColor: dark ? const Color(0x33FFFFFF) : const Color(0x331A1512),
+        backgroundColor: dark ? const Color(0x33FFFFFF) : const Color(0x33C4782A),
         valueColor: AlwaysStoppedAnimation(color),
       ),
     );
@@ -486,7 +479,7 @@ class MeterBar extends StatelessWidget {
 }
 
 // =====================================================================
-//  Sort row and Galley tile
+//  Find row and Patch tile
 // =====================================================================
 
 class CueTile extends StatelessWidget {
@@ -511,86 +504,81 @@ class CueTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
+    final shape = BorderRadius.only(
+      topLeft: Radius.circular(VisualTheme.rXL),
+      topRight: Radius.circular(VisualTheme.rXL),
+      bottomLeft: Radius.circular(VisualTheme.rM),
+      bottomRight: Radius.circular(VisualTheme.rM),
+    );
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(VisualTheme.rL),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(VisualTheme.rL),
-          child: Stack(
+        borderRadius: shape,
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(12, 12, 10, 12),
+          decoration: BoxDecoration(
+            color: VisualTheme.surfaceOf(context),
+            borderRadius: shape,
+            boxShadow: VisualTheme.softShadow(dark),
+            border: Border.all(
+              color: VisualTheme.mint.withValues(alpha: dark ? 0.35 : 0.55),
+              width: 1.4,
+            ),
+          ),
+          child: Row(
             children: [
               Container(
-                padding: const EdgeInsets.fromLTRB(17, 12, 10, 12),
+                width: 40,
+                height: 40,
                 decoration: BoxDecoration(
-                  color: VisualTheme.surfaceOf(context),
-                  boxShadow: VisualTheme.softShadow(dark),
-                  border: Border.all(
-                    color: dark
-                        ? VisualTheme.nightInk.withValues(alpha: 0.18)
-                        : VisualTheme.plum.withValues(alpha: 0.28),
-                    width: 1,
+                  color: accent.withValues(alpha: 0.16),
+                  shape: BoxShape.circle,
+                ),
+                child: Center(
+                  child: Text(
+                    kind.isEmpty ? '?' : kind.characters.first.toUpperCase(),
+                    style: VisualTheme.display(18, color: accent),
                   ),
                 ),
-                child: Row(
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Container(
-                      width: 30,
-                      height: 36,
-                      color: accent.withValues(alpha: 0.16),
-                      child: Center(
-                        child: Text(
-                          kind.isEmpty ? '?' : kind.characters.first.toUpperCase(),
-                          style: VisualTheme.display(18, color: accent),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                    Text(title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: VisualTheme.heading(16,
+                            color: VisualTheme.inkOf(context), w: FontWeight.w700)),
+                    const SizedBox(height: 3),
+                    Text(meta,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: VisualTheme.body(12.5, color: VisualTheme.mutedOf(context))),
+                    if (recall != null) ...[
+                      const SizedBox(height: 8),
+                      Row(
                         children: [
-                          Text(title,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: VisualTheme.heading(16,
-                                  color: VisualTheme.inkOf(context), w: FontWeight.w700)),
-                          const SizedBox(height: 3),
-                          Text(meta,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: VisualTheme.body(12.5, color: VisualTheme.mutedOf(context))),
-                          if (recall != null) ...[
-                            const SizedBox(height: 8),
-                            Row(
-                              children: [
-                                TinyPill(
-                                    label: recall!,
-                                    color: VisualTheme.getConditionColor(recall!)),
-                                const SizedBox(width: 8),
-                                Expanded(
-                                  child: MeterBar(
-                                    value: VisualTheme.recallStrength(recall!),
-                                    color: VisualTheme.getConditionColor(recall!),
-                                    height: 4,
-                                  ),
-                                ),
-                              ],
+                          TinyPill(
+                              label: recall!,
+                              color: VisualTheme.getConditionColor(recall!)),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: MeterBar(
+                              value: VisualTheme.recallStrength(recall!),
+                              color: VisualTheme.getConditionColor(recall!),
+                              height: 4,
                             ),
-                          ],
+                          ),
                         ],
                       ),
-                    ),
-                    if (trailing != null) trailing!,
+                    ],
                   ],
                 ),
               ),
-              Positioned(
-                left: 0,
-                top: 0,
-                bottom: 0,
-                child: Container(width: 5, color: accent),
-              ),
+              if (trailing != null) trailing!,
             ],
           ),
         ),
@@ -643,7 +631,7 @@ class MissionTile extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: VisualTheme.heading(15, color: VisualTheme.inkOf(context), w: FontWeight.w700)),
           const SizedBox(height: 4),
-          Text('$track · $filled/$target sorts',
+          Text('$track · $filled/$target finds',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: VisualTheme.body(12, color: VisualTheme.mutedOf(context))),
@@ -654,7 +642,7 @@ class MissionTile extends StatelessWidget {
 }
 
 // =====================================================================
-//  Empty state — composing stick
+//  Empty state — spore print disc
 // =====================================================================
 
 class EmptyOrbit extends StatelessWidget {
@@ -682,24 +670,15 @@ class EmptyOrbit extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            SizedBox(
-              width: 128,
-              height: 44,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  Container(
-                    decoration: BoxDecoration(
-                      border: Border(
-                        left: BorderSide(color: tint, width: 3),
-                        right: BorderSide(color: tint, width: 3),
-                        bottom: BorderSide(color: tint, width: 3),
-                      ),
-                    ),
-                  ),
-                  Icon(icon, size: 22, color: tint),
-                ],
+            Container(
+              width: 84,
+              height: 84,
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.55),
+                shape: BoxShape.circle,
+                border: Border.all(color: tint.withValues(alpha: 0.45), width: 1.6),
               ),
+              child: Icon(icon, size: 30, color: tint),
             ),
             const SizedBox(height: 22),
             Text(title,

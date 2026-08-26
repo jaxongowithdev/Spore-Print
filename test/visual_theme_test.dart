@@ -6,18 +6,18 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('recall levels', () {
-    test('strength rises from pied to printed', () {
-      final pied = VisualTheme.recallStrength('Pied');
-      final fresh = VisualTheme.recallStrength('Fresh');
-      final set = VisualTheme.recallStrength('Set');
-      final proofed = VisualTheme.recallStrength('Proofed');
-      final printed = VisualTheme.recallStrength('Printed');
+    test('strength rises from false to named', () {
+      final missed = VisualTheme.recallStrength('False');
+      final pin = VisualTheme.recallStrength('Pin');
+      final gill = VisualTheme.recallStrength('Gill');
+      final veil = VisualTheme.recallStrength('Veil');
+      final named = VisualTheme.recallStrength('Named');
 
-      expect(pied, lessThan(fresh));
-      expect(fresh, lessThan(set));
-      expect(set, lessThan(proofed));
-      expect(proofed, lessThan(printed));
-      expect(printed, 1.0);
+      expect(missed, lessThan(pin));
+      expect(pin, lessThan(gill));
+      expect(gill, lessThan(veil));
+      expect(veil, lessThan(named));
+      expect(named, 1.0);
     });
 
     test('every level has its own colour', () {
@@ -33,8 +33,8 @@ void main() {
     });
   });
 
-  group('sort types and tracks', () {
-    test('every sort type maps to a colour', () {
+  group('find types and tracks', () {
+    test('every find type maps to a colour', () {
       for (final type in VisualTheme.cueTypes) {
         expect(VisualTheme.getCategoryColor(type), isA<Color>());
       }

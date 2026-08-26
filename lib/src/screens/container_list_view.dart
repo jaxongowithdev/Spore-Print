@@ -51,7 +51,7 @@ class _ContainerListViewState extends State<ContainerListView> {
         _isLoading = false;
       });
     } catch (e) {
-      debugPrint('Error loading galleys: $e');
+      debugPrint('Error loading patches: $e');
       if (mounted) setState(() => _isLoading = false);
     }
   }
@@ -91,7 +91,7 @@ class _ContainerListViewState extends State<ContainerListView> {
                             Row(
                               children: [
                                 Expanded(
-                                  child: Text('Galleys',
+                                  child: Text('Patches',
                                       style: VisualTheme.display(32,
                                           color: VisualTheme.inkOf(context))),
                                 ),
@@ -109,7 +109,7 @@ class _ContainerListViewState extends State<ContainerListView> {
                                 ),
                               ],
                             ),
-                            Text('Each galley is one themed set of sorts.',
+                            Text('Each patch is one themed set of finds.',
                                 style: VisualTheme.body(14,
                                     color: VisualTheme.mutedOf(context))),
                             const SizedBox(height: 16),
@@ -169,10 +169,10 @@ class _ContainerListViewState extends State<ContainerListView> {
                         child: EmptyOrbit(
                           icon: Icons.view_agenda_rounded,
                           tint: VisualTheme.sky,
-                          title: 'No galleys here',
+                          title: 'No patches here',
                           body:
-                              'A galley holds one topic — type, ink, press.',
-                          actionLabel: 'Open a galley',
+                              'A patch holds one topic — habitat, gills, lookalikes.',
+                          actionLabel: 'Open a patch',
                           onAction: () async {
                             final r = await Navigator.push(context,
                                 MaterialPageRoute(builder: (_) => const ContainerFormView()));
@@ -221,14 +221,14 @@ class _ContainerListViewState extends State<ContainerListView> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         key: const ValueKey('fab_add_container'),
-        heroTag: 'fab_galleys',
+        heroTag: 'fab_patches',
         onPressed: () async {
           final r = await Navigator.push(
               context, MaterialPageRoute(builder: (_) => const ContainerFormView()));
           if (r == true) _load();
         },
         icon: const Icon(Icons.add_rounded),
-        label: const Text('Galley'),
+        label: const Text('Patch'),
       ),
     );
   }
