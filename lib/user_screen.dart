@@ -1,4 +1,4 @@
-/// Kiln Slip — offline memory-training studio for clay.
+/// Quoin Press — offline memory-training shop for type.
 library;
 
 export 'src/screens/user_screen.dart';

@@ -51,7 +51,7 @@ class _ContainerListViewState extends State<ContainerListView> {
         _isLoading = false;
       });
     } catch (e) {
-      debugPrint('Error loading kilns: $e');
+      debugPrint('Error loading galleys: $e');
       if (mounted) setState(() => _isLoading = false);
     }
   }
@@ -91,7 +91,7 @@ class _ContainerListViewState extends State<ContainerListView> {
                             Row(
                               children: [
                                 Expanded(
-                                  child: Text('Kilns',
+                                  child: Text('Galleys',
                                       style: VisualTheme.display(32,
                                           color: VisualTheme.inkOf(context))),
                                 ),
@@ -109,7 +109,7 @@ class _ContainerListViewState extends State<ContainerListView> {
                                 ),
                               ],
                             ),
-                            Text('Each kiln is one themed set of wares.',
+                            Text('Each galley is one themed set of sorts.',
                                 style: VisualTheme.body(14,
                                     color: VisualTheme.mutedOf(context))),
                             const SizedBox(height: 16),
@@ -167,12 +167,12 @@ class _ContainerListViewState extends State<ContainerListView> {
                       SliverFillRemaining(
                         hasScrollBody: false,
                         child: EmptyOrbit(
-                          icon: Icons.meeting_room_rounded,
+                          icon: Icons.view_agenda_rounded,
                           tint: VisualTheme.sky,
-                          title: 'No kilns here',
+                          title: 'No galleys here',
                           body:
-                              'A kiln holds one topic — form, firing, defects.',
-                          actionLabel: 'Open a kiln',
+                              'A galley holds one topic — type, ink, press.',
+                          actionLabel: 'Open a galley',
                           onAction: () async {
                             final r = await Navigator.push(context,
                                 MaterialPageRoute(builder: (_) => const ContainerFormView()));
@@ -221,14 +221,14 @@ class _ContainerListViewState extends State<ContainerListView> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         key: const ValueKey('fab_add_container'),
-        heroTag: 'fab_kilns',
+        heroTag: 'fab_galleys',
         onPressed: () async {
           final r = await Navigator.push(
               context, MaterialPageRoute(builder: (_) => const ContainerFormView()));
           if (r == true) _load();
         },
         icon: const Icon(Icons.add_rounded),
-        label: const Text('Rack'),
+        label: const Text('Galley'),
       ),
     );
   }

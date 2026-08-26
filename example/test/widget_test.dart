@@ -5,7 +5,7 @@ import 'package:user_screen/user_screen.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('the studio dock shows five tabs and reports taps', (tester) async {
+  testWidgets('the stone dock shows five tabs and reports taps', (tester) async {
     var picked = -1;
     await tester.pumpWidget(MaterialApp(
       theme: VisualTheme.lightTheme,
@@ -17,36 +17,36 @@ void main() {
       ),
     ));
 
-    expect(find.byIcon(Icons.brush_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.meeting_room_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.local_fire_department_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.opacity_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.kitchen_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.layers_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.view_agenda_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.print_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.equalizer_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.inventory_2_rounded), findsOneWidget);
 
-    expect(find.text('Studio'), findsOneWidget);
-    expect(find.text('Kilns'), findsOneWidget);
-    expect(find.text('Fire'), findsOneWidget);
+    expect(find.text('Stone'), findsOneWidget);
+    expect(find.text('Galleys'), findsOneWidget);
+    expect(find.text('Proof'), findsOneWidget);
 
-    await tester.tap(find.byIcon(Icons.local_fire_department_rounded));
+    await tester.tap(find.byIcon(Icons.print_rounded));
     expect(picked, 2);
   });
 
-  testWidgets('a ware tile renders its recall level', (tester) async {
+  testWidgets('a sort tile renders its recall level', (tester) async {
     await tester.pumpWidget(MaterialApp(
       theme: VisualTheme.lightTheme,
       home: Scaffold(
         body: CueTile(
-          kind: 'Image',
-          title: 'A wall that goes straight up from the wheel',
-          meta: 'Image · 3 reps',
-          recall: 'Bone',
+          kind: 'Plate',
+          title: 'The square of metal that is one em wide',
+          meta: 'Plate · 3 reps',
+          recall: 'Set',
           accent: VisualTheme.flare,
           onTap: () {},
         ),
       ),
     ));
 
-    expect(find.text('A wall that goes straight up from the wheel'), findsOneWidget);
-    expect(find.text('Bone'), findsOneWidget);
+    expect(find.text('The square of metal that is one em wide'), findsOneWidget);
+    expect(find.text('Set'), findsOneWidget);
   });
 }

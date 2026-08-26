@@ -46,7 +46,7 @@ class _ItemDetailViewState extends State<ItemDetailView> {
         setState(() => _isLoading = false);
       }
     } catch (e) {
-      debugPrint('Error loading ware: $e');
+      debugPrint('Error loading sort: $e');
       if (mounted) setState(() => _isLoading = false);
     }
   }
@@ -58,7 +58,7 @@ class _ItemDetailViewState extends State<ItemDetailView> {
     setState(() => _cue = updated);
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(updated.isFavorite ? 'Added to the fire queue' : 'Removed from the fire queue'),
+        content: Text(updated.isFavorite ? 'Added to the proof queue' : 'Removed from the proof queue'),
         duration: const Duration(seconds: 1),
       ));
     }
@@ -78,8 +78,8 @@ class _ItemDetailViewState extends State<ItemDetailView> {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text('Drop this ware?'),
-        content: const Text('It leaves the kiln and the fire queue.'),
+        title: const Text('Drop this sort?'),
+        content: const Text('It leaves the galley and the proof queue.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Keep')),
           FilledButton(
@@ -137,9 +137,9 @@ class _ItemDetailViewState extends State<ItemDetailView> {
                   PopupMenuButton<String>(
                     icon: const Icon(Icons.more_horiz_rounded),
                     itemBuilder: (_) => const [
-                      PopupMenuItem(value: 'move', child: Text('Reassign to a kiln')),
-                      PopupMenuItem(value: 'edit', child: Text('Edit ware')),
-                      PopupMenuItem(value: 'delete', child: Text('Drop ware')),
+                      PopupMenuItem(value: 'move', child: Text('Reassign to a galley')),
+                      PopupMenuItem(value: 'edit', child: Text('Edit sort')),
+                      PopupMenuItem(value: 'delete', child: Text('Drop sort')),
                     ],
                     onSelected: (v) {
                       if (v == 'move') {
@@ -295,7 +295,7 @@ class _ItemDetailViewState extends State<ItemDetailView> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(_mission?.name ?? 'Unknown kiln',
+                          Text(_mission?.name ?? 'Unknown galley',
                               style: VisualTheme.heading(16,
                                   color: VisualTheme.inkOf(context), w: FontWeight.w700)),
                           Text(

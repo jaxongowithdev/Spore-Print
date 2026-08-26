@@ -1,16 +1,16 @@
-// Kiln Slip — local preferences
+// Quoin Press — local preferences
 class UserPreferences {
   final String theme; // 'light', 'dark', 'system'
   final String language; // 'en', 'vi', etc.
-  final String capacityUnit; // label for a kiln slot
-  final String defaultBoxPrefix; // kiln code prefix
+  final String capacityUnit; // label for a galley slot
+  final String defaultBoxPrefix; // galley code prefix
   final bool showOnboarding;
 
   UserPreferences({
     this.theme = 'system',
     this.language = 'en',
-    this.capacityUnit = 'wares',
-    this.defaultBoxPrefix = 'KLN',
+    this.capacityUnit = 'sorts',
+    this.defaultBoxPrefix = 'QPN',
     this.showOnboarding = true,
   });
 
@@ -28,8 +28,8 @@ class UserPreferences {
     return UserPreferences(
       theme: map['theme'] as String? ?? 'system',
       language: map['language'] as String? ?? 'en',
-      capacityUnit: map['capacityUnit'] as String? ?? 'wares',
-      defaultBoxPrefix: map['defaultBoxPrefix'] as String? ?? 'KLN',
+      capacityUnit: map['capacityUnit'] as String? ?? 'sorts',
+      defaultBoxPrefix: map['defaultBoxPrefix'] as String? ?? 'QPN',
       showOnboarding: (map['showOnboarding'] as int? ?? 1) == 1,
     );
   }

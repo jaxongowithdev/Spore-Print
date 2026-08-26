@@ -20,31 +20,31 @@ class _WelcomeViewState extends State<WelcomeView> {
 
   static const _pages = [
     (
-      'Kiln Slip',
-      'A memory-training studio for clay. Kilns hold the topic, wares hold the picture that makes a pot stick.',
-      Icons.brush_rounded,
+      'Quoin Press',
+      'A memory-training shop for type. Galleys hold the topic, sorts hold the picture that makes a term stick.',
+      Icons.print_rounded,
       VisualTheme.nova,
     ),
     (
-      'Kilns',
-      'One kiln per topic — form, firing, defects. Set a target and fill it with wares.',
-      Icons.meeting_room_rounded,
+      'Galleys',
+      'One galley per topic — type, ink, press. Set a target and fill it with sorts.',
+      Icons.view_agenda_rounded,
       VisualTheme.sky,
     ),
     (
-      'Wares and anchors',
+      'Sorts and anchors',
       'The front is what you get asked. The anchor is the odd picture that answers it. Add a photo if it helps.',
       Icons.edit_rounded,
       VisualTheme.flare,
     ),
     (
-      'Fire, then grade',
-      'The fire queues your weakest wares first. Flip, say the answer out loud, and grade yourself honestly.',
-      Icons.local_fire_department_rounded,
+      'Proof, then grade',
+      'The proof queues your weakest sorts first. Flip, say the answer out loud, and grade yourself honestly.',
+      Icons.print_rounded,
       VisualTheme.rose,
     ),
     (
-      'Stays in the cupboard',
+      'Stays in the chase',
       'No account, no signal, no tracking. Everything lives on this phone and exports as one file whenever you want.',
       Icons.lock_rounded,
       VisualTheme.plum,
@@ -69,22 +69,22 @@ class _WelcomeViewState extends State<WelcomeView> {
 
   Future<void> _seedStarterPack(StorageManager storage) async {
     final missionId = await storage.createContainer(ContainerModel(
-      name: 'Studio regulars',
-      code: 'KLN-01',
-      room: 'Form',
-      shelf: 'Throw',
+      name: 'Shop regulars',
+      code: 'QPN-01',
+      room: 'Type',
+      shelf: 'Compose',
       capacity: 8,
     ));
 
     const seeds = [
-      ('A wall that goes straight up from the wheel', 'Cylinder — a chimney of clay, even thickness all the way.', 'Image'),
-      ('A curve that holds soup', 'Bowl — a nest opened by the ribs of your fingers.', 'Story'),
-      ('A cylinder with a place for tea', 'Mug — a cylinder that learned to be held.', 'Sketch'),
-      ('A pulled strap of clay on the side', 'Handle — a ribbon stretched until it wants to spring back.', 'Image'),
-      ('A disc that sits on a pot', 'Lid — a hat with a flange so it does not slide off.', 'Story'),
-      ('A ring the pot stands on', 'Foot — a little wall that lifts the belly off the table.', 'Sketch'),
-      ('A tube that pours', 'Spout — a beak pinched from the rim.', 'Image'),
-      ('A snake of clay stacked in rings', 'Coil — sausages of clay, each one a new storey.', 'Number'),
+      ('The square of metal that is one em wide', 'Em-quad — a cube of type, as wide as it is high.', 'Plate'),
+      ('The strips that open the space between lines', 'Leading — thin slats that push the lines apart.', 'Story'),
+      ('Closing the gap between two letters', 'Kerning — two sorts leaning into each other.', 'Cut'),
+      ('The iron frame that holds the forme', 'Chase — a window the type lives inside.', 'Plate'),
+      ('The wedge that locks the furniture', 'Quoin — a little key that tightens the whole page.', 'Story'),
+      ('The packing sheet on the platen', 'Tympan — a blanket the paper sleeps on.', 'Cut'),
+      ('The flat plate that kisses the type', 'Platen — a door that closes on the ink.', 'Plate'),
+      ('The blocks that fill the empty space', 'Furniture — wood that is not type, but holds type still.', 'Number'),
     ];
 
     for (final s in seeds) {
@@ -93,10 +93,10 @@ class _WelcomeViewState extends State<WelcomeView> {
         name: s.$1,
         category: s.$3,
         notes: s.$2,
-        condition: 'Leather',
+        condition: 'Fresh',
         quantity: 0,
-        keywords: 'form, starter',
-        estimatedValue: VisualTheme.recallStrength('Leather') * 100,
+        keywords: 'type, starter',
+        estimatedValue: VisualTheme.recallStrength('Fresh') * 100,
       ));
     }
   }
@@ -138,12 +138,9 @@ class _WelcomeViewState extends State<WelcomeView> {
                         children: [
                           const Spacer(),
                           Container(
-                            width: 108,
-                            height: 78,
-                            decoration: BoxDecoration(
-                              color: p.$4,
-                              borderRadius: BorderRadius.circular(VisualTheme.rXL),
-                            ),
+                            width: 96,
+                            height: 96,
+                            color: p.$4,
                             child: Icon(p.$3, size: 44, color: Colors.white),
                           ),
                           const SizedBox(height: 32),
@@ -170,12 +167,12 @@ class _WelcomeViewState extends State<WelcomeView> {
                         duration: const Duration(milliseconds: 220),
                         margin: const EdgeInsets.only(right: 6),
                         width: i == _page ? 22 : 8,
-                        height: 8,
+                        height: 6,
                         decoration: BoxDecoration(
                           color: i == _page
                               ? _pages[_page].$4
                               : VisualTheme.mutedOf(context).withValues(alpha: 0.3),
-                          borderRadius: BorderRadius.circular(99),
+                          borderRadius: BorderRadius.circular(2),
                         ),
                       ),
                   ],
@@ -196,7 +193,7 @@ class _WelcomeViewState extends State<WelcomeView> {
                             child: CircularProgressIndicator(
                                 strokeWidth: 2.4, color: Colors.white),
                           )
-                        : const Text('Start with the studio pack'),
+                        : const Text('Start with the shop pack'),
                   ),
                   const SizedBox(height: 10),
                   OutlinedButton(

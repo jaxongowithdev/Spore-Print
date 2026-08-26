@@ -1,7 +1,7 @@
-// A Kiln — one themed set of wares the potter is training on.
-// `room`  -> track (Clay, Form, Firing ...)
-// `shelf` -> stage (Wedge, Throw, Trim, Load, Cool)
-// `capacity` -> target number of wares
+// A Galley — one themed set of sorts the printer is training on.
+// `room`  -> track (Type, Ink, Press ...)
+// `shelf` -> stage (Compose, Lock, Ink, Print, Dry)
+// `capacity` -> target number of sorts
 class ContainerModel {
   final int? id;
   final String name;

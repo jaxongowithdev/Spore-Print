@@ -1,5 +1,5 @@
-name: kiln_slip_example
-description: "Kiln Slip - Clay memory"
+name: quoin_press_example
+description: "Quoin Press - Type memory"
 publish_to: 'none'
 version: 1.0.0+1
 environment:

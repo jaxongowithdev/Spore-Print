@@ -1,4 +1,4 @@
-// Reassign log — a ware moving from one kiln to another
+// Reassign log — a sort moving from one galley to another
 class TransferHistoryModel {
   final int? id;
   final int itemId;

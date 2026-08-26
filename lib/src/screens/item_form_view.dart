@@ -29,8 +29,8 @@ class _ItemFormViewState extends State<ItemFormView> {
 
   List<ContainerModel>? _missions;
   int? _missionId;
-  String _category = 'Sketch';
-  String _recall = 'Leather';
+  String _category = 'Cut';
+  String _recall = 'Fresh';
   String? _photoPath;
   bool _starred = false;
 
@@ -40,10 +40,10 @@ class _ItemFormViewState extends State<ItemFormView> {
     _nameController = TextEditingController(text: widget.item?.name);
     _notesController = TextEditingController(text: widget.item?.notes);
     _tagsController = TextEditingController(text: widget.item?.keywords);
-    _category = widget.item?.category ?? 'Sketch';
+    _category = widget.item?.category ?? 'Cut';
     if (!VisualTheme.cueTypes.contains(_category)) _category = 'Other';
-    _recall = widget.item?.condition ?? 'Leather';
-    if (!VisualTheme.recallLevels.contains(_recall)) _recall = 'Leather';
+    _recall = widget.item?.condition ?? 'Fresh';
+    if (!VisualTheme.recallLevels.contains(_recall)) _recall = 'Fresh';
     _missionId = widget.item?.containerId ?? widget.preselectedContainerId;
     _photoPath = widget.item?.photoPath;
     _starred = widget.item?.isFavorite ?? false;
@@ -67,7 +67,7 @@ class _ItemFormViewState extends State<ItemFormView> {
         if (_missionId == null && missions.isNotEmpty) _missionId = missions.first.id;
       });
     } catch (e) {
-      debugPrint('Error loading kilns: $e');
+      debugPrint('Error loading galleys: $e');
     }
   }
 
@@ -107,7 +107,7 @@ class _ItemFormViewState extends State<ItemFormView> {
     if (!_formKey.currentState!.validate()) return;
     if (_missionId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Create a kiln first, then file the ware into it.')),
+        const SnackBar(content: Text('Create a galley first, then file the sort into it.')),
       );
       return;
     }
@@ -154,7 +154,7 @@ class _ItemFormViewState extends State<ItemFormView> {
                     ),
                   ],
                 ),
-                Text(isEditing ? 'Edit ware' : 'New ware',
+                Text(isEditing ? 'Edit sort' : 'New sort',
                     style: VisualTheme.display(30, color: VisualTheme.inkOf(context))),
                 const SizedBox(height: 6),
                 Text('The front is what you are asked. The anchor is the picture that answers it.',
@@ -215,7 +215,7 @@ class _ItemFormViewState extends State<ItemFormView> {
                           hintText: 'e.g. Fan-shaped fingers that lock two boards',
                         ),
                         validator: (v) =>
-                            (v == null || v.trim().isEmpty) ? 'Write the ware front' : null,
+                            (v == null || v.trim().isEmpty) ? 'Write the sort front' : null,
                       ),
                       const SizedBox(height: 14),
                       TextFormField(
@@ -224,7 +224,7 @@ class _ItemFormViewState extends State<ItemFormView> {
                         maxLines: 4,
                         decoration: const InputDecoration(
                           labelText: 'The anchor (answer + picture)',
-                          hintText: 'Dovetail — two hands with fingers laced, nobody lets go.',
+                          hintText: 'Em-quad — a cube of type, as wide as it is high.',
                         ),
                       ),
                       const SizedBox(height: 14),
@@ -233,14 +233,14 @@ class _ItemFormViewState extends State<ItemFormView> {
                         controller: _tagsController,
                         decoration: const InputDecoration(
                           labelText: 'Tags (comma separated)',
-                          hintText: 'cylinder, glaze, week 3',
+                          hintText: 'em-quad, leading, week 3',
                         ),
                       ),
                     ],
                   ),
                 ),
 
-                const SectionHead(title: 'Rack'),
+                const SectionHead(title: 'Galley'),
                 if (_missions == null)
                   const Padding(
                     padding: EdgeInsets.symmetric(vertical: 10),
@@ -249,7 +249,7 @@ class _ItemFormViewState extends State<ItemFormView> {
                 else if (_missions!.isEmpty)
                   BentoTile(
                     fill: VisualTheme.veilOf(context),
-                    child: Text('No kilns yet — create one from the Kilns tab first.',
+                    child: Text('No galleys yet — create one from the Galleys tab first.',
                         style: VisualTheme.body(14, color: VisualTheme.mutedOf(context))),
                   )
                 else
@@ -302,7 +302,7 @@ class _ItemFormViewState extends State<ItemFormView> {
                       const Icon(Icons.star_rounded, color: VisualTheme.sun),
                       const SizedBox(width: 12),
                       Expanded(
-                        child: Text('Keep in the fire queue',
+                        child: Text('Keep in the proof queue',
                             style: VisualTheme.heading(15.5,
                                 color: VisualTheme.inkOf(context), w: FontWeight.w700)),
                       ),
@@ -320,7 +320,7 @@ class _ItemFormViewState extends State<ItemFormView> {
                   key: const ValueKey('save_item_button'),
                   onPressed: _save,
                   style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
-                  child: Text(isEditing ? 'Save ware' : 'File the ware'),
+                  child: Text(isEditing ? 'Save sort' : 'File the sort'),
                 ),
               ],
             ),

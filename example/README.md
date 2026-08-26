@@ -1,4 +1,4 @@
-# Kiln Slip — example app
+# Quoin Press — example app
 
 Run the Flutter host:
 

@@ -66,7 +66,7 @@ class _FavoritesViewState extends State<FavoritesView> {
                     ),
                     const SizedBox(width: 4),
                     Expanded(
-                      child: Text('Fire queue',
+                      child: Text('Proof queue',
                           style: VisualTheme.display(28, color: VisualTheme.inkOf(context))),
                     ),
                     if (_deck != null)
@@ -83,7 +83,7 @@ class _FavoritesViewState extends State<FavoritesView> {
                             tint: VisualTheme.sun,
                             title: 'Queue is empty',
                             body:
-                                'Star the wares you want in tonight’s run — they queue up in the fire.',
+                                'Star the sorts you want in tonight’s run — they queue up in the proof.',
                           )
                         : RefreshIndicator(
                             onRefresh: _load,

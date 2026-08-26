@@ -1,5 +1,5 @@
 name: user_screen
-description: "Kiln Slip - Build kilns of clay facts, pin each ware to a picture, then fire the weakest ones first. Completely offline."
+description: "Quoin Press - Build galleys of type facts, pin each sort to a picture, then proof the weakest ones first. Completely offline."
 version: 1.0.0+2
 
 environment:
