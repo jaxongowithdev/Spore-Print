@@ -42,11 +42,11 @@ class _HomeViewState extends State<HomeView> {
   ];
 
   static const _briefings = [
-    'Say the place out loud before you flip the pin. Recall beats reread.',
-    'Anchor every city to a street you already walk — river, square, hill.',
-    'Three short plots across a week beat one long one on Sunday night.',
-    'A pin that keeps slipping needs a stranger picture, not another reread.',
-    'Mark a pin Survey only after you recall it cold, twice, on different days.',
+    'Say the fact out loud before you flip the frame. Recall beats reread.',
+    'Anchor every part to a camera you already hold — shutter, dial, glass.',
+    'Three short exposes across a week beat one long one on Sunday night.',
+    'A frame that keeps slipping needs a stranger picture, not another reread.',
+    'Mark a frame Print only after you recall it cold, twice, on different days.',
   ];
 
   @override
@@ -80,16 +80,16 @@ class _HomeViewState extends State<HomeView> {
         _isLoading = false;
       });
     } catch (e) {
-      debugPrint('Error loading chart: $e');
+      debugPrint('Error loading lab: $e');
       if (mounted) setState(() => _isLoading = false);
     }
   }
 
   String get _greeting {
     final h = DateTime.now().hour;
-    if (h < 12) return 'Morning, mapper';
-    if (h < 18) return 'Afternoon, mapper';
-    return 'Evening, mapper';
+    if (h < 12) return 'Morning, printer';
+    if (h < 18) return 'Afternoon, printer';
+    return 'Evening, printer';
   }
 
   @override
@@ -108,7 +108,7 @@ class _HomeViewState extends State<HomeView> {
             : RefreshIndicator(
                 onRefresh: _loadData,
                 child: ListView(
-                  padding: const EdgeInsets.fromLTRB(18, 6, 18, 24),
+                  padding: const EdgeInsets.fromLTRB(18, 6, 18, 96),
                   children: [
                     // ---------- header ----------
                     Row(
@@ -121,7 +121,7 @@ class _HomeViewState extends State<HomeView> {
                                   style: VisualTheme.body(13.5,
                                       color: VisualTheme.mutedOf(context), w: FontWeight.w700)),
                               const SizedBox(height: 2),
-                              Text('The chart',
+                              Text('The lab',
                                   style: VisualTheme.display(32, color: VisualTheme.inkOf(context))),
                             ],
                           ),
@@ -154,7 +154,7 @@ class _HomeViewState extends State<HomeView> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('PINS ON THE SHEET',
+                                Text('FRAMES IN THE TRAY',
                                     style: VisualTheme.tag(11,
                                         color: Colors.white.withValues(alpha: 0.72))),
                                 const SizedBox(height: 8),
@@ -162,8 +162,8 @@ class _HomeViewState extends State<HomeView> {
                                     style: VisualTheme.display(46, color: Colors.white)),
                                 Text(
                                   total == 0
-                                      ? 'no pins filed yet'
-                                      : 'pins across $missionCount ${missionCount == 1 ? 'sheet' : 'sheets'}',
+                                      ? 'no frames filed yet'
+                                      : 'frames across $missionCount ${missionCount == 1 ? 'tray' : 'trays'}',
                                   style: VisualTheme.body(13.5,
                                       color: Colors.white.withValues(alpha: 0.85)),
                                 ),
@@ -187,7 +187,7 @@ class _HomeViewState extends State<HomeView> {
                               children: [
                                 Text('${(mastery * 100).round()}%',
                                     style: VisualTheme.display(20, color: Colors.white)),
-                                Text('survey',
+                                Text('print',
                                     style: VisualTheme.tag(9,
                                         color: Colors.white.withValues(alpha: 0.75))),
                               ],
@@ -205,9 +205,9 @@ class _HomeViewState extends State<HomeView> {
                         Expanded(
                           child: StatBento(
                             value: '${_deck.length}',
-                            label: 'In the plot queue',
-                            caption: _deck.isEmpty ? 'star a pin' : 'ready to run',
-                            icon: Icons.near_me_rounded,
+                            label: 'In the expose queue',
+                            caption: _deck.isEmpty ? 'star a frame' : 'ready to run',
+                            icon: Icons.shutter_speed_rounded,
                             tint: VisualTheme.flare,
                             onTap: () => widget.onJump?.call(2),
                           ),
@@ -216,9 +216,9 @@ class _HomeViewState extends State<HomeView> {
                         Expanded(
                           child: StatBento(
                             value: '$missionCount',
-                            label: 'Sheets',
+                            label: 'Trays',
                             caption: '${_stats?['emptyContainers'] ?? 0} still empty',
-                            icon: Icons.grid_view_rounded,
+                            icon: Icons.view_agenda_rounded,
                             tint: VisualTheme.sky,
                             onTap: () => widget.onJump?.call(1),
                           ),
@@ -232,7 +232,7 @@ class _HomeViewState extends State<HomeView> {
                         Expanded(
                           child: StatBento(
                             value: '$_locked',
-                            label: 'Survey pins',
+                            label: 'Print frames',
                             caption: 'recalled cold',
                             icon: Icons.check_circle_rounded,
                             tint: VisualTheme.mint,
@@ -243,7 +243,7 @@ class _HomeViewState extends State<HomeView> {
                         Expanded(
                           child: StatBento(
                             value: '${total - _locked}',
-                            label: 'Still fog',
+                            label: 'Still latent',
                             caption: 'run these first',
                             icon: Icons.trending_up_rounded,
                             tint: VisualTheme.rose,
@@ -255,7 +255,7 @@ class _HomeViewState extends State<HomeView> {
 
                     // ---------- missions strip ----------
                     SectionHead(
-                      title: 'Sheets on the chart',
+                      title: 'Trays in the lab',
                       action: 'All',
                       onAction: () => widget.onJump?.call(1),
                     ),
@@ -283,10 +283,10 @@ class _HomeViewState extends State<HomeView> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text('Open your first sheet',
+                                  Text('Open your first tray',
                                       style: VisualTheme.heading(16,
                                           color: VisualTheme.inkOf(context), w: FontWeight.w700)),
-                                  Text('Capitals, coastlines, river systems…',
+                                  Text('Camera parts, film stocks, chemistry…',
                                       style: VisualTheme.body(12.5,
                                           color: VisualTheme.mutedOf(context))),
                                 ],
@@ -349,7 +349,7 @@ class _HomeViewState extends State<HomeView> {
                                     const Spacer(),
                                     MeterBar(value: pct, color: accent, height: 6),
                                     const SizedBox(height: 6),
-                                    Text('$count / ${m.capacity} pins',
+                                    Text('$count / ${m.capacity} frames',
                                         style: VisualTheme.body(11.5,
                                             color: VisualTheme.mutedOf(context))),
                                   ],
@@ -361,9 +361,9 @@ class _HomeViewState extends State<HomeView> {
                       ),
 
                     // ---------- drill call to action ----------
-                    const SectionHead(title: 'Tonight’s plot'),
+                    const SectionHead(title: 'Tonight’s expose'),
                     BentoTile(
-                      fill: VisualTheme.getConditionColor('Bear').withValues(alpha: 0.12),
+                      fill: VisualTheme.getConditionColor('Dip').withValues(alpha: 0.12),
                       onTap: () => widget.onJump?.call(2),
                       child: Row(
                         children: [
@@ -382,14 +382,14 @@ class _HomeViewState extends State<HomeView> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('Start a plot',
+                                Text('Start an expose',
                                     style: VisualTheme.heading(17,
                                         color: VisualTheme.inkOf(context), w: FontWeight.w700)),
                                 const SizedBox(height: 2),
                                 Text(
                                   total == 0
-                                      ? 'Add a few pins and the queue fills itself.'
-                                      : 'Weakest pins first — flip, answer, grade.',
+                                      ? 'Add a few frames and the queue fills itself.'
+                                      : 'Weakest frames first — flip, answer, grade.',
                                   style: VisualTheme.body(13,
                                       color: VisualTheme.mutedOf(context)),
                                 ),
@@ -427,7 +427,7 @@ class _HomeViewState extends State<HomeView> {
                     ],
 
                     // ---------- briefing ----------
-                    const SectionHead(title: 'Chart note'),
+                    const SectionHead(title: 'Lab note'),
                     BentoTile(
                       fill: VisualTheme.veilOf(context),
                       child: Row(
@@ -457,7 +457,7 @@ class _HomeViewState extends State<HomeView> {
           if (r == true) _loadData();
         },
         icon: const Icon(Icons.add_rounded),
-        label: const Text('New pin'),
+        label: const Text('New frame'),
       ),
     );
   }

@@ -1,7 +1,7 @@
-// A Sheet — one themed set of pins the mapper is training on.
-// `room`  -> track (Cities, Coasts, Rivers ...)
-// `shelf` -> stage (Draft, Ink, Proof, Bound, Filed)
-// `capacity` -> target number of pins
+// A Tray — one themed set of frames the printer is training on.
+// `room`  -> track (Cameras, Films, Chemistry ...)
+// `shelf` -> stage (Load, Shoot, Bath, Dry, Archive)
+// `capacity` -> target number of frames
 class ContainerModel {
   final int? id;
   final String name;

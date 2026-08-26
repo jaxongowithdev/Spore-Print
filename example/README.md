@@ -1,4 +1,4 @@
-# Brass Atlas — example app
+# Lumen Tray — example app
 
 Run the Flutter host:
 

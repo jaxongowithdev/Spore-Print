@@ -1,39 +1,39 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-/// Brass Atlas — a cartographic "sheet" system.
-/// Aged paper, brass rules, navy ink, serif chart headings.
+/// Lumen Tray — a darkroom "tray" system.
+/// Gelatin paper, safelight amber, film-frame corners, quiet type.
 class VisualTheme {
   // ---- Core hues -------------------------------------------------------
-  static const Color nova = Color(0xFF1E3A5F); // navy — primary
-  static const Color flare = Color(0xFFC4A35A); // brass — secondary
-  static const Color mint = Color(0xFF5A7A4A); // olive — survey / locked
-  static const Color rose = Color(0xFFC45C3A); // terracotta — lost
-  static const Color sun = Color(0xFFD4B56A); // parchment gold
-  static const Color sky = Color(0xFF3D6B8A); // map sea
-  static const Color plum = Color(0xFF6B3A4A); // burgundy
+  static const Color nova = Color(0xFFE85D04); // safelight — primary
+  static const Color flare = Color(0xFF3A7CA5); // cyanotype — secondary
+  static const Color mint = Color(0xFF3D7A5A); // selenium — print / locked
+  static const Color rose = Color(0xFFC43A3A); // burn — miss
+  static const Color sun = Color(0xFFF0C14A); // highlight
+  static const Color sky = Color(0xFF6B7C8A); // silver halide
+  static const Color plum = Color(0xFF7A3A5A); // magenta toner
 
   // ---- Neutrals --------------------------------------------------------
-  static const Color canvas = Color(0xFFF3EBD8); // aged paper
-  static const Color surface = Color(0xFFFBF6EA);
-  static const Color veil = Color(0xFFE8DCC4);
-  static const Color ink = Color(0xFF1C2838);
-  static const Color muted = Color(0xFF6A6458);
+  static const Color canvas = Color(0xFFF4F0EA); // gelatin paper
+  static const Color surface = Color(0xFFFBFAF7);
+  static const Color veil = Color(0xFFE8E4DC);
+  static const Color ink = Color(0xFF1A1A1E);
+  static const Color muted = Color(0xFF6B6864);
 
-  static const Color night = Color(0xFF121820); // chart table at night
-  static const Color nightSurface = Color(0xFF1A2430);
-  static const Color nightVeil = Color(0xFF243040);
-  static const Color nightInk = Color(0xFFF3EBD8);
+  static const Color night = Color(0xFF0E0E12); // darkroom
+  static const Color nightSurface = Color(0xFF1A1A20);
+  static const Color nightVeil = Color(0xFF26262E);
+  static const Color nightInk = Color(0xFFF4F0EA);
 
-  // ---- Radii — tight chart corners -------------------------------------
-  static const double rXL = 10;
-  static const double rL = 8;
-  static const double rM = 6;
-  static const double rS = 4;
+  // ---- Radii — film-frame corners --------------------------------------
+  static const double rXL = 14;
+  static const double rL = 12;
+  static const double rM = 10;
+  static const double rS = 8;
 
   static List<BoxShadow> softShadow(bool dark) => dark
-      ? const [BoxShadow(color: Color(0x66000000), blurRadius: 10, offset: Offset(0, 3))]
-      : const [BoxShadow(color: Color(0x221E3A5F), blurRadius: 8, offset: Offset(0, 3))];
+      ? const [BoxShadow(color: Color(0x88000000), blurRadius: 14, offset: Offset(0, 4))]
+      : const [BoxShadow(color: Color(0x1AE85D04), blurRadius: 12, offset: Offset(0, 5))];
 
   static Color surfaceOf(BuildContext c) =>
       Theme.of(c).brightness == Brightness.dark ? nightSurface : surface;
@@ -50,28 +50,28 @@ class VisualTheme {
 
   // ---- Type ------------------------------------------------------------
   static TextStyle display(double size, {Color? color, FontWeight w = FontWeight.w700}) =>
-      GoogleFonts.fraunces(
+      GoogleFonts.dmSerifDisplay(
         fontSize: size,
         fontWeight: w,
         height: 1.08,
-        letterSpacing: -0.2,
+        letterSpacing: -0.3,
         color: color,
       );
 
   static TextStyle heading(double size, {Color? color, FontWeight w = FontWeight.w600}) =>
-      GoogleFonts.fraunces(
+      GoogleFonts.dmSerifDisplay(
         fontSize: size,
         fontWeight: w,
         height: 1.22,
-        letterSpacing: -0.05,
+        letterSpacing: -0.1,
         color: color,
       );
 
   static TextStyle body(double size, {Color? color, FontWeight w = FontWeight.w500}) =>
-      GoogleFonts.figtree(fontSize: size, fontWeight: w, height: 1.48, color: color);
+      GoogleFonts.atkinsonHyperlegible(fontSize: size, fontWeight: w, height: 1.48, color: color);
 
   static TextStyle tag(double size, {Color? color, FontWeight w = FontWeight.w800}) =>
-      GoogleFonts.figtree(fontSize: size, fontWeight: w, letterSpacing: 1.2, color: color);
+      GoogleFonts.atkinsonHyperlegible(fontSize: size, fontWeight: w, letterSpacing: 1.4, color: color);
 
   // ---- Themes ----------------------------------------------------------
   static ThemeData get lightTheme {
@@ -89,9 +89,9 @@ class VisualTheme {
       brightness: Brightness.light,
       colorScheme: scheme,
       scaffoldBackgroundColor: canvas,
-      dividerColor: const Color(0x331E3A5F),
+      dividerColor: const Color(0x22E85D04),
       splashFactory: InkRipple.splashFactory,
-      textTheme: GoogleFonts.figtreeTextTheme(ThemeData.light().textTheme)
+      textTheme: GoogleFonts.atkinsonHyperlegibleTextTheme(ThemeData.light().textTheme)
           .apply(bodyColor: ink, displayColor: ink),
       cardTheme: CardThemeData(
         elevation: 0,
@@ -111,7 +111,7 @@ class VisualTheme {
         elevation: 0,
         backgroundColor: nova,
         foregroundColor: Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(rM)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(rXL)),
         extendedPadding: const EdgeInsets.symmetric(horizontal: 20),
       ),
       inputDecorationTheme: InputDecorationTheme(
@@ -133,22 +133,22 @@ class VisualTheme {
           foregroundColor: Colors.white,
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(rM)),
-          textStyle: GoogleFonts.figtree(fontWeight: FontWeight.w800, fontSize: 16, letterSpacing: 0.2),
+          textStyle: GoogleFonts.atkinsonHyperlegible(fontWeight: FontWeight.w800, fontSize: 16, letterSpacing: 0.2),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: nova,
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-          side: const BorderSide(color: Color(0x331E3A5F), width: 1.5),
+          side: const BorderSide(color: Color(0x44E85D04), width: 1.5),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(rM)),
-          textStyle: GoogleFonts.figtree(fontWeight: FontWeight.w800, fontSize: 15),
+          textStyle: GoogleFonts.atkinsonHyperlegible(fontWeight: FontWeight.w800, fontSize: 15),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: nova,
-          textStyle: GoogleFonts.figtree(fontWeight: FontWeight.w800, fontSize: 15),
+          textStyle: GoogleFonts.atkinsonHyperlegible(fontWeight: FontWeight.w800, fontSize: 15),
         ),
       ),
       snackBarTheme: SnackBarThemeData(
@@ -171,7 +171,7 @@ class VisualTheme {
     final scheme = ColorScheme.fromSeed(
       seedColor: nova,
       brightness: Brightness.dark,
-      primary: const Color(0xFF8BB0D4),
+      primary: const Color(0xFFF0A04A),
       secondary: flare,
       tertiary: mint,
       surface: nightSurface,
@@ -182,9 +182,9 @@ class VisualTheme {
       brightness: Brightness.dark,
       colorScheme: scheme,
       scaffoldBackgroundColor: night,
-      dividerColor: const Color(0x338BB0D4),
+      dividerColor: const Color(0x33F0A04A),
       splashFactory: InkRipple.splashFactory,
-      textTheme: GoogleFonts.figtreeTextTheme(ThemeData.dark().textTheme)
+      textTheme: GoogleFonts.atkinsonHyperlegibleTextTheme(ThemeData.dark().textTheme)
           .apply(bodyColor: nightInk, displayColor: nightInk),
       cardTheme: CardThemeData(
         elevation: 0,
@@ -202,9 +202,9 @@ class VisualTheme {
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         elevation: 0,
-        backgroundColor: const Color(0xFF8BB0D4),
-        foregroundColor: const Color(0xFF121820),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(rM)),
+        backgroundColor: const Color(0xFFF0A04A),
+        foregroundColor: const Color(0xFF0E0E12),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(rXL)),
         extendedPadding: const EdgeInsets.symmetric(horizontal: 20),
       ),
       inputDecorationTheme: InputDecorationTheme(
@@ -216,32 +216,32 @@ class VisualTheme {
         enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(rM), borderSide: BorderSide.none),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(rM),
-          borderSide: const BorderSide(color: Color(0xFF8BB0D4), width: 1.6),
+          borderSide: const BorderSide(color: Color(0xFFF0A04A), width: 1.6),
         ),
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: const Color(0xFF8BB0D4),
+          backgroundColor: const Color(0xFFF0A04A),
           foregroundColor: night,
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(rM)),
-          textStyle: GoogleFonts.figtree(fontWeight: FontWeight.w800, fontSize: 16),
+          textStyle: GoogleFonts.atkinsonHyperlegible(fontWeight: FontWeight.w800, fontSize: 16),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: const Color(0xFF8BB0D4),
+          foregroundColor: const Color(0xFFF0A04A),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-          side: const BorderSide(color: Color(0x558BB0D4), width: 1.5),
+          side: const BorderSide(color: Color(0x55F0A04A), width: 1.5),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(rM)),
-          textStyle: GoogleFonts.figtree(fontWeight: FontWeight.w800, fontSize: 15),
+          textStyle: GoogleFonts.atkinsonHyperlegible(fontWeight: FontWeight.w800, fontSize: 15),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: const Color(0xFF8BB0D4),
-          textStyle: GoogleFonts.figtree(fontWeight: FontWeight.w800, fontSize: 15),
+          foregroundColor: const Color(0xFFF0A04A),
+          textStyle: GoogleFonts.atkinsonHyperlegible(fontWeight: FontWeight.w800, fontSize: 15),
         ),
       ),
       snackBarTheme: SnackBarThemeData(
@@ -256,13 +256,13 @@ class VisualTheme {
         titleTextStyle: heading(20, color: nightInk, w: FontWeight.w700),
         contentTextStyle: body(15, color: nightInk.withValues(alpha: 0.7)),
       ),
-      progressIndicatorTheme: const ProgressIndicatorThemeData(color: Color(0xFF8BB0D4)),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(color: Color(0xFFF0A04A)),
     );
   }
 
   // ---- Domain colors ---------------------------------------------------
 
-  /// Pin types used across Brass Atlas.
+  /// Frame types used across Lumen Tray.
   static const List<String> cueTypes = [
     'Sketch',
     'Story',
@@ -279,17 +279,17 @@ class VisualTheme {
   ];
 
   /// Recall levels, weakest first.
-  static const List<String> recallLevels = ['Fog', 'Bear', 'Fix', 'Survey', 'Lost'];
+  static const List<String> recallLevels = ['Latent', 'Dip', 'Rinse', 'Print', 'Burn'];
 
-  /// Sheet tracks.
+  /// Tray tracks.
   static const List<String> tracks = [
-    'Cities',
-    'Coasts',
-    'Rivers',
-    'Peaks',
-    'Borders',
-    'Routes',
-    'Ports',
+    'Cameras',
+    'Films',
+    'Chemistry',
+    'Exposure',
+    'Printing',
+    'History',
+    'Lenses',
     'General',
   ];
 
@@ -301,7 +301,7 @@ class VisualTheme {
       'Number': mint,
       'Acronym': plum,
       'Rhyme': sun,
-      'Chunk': Color(0xFF4C6B5A),
+      'Chunk': Color(0xFF5A6B4C),
       'Link': Color(0xFF5A6A8A),
       'Color': Color(0xFF8A5A3A),
       'Sound': sky,
@@ -313,15 +313,15 @@ class VisualTheme {
 
   static Color getConditionColor(String condition) {
     switch (condition.toLowerCase()) {
-      case 'fog':
+      case 'latent':
         return sky;
-      case 'bear':
+      case 'dip':
         return flare;
-      case 'fix':
+      case 'rinse':
         return sun;
-      case 'survey':
+      case 'print':
         return mint;
-      case 'lost':
+      case 'burn':
         return rose;
       default:
         return muted;
@@ -330,15 +330,15 @@ class VisualTheme {
 
   static double recallStrength(String condition) {
     switch (condition.toLowerCase()) {
-      case 'fog':
+      case 'latent':
         return 0.25;
-      case 'bear':
+      case 'dip':
         return 0.40;
-      case 'fix':
+      case 'rinse':
         return 0.70;
-      case 'survey':
+      case 'print':
         return 1.0;
-      case 'lost':
+      case 'burn':
         return 0.12;
       default:
         return 0.3;
@@ -347,22 +347,22 @@ class VisualTheme {
 
   static IconData trackIcon(String track) {
     switch (track) {
-      case 'Cities':
-        return Icons.location_city_rounded;
-      case 'Coasts':
-        return Icons.beach_access_rounded;
-      case 'Rivers':
-        return Icons.water_rounded;
-      case 'Peaks':
-        return Icons.landscape_rounded;
-      case 'Borders':
-        return Icons.flag_rounded;
-      case 'Routes':
-        return Icons.alt_route_rounded;
-      case 'Ports':
-        return Icons.anchor_rounded;
+      case 'Cameras':
+        return Icons.camera_alt_rounded;
+      case 'Films':
+        return Icons.camera_roll_rounded;
+      case 'Chemistry':
+        return Icons.science_rounded;
+      case 'Exposure':
+        return Icons.shutter_speed_rounded;
+      case 'Printing':
+        return Icons.print_rounded;
+      case 'History':
+        return Icons.history_edu_rounded;
+      case 'Lenses':
+        return Icons.camera_rounded;
       default:
-        return Icons.map_rounded;
+        return Icons.photo_rounded;
     }
   }
 }

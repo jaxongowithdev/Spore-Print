@@ -1,16 +1,16 @@
-// Brass Atlas — local preferences
+// Lumen Tray — local preferences
 class UserPreferences {
   final String theme; // 'light', 'dark', 'system'
   final String language; // 'en', 'vi', etc.
-  final String capacityUnit; // label for a sheet slot
-  final String defaultBoxPrefix; // sheet code prefix
+  final String capacityUnit; // label for a tray slot
+  final String defaultBoxPrefix; // tray code prefix
   final bool showOnboarding;
 
   UserPreferences({
     this.theme = 'system',
     this.language = 'en',
-    this.capacityUnit = 'pins',
-    this.defaultBoxPrefix = 'BRA',
+    this.capacityUnit = 'frames',
+    this.defaultBoxPrefix = 'LMN',
     this.showOnboarding = true,
   });
 
@@ -28,8 +28,8 @@ class UserPreferences {
     return UserPreferences(
       theme: map['theme'] as String? ?? 'system',
       language: map['language'] as String? ?? 'en',
-      capacityUnit: map['capacityUnit'] as String? ?? 'pins',
-      defaultBoxPrefix: map['defaultBoxPrefix'] as String? ?? 'BRA',
+      capacityUnit: map['capacityUnit'] as String? ?? 'frames',
+      defaultBoxPrefix: map['defaultBoxPrefix'] as String? ?? 'LMN',
       showOnboarding: (map['showOnboarding'] as int? ?? 1) == 1,
     );
   }

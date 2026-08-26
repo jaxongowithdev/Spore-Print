@@ -30,7 +30,7 @@ class _ItemFormViewState extends State<ItemFormView> {
   List<ContainerModel>? _missions;
   int? _missionId;
   String _category = 'Sketch';
-  String _recall = 'Fog';
+  String _recall = 'Latent';
   String? _photoPath;
   bool _starred = false;
 
@@ -42,8 +42,8 @@ class _ItemFormViewState extends State<ItemFormView> {
     _tagsController = TextEditingController(text: widget.item?.keywords);
     _category = widget.item?.category ?? 'Sketch';
     if (!VisualTheme.cueTypes.contains(_category)) _category = 'Other';
-    _recall = widget.item?.condition ?? 'Fog';
-    if (!VisualTheme.recallLevels.contains(_recall)) _recall = 'Fog';
+    _recall = widget.item?.condition ?? 'Latent';
+    if (!VisualTheme.recallLevels.contains(_recall)) _recall = 'Latent';
     _missionId = widget.item?.containerId ?? widget.preselectedContainerId;
     _photoPath = widget.item?.photoPath;
     _starred = widget.item?.isFavorite ?? false;
@@ -67,7 +67,7 @@ class _ItemFormViewState extends State<ItemFormView> {
         if (_missionId == null && missions.isNotEmpty) _missionId = missions.first.id;
       });
     } catch (e) {
-      debugPrint('Error loading sheets: $e');
+      debugPrint('Error loading trays: $e');
     }
   }
 
@@ -107,7 +107,7 @@ class _ItemFormViewState extends State<ItemFormView> {
     if (!_formKey.currentState!.validate()) return;
     if (_missionId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Create a sheet first, then file the pin into it.')),
+        const SnackBar(content: Text('Create a tray first, then file the frame into it.')),
       );
       return;
     }
@@ -154,7 +154,7 @@ class _ItemFormViewState extends State<ItemFormView> {
                     ),
                   ],
                 ),
-                Text(isEditing ? 'Edit pin' : 'New pin',
+                Text(isEditing ? 'Edit frame' : 'New frame',
                     style: VisualTheme.display(30, color: VisualTheme.inkOf(context))),
                 const SizedBox(height: 6),
                 Text('The front is what you are asked. The anchor is the picture that answers it.',
@@ -211,11 +211,11 @@ class _ItemFormViewState extends State<ItemFormView> {
                         key: const ValueKey('item_name_field'),
                         controller: _nameController,
                         decoration: const InputDecoration(
-                          labelText: 'Pin front',
-                          hintText: 'e.g. Clock tower over a horseshoe of river',
+                          labelText: 'Frame front',
+                          hintText: 'e.g. A box that clicks then waits',
                         ),
                         validator: (v) =>
-                            (v == null || v.trim().isEmpty) ? 'Write the pin front' : null,
+                            (v == null || v.trim().isEmpty) ? 'Write the frame front' : null,
                       ),
                       const SizedBox(height: 14),
                       TextFormField(
@@ -224,7 +224,7 @@ class _ItemFormViewState extends State<ItemFormView> {
                         maxLines: 4,
                         decoration: const InputDecoration(
                           labelText: 'The anchor (answer + picture)',
-                          hintText: 'Prague — a clock drowning slowly in a horseshoe of water',
+                          hintText: 'Shutter — a blink that lasts 1/125 of a second.',
                         ),
                       ),
                       const SizedBox(height: 14),
@@ -233,14 +233,14 @@ class _ItemFormViewState extends State<ItemFormView> {
                         controller: _tagsController,
                         decoration: const InputDecoration(
                           labelText: 'Tags (comma separated)',
-                          hintText: 'capital, river, week 3',
+                          hintText: 'film, lens, week 3',
                         ),
                       ),
                     ],
                   ),
                 ),
 
-                const SectionHead(title: 'Sheet'),
+                const SectionHead(title: 'Tray'),
                 if (_missions == null)
                   const Padding(
                     padding: EdgeInsets.symmetric(vertical: 10),
@@ -249,7 +249,7 @@ class _ItemFormViewState extends State<ItemFormView> {
                 else if (_missions!.isEmpty)
                   BentoTile(
                     fill: VisualTheme.veilOf(context),
-                    child: Text('No sheets yet — create one from the Sheets tab first.',
+                    child: Text('No trays yet — create one from the Trays tab first.',
                         style: VisualTheme.body(14, color: VisualTheme.mutedOf(context))),
                   )
                 else
@@ -267,7 +267,7 @@ class _ItemFormViewState extends State<ItemFormView> {
                         .toList(),
                   ),
 
-                const SectionHead(title: 'Pin type'),
+                const SectionHead(title: 'Frame type'),
                 Wrap(
                   spacing: 8,
                   runSpacing: 8,
@@ -302,7 +302,7 @@ class _ItemFormViewState extends State<ItemFormView> {
                       const Icon(Icons.star_rounded, color: VisualTheme.sun),
                       const SizedBox(width: 12),
                       Expanded(
-                        child: Text('Keep in the plot queue',
+                        child: Text('Keep in the expose queue',
                             style: VisualTheme.heading(15.5,
                                 color: VisualTheme.inkOf(context), w: FontWeight.w700)),
                       ),
@@ -320,7 +320,7 @@ class _ItemFormViewState extends State<ItemFormView> {
                   key: const ValueKey('save_item_button'),
                   onPressed: _save,
                   style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
-                  child: Text(isEditing ? 'Save pin' : 'File the pin'),
+                  child: Text(isEditing ? 'Save frame' : 'File the frame'),
                 ),
               ],
             ),

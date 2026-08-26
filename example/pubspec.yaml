@@ -1,5 +1,5 @@
-name: brass_atlas_example
-description: "Brass Atlas - Place memory"
+name: lumen_tray_example
+description: "Lumen Tray - Darkroom memory"
 publish_to: 'none'
 version: 1.0.0+1
 environment:

@@ -33,12 +33,12 @@ class _TransferLogViewState extends State<TransferLogView> {
       for (final log in logs) {
         if (!_cueNames.containsKey(log.itemId)) {
           final cue = await _storage.getItem(log.itemId);
-          _cueNames[log.itemId] = cue?.name ?? 'Dropped pin';
+          _cueNames[log.itemId] = cue?.name ?? 'Dropped frame';
         }
         for (final id in [log.fromContainerId, log.toContainerId]) {
           if (!_missionNames.containsKey(id)) {
             final m = await _storage.getContainer(id);
-            _missionNames[id] = m?.name ?? 'Tossed sheet';
+            _missionNames[id] = m?.name ?? 'Tossed tray';
           }
         }
       }
@@ -85,7 +85,7 @@ class _TransferLogViewState extends State<TransferLogView> {
                             icon: Icons.route_rounded,
                             tint: VisualTheme.sky,
                             title: 'No reassigns yet',
-                            body: 'Every time a pin changes sheet, the move lands here with its note.',
+                            body: 'Every time a frame changes tray, the move lands here with its note.',
                           )
                         : RefreshIndicator(
                             onRefresh: _load,

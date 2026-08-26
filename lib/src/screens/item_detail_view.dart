@@ -46,7 +46,7 @@ class _ItemDetailViewState extends State<ItemDetailView> {
         setState(() => _isLoading = false);
       }
     } catch (e) {
-      debugPrint('Error loading pin: $e');
+      debugPrint('Error loading frame: $e');
       if (mounted) setState(() => _isLoading = false);
     }
   }
@@ -58,7 +58,7 @@ class _ItemDetailViewState extends State<ItemDetailView> {
     setState(() => _cue = updated);
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(updated.isFavorite ? 'Added to the plot queue' : 'Removed from the plot queue'),
+        content: Text(updated.isFavorite ? 'Added to the expose queue' : 'Removed from the expose queue'),
         duration: const Duration(seconds: 1),
       ));
     }
@@ -78,8 +78,8 @@ class _ItemDetailViewState extends State<ItemDetailView> {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text('Drop this pin?'),
-        content: const Text('It leaves the sheet and the plot queue.'),
+        title: const Text('Drop this frame?'),
+        content: const Text('It leaves the tray and the expose queue.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Keep')),
           FilledButton(
@@ -102,7 +102,7 @@ class _ItemDetailViewState extends State<ItemDetailView> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     if (_cue == null) {
-      return Scaffold(appBar: AppBar(), body: const Center(child: Text('Pin not found')));
+      return Scaffold(appBar: AppBar(), body: const Center(child: Text('Frame not found')));
     }
 
     final cue = _cue!;
@@ -137,9 +137,9 @@ class _ItemDetailViewState extends State<ItemDetailView> {
                   PopupMenuButton<String>(
                     icon: const Icon(Icons.more_horiz_rounded),
                     itemBuilder: (_) => const [
-                      PopupMenuItem(value: 'move', child: Text('Reassign to a sheet')),
-                      PopupMenuItem(value: 'edit', child: Text('Edit pin')),
-                      PopupMenuItem(value: 'delete', child: Text('Drop pin')),
+                      PopupMenuItem(value: 'move', child: Text('Reassign to a tray')),
+                      PopupMenuItem(value: 'edit', child: Text('Edit frame')),
+                      PopupMenuItem(value: 'delete', child: Text('Drop frame')),
                     ],
                     onSelected: (v) {
                       if (v == 'move') {
@@ -295,7 +295,7 @@ class _ItemDetailViewState extends State<ItemDetailView> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(_mission?.name ?? 'Unknown sheet',
+                          Text(_mission?.name ?? 'Unknown tray',
                               style: VisualTheme.heading(16,
                                   color: VisualTheme.inkOf(context), w: FontWeight.w700)),
                           Text(

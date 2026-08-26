@@ -1,34 +1,34 @@
-# Brass Atlas
+# Lumen Tray
 
-An offline memory-training chart for places. Build **sheets** around one topic, file **pins** with an anchor picture, then run a **plot** that queues your weakest pins first.
+An offline memory-training lab for the darkroom. Build **trays** around one topic, file **frames** with an anchor picture, then run an **expose** that queues your weakest frames first.
 
-**App Name:** Brass Atlas
-**Subtitle:** Place memory, offline
+**App Name:** Lumen Tray
+**Subtitle:** Darkroom memory, offline
 **Category:** Education
-**Bundle ID:** com.app.brassatlas.build
-**Database:** `brass_atlas.db`
+**Bundle ID:** com.app.lumentray.build
+**Database:** `lumen_tray.db`
 
 ## Shape of the app
 
-A flush chart rail with five labelled tabs. Content is laid out as tight-cornered slips on aged paper with a map grid — Fraunces for headings, Figtree for body.
+A floating film-strip dock with five labelled tabs. Content is laid out as film-window cards on gelatin paper with grain — DM Serif Display for headings, Atkinson Hyperlegible for body.
 
-- **Chart** — dashboard: pins-on-sheet hero, stat stamps, sheet strip, plot call-to-action, chart note
-- **Sheets** — grid of sheet tickets with fill meters, filterable by track
-- **Plot** — pick a source and run length, flip pins, grade yourself, get a run score
-- **Scale** — recall spread, breakdown by track and pin type, total reps
-- **Desk** — appearance, JSON export/restore, recall-level glossary, privacy
+- **Lab** — dashboard: frames-in-tray hero, stat stamps, tray strip, expose call-to-action, lab note
+- **Trays** — grid of tray tickets with fill arcs, filterable by track
+- **Expose** — pick a source and run length, flip frames, grade yourself, get a run score
+- **Density** — recall spread, breakdown by track and frame type, total reps
+- **Locker** — appearance, JSON export/restore, recall-level glossary, privacy
 
-Secondary screens: plot queue (starred pins), shift log (reassign timeline), search, pin detail, sheet detail, forms, onboarding.
+Secondary screens: expose queue (starred frames), shift log (reassign timeline), search, frame detail, tray detail, forms, onboarding.
 
 ## Domain
 
 | Concept | Meaning |
 | --- | --- |
-| Sheet | One themed set of pins (code, track, stage, target count) |
-| Pin | One slip: front question, anchor answer, type, tags, photo |
-| Recall level | Fog → Bear → Fix → Survey, or Lost when missed |
-| Reps | How many times the pin has been graded in a plot |
-| Shift log | Every reassign of a pin between sheets |
+| Tray | One themed set of frames (code, track, stage, target count) |
+| Frame | One slip: front question, anchor answer, type, tags, photo |
+| Recall level | Latent → Dip → Rinse → Print, or Burn when missed |
+| Reps | How many times the frame has been graded in an expose |
+| Shift log | Every reassign of a frame between trays |
 
 Listing copy lives in `meta-data-apple-store.txt`.
 

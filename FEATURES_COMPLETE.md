@@ -1,9 +1,9 @@
-# Brass Atlas — feature set
+# Lumen Tray — feature set
 
-- Sheets with track, stage, code and target pin count
-- Pins with front, anchor, type, tags, optional photo and starred queue
-- Plot: weakest-first or starred-only, flip pins, self-grade, run score
-- Scale: recall spread, by track, by pin type, total reps
+- Trays with track, stage, code and target frame count
+- Frames with front, anchor, type, tags, optional photo and starred queue
+- Expose: weakest-first or starred-only, flip frames, self-grade, run score
+- Density: recall spread, by track, by frame type, total reps
 - Shift log for reassigns
 - Search, JSON export/restore, light/dark appearance
 - Fully offline

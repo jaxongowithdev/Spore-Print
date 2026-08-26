@@ -20,31 +20,31 @@ class _WelcomeViewState extends State<WelcomeView> {
 
   static const _pages = [
     (
-      'Brass Atlas',
-      'A memory-training chart for places. Sheets hold the topic, pins hold the picture that makes a location stick.',
-      Icons.explore_rounded,
+      'Lumen Tray',
+      'A memory-training lab for the darkroom. Trays hold the topic, frames hold the picture that makes a fact stick.',
+      Icons.camera_roll_rounded,
       VisualTheme.nova,
     ),
     (
-      'Sheets',
-      'One sheet per topic — capitals, coastlines, river systems. Set a target and fill it with pins.',
-      Icons.grid_view_rounded,
+      'Trays',
+      'One tray per topic — camera parts, film stocks, chemistry. Set a target and fill it with frames.',
+      Icons.view_agenda_rounded,
       VisualTheme.sky,
     ),
     (
-      'Pins and anchors',
+      'Frames and anchors',
       'The front is what you get asked. The anchor is the odd picture that answers it. Add a photo if it helps.',
-      Icons.push_pin_rounded,
+      Icons.photo_rounded,
       VisualTheme.flare,
     ),
     (
-      'Plot, then grade',
-      'The plot queues your weakest pins first. Flip, say the answer out loud, and grade yourself honestly.',
-      Icons.near_me_rounded,
+      'Expose, then grade',
+      'The expose queues your weakest frames first. Flip, say the answer out loud, and grade yourself honestly.',
+      Icons.shutter_speed_rounded,
       VisualTheme.rose,
     ),
     (
-      'Stays on the desk',
+      'Stays in the locker',
       'No account, no signal, no tracking. Everything lives on this phone and exports as one file whenever you want.',
       Icons.lock_rounded,
       VisualTheme.plum,
@@ -69,22 +69,22 @@ class _WelcomeViewState extends State<WelcomeView> {
 
   Future<void> _seedStarterPack(StorageManager storage) async {
     final missionId = await storage.createContainer(ContainerModel(
-      name: 'Capital regulars',
-      code: 'BRA-01',
-      room: 'Cities',
-      shelf: 'Ink',
+      name: 'Camera regulars',
+      code: 'LMN-01',
+      room: 'Cameras',
+      shelf: 'Shoot',
       capacity: 8,
     ));
 
     const seeds = [
-      ('Clock tower over a horseshoe of river', 'Prague — a clock drowning slowly in a horseshoe of water.', 'Image'),
-      ('White cubes stacked on a sunlit hill', 'Lisbon — a stack of sugar cubes left out in the sun.', 'Story'),
-      ('A harbour with a lion at the gate', 'Singapore — a lion sitting on a shipping crate.', 'Sketch'),
-      ('Onion domes over a frozen square', 'Moscow — a cluster of boiled sweets on a winter table.', 'Color'),
-      ('A red fortress beside a wide brown river', 'Delhi — a brick oven cooling next to a muddy ribbon.', 'Image'),
-      ('A thin tower in a grid of canals', 'Amsterdam — a pencil standing in a box of straws.', 'Story'),
-      ('Gold roof under a mountain wall', 'Kyoto — a lacquer box tucked under a green blanket.', 'Sketch'),
-      ('A green dome on an island of stone', 'Florence — a tortoise shell sitting in a marble dish.', 'Image'),
+      ('A box that clicks then waits', 'Shutter — a blink that lasts 1/125 of a second.', 'Image'),
+      ('A glass eye that gets smaller when it is bright', 'Aperture — a pupil squinting in the sun.', 'Story'),
+      ('The number that says how grainy the night will look', 'ISO — a volume knob for light, and for noise.', 'Number'),
+      ('A window you look through, not the one that takes the picture', 'Viewfinder — a letterbox you press your eyebrow to.', 'Sketch'),
+      ('The wheel that chooses how long the blink lasts', 'Shutter speed — a tap vs a long sip of light.', 'Image'),
+      ('A curtain that keeps stray light off the film', 'Lens hood — a baseball cap for the glass.', 'Story'),
+      ('The lever you wind after every shot', 'Advance — a typewriter carriage returning one frame.', 'Sketch'),
+      ('A little window showing 24, then 25', 'Frame counter — a odometer that counts blinks.', 'Number'),
     ];
 
     for (final s in seeds) {
@@ -93,10 +93,10 @@ class _WelcomeViewState extends State<WelcomeView> {
         name: s.$1,
         category: s.$3,
         notes: s.$2,
-        condition: 'Fog',
+        condition: 'Latent',
         quantity: 0,
-        keywords: 'capital, starter',
-        estimatedValue: VisualTheme.recallStrength('Fog') * 100,
+        keywords: 'camera, starter',
+        estimatedValue: VisualTheme.recallStrength('Latent') * 100,
       ));
     }
   }
@@ -138,11 +138,11 @@ class _WelcomeViewState extends State<WelcomeView> {
                         children: [
                           const Spacer(),
                           Container(
-                            width: 108,
-                            height: 108,
+                            width: 118,
+                            height: 88,
                             decoration: BoxDecoration(
                               color: p.$4,
-                              borderRadius: BorderRadius.circular(VisualTheme.rXL),
+                              borderRadius: BorderRadius.circular(12),
                               boxShadow: [
                                 BoxShadow(
                                   color: p.$4.withValues(alpha: 0.32),
@@ -151,7 +151,7 @@ class _WelcomeViewState extends State<WelcomeView> {
                                 ),
                               ],
                             ),
-                            child: Icon(p.$3, size: 48, color: Colors.white),
+                            child: Icon(p.$3, size: 44, color: Colors.white),
                           ),
                           const SizedBox(height: 32),
                           Text('PAGE ${i + 1} OF ${_pages.length}',
@@ -177,12 +177,12 @@ class _WelcomeViewState extends State<WelcomeView> {
                         duration: const Duration(milliseconds: 220),
                         margin: const EdgeInsets.only(right: 6),
                         width: i == _page ? 22 : 8,
-                        height: 6,
+                        height: 8,
                         decoration: BoxDecoration(
                           color: i == _page
                               ? _pages[_page].$4
                               : VisualTheme.mutedOf(context).withValues(alpha: 0.3),
-                          borderRadius: BorderRadius.circular(2),
+                          borderRadius: BorderRadius.circular(4),
                         ),
                       ),
                   ],
@@ -202,7 +202,7 @@ class _WelcomeViewState extends State<WelcomeView> {
                             child: CircularProgressIndicator(
                                 strokeWidth: 2.4, color: Colors.white),
                           )
-                        : const Text('Start with the capital pack'),
+                        : const Text('Start with the camera pack'),
                   ),
                   const SizedBox(height: 10),
                   OutlinedButton(

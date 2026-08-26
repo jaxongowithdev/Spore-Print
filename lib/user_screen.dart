@@ -1,4 +1,4 @@
-/// Brass Atlas — offline memory-training chart for places.
+/// Lumen Tray — offline memory-training lab for the darkroom.
 library;
 
 export 'src/screens/user_screen.dart';

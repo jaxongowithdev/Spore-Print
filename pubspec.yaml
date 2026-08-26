@@ -1,5 +1,5 @@
 name: user_screen
-description: "Brass Atlas - Build sheets of place facts, pin each location to a picture, then plot the weakest ones first. Completely offline."
+description: "Lumen Tray - Build trays of film facts, pin each frame to a picture, then expose the weakest ones first. Completely offline."
 version: 1.0.0+2
 
 environment:

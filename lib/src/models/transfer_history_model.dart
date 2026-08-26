@@ -1,4 +1,4 @@
-// Reassign log — a pin moving from one sheet to another
+// Reassign log — a frame moving from one tray to another
 class TransferHistoryModel {
   final int? id;
   final int itemId;

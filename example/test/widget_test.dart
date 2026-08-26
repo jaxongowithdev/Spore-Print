@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:user_screen/user_screen.dart';
 
 void main() {
-  testWidgets('the chart rail shows five tabs and reports taps', (tester) async {
+  testWidgets('the film strip shows five tabs and reports taps', (tester) async {
     var picked = -1;
     await tester.pumpWidget(MaterialApp(
       theme: VisualTheme.lightTheme,
@@ -15,36 +15,36 @@ void main() {
       ),
     ));
 
-    expect(find.byIcon(Icons.explore_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.grid_view_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.near_me_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.square_foot_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.desk_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.camera_roll_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.view_agenda_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.shutter_speed_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.contrast_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.checkroom_rounded), findsOneWidget);
 
-    expect(find.text('Chart'), findsOneWidget);
-    expect(find.text('Sheets'), findsOneWidget);
-    expect(find.text('Plot'), findsOneWidget);
+    expect(find.text('Lab'), findsOneWidget);
+    expect(find.text('Trays'), findsOneWidget);
+    expect(find.text('Expose'), findsOneWidget);
 
-    await tester.tap(find.byIcon(Icons.near_me_rounded));
+    await tester.tap(find.byIcon(Icons.shutter_speed_rounded));
     expect(picked, 2);
   });
 
-  testWidgets('a pin tile renders its recall level', (tester) async {
+  testWidgets('a frame tile renders its recall level', (tester) async {
     await tester.pumpWidget(MaterialApp(
       theme: VisualTheme.lightTheme,
       home: Scaffold(
         body: CueTile(
           kind: 'Image',
-          title: 'Clock tower over a horseshoe of river',
+          title: 'A box that clicks then waits',
           meta: 'Image · 3 reps',
-          recall: 'Bear',
+          recall: 'Dip',
           accent: VisualTheme.flare,
           onTap: () {},
         ),
       ),
     ));
 
-    expect(find.text('Clock tower over a horseshoe of river'), findsOneWidget);
-    expect(find.text('Bear'), findsOneWidget);
+    expect(find.text('A box that clicks then waits'), findsOneWidget);
+    expect(find.text('Dip'), findsOneWidget);
   });
 }

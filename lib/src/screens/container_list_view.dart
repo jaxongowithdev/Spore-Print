@@ -51,7 +51,7 @@ class _ContainerListViewState extends State<ContainerListView> {
         _isLoading = false;
       });
     } catch (e) {
-      debugPrint('Error loading sheets: $e');
+      debugPrint('Error loading trays: $e');
       if (mounted) setState(() => _isLoading = false);
     }
   }
@@ -91,7 +91,7 @@ class _ContainerListViewState extends State<ContainerListView> {
                             Row(
                               children: [
                                 Expanded(
-                                  child: Text('Sheets',
+                                  child: Text('Trays',
                                       style: VisualTheme.display(32,
                                           color: VisualTheme.inkOf(context))),
                                 ),
@@ -109,7 +109,7 @@ class _ContainerListViewState extends State<ContainerListView> {
                                 ),
                               ],
                             ),
-                            Text('Each sheet is one themed set of pins.',
+                            Text('Each tray is one themed set of frames.',
                                 style: VisualTheme.body(14,
                                     color: VisualTheme.mutedOf(context))),
                             const SizedBox(height: 16),
@@ -167,12 +167,12 @@ class _ContainerListViewState extends State<ContainerListView> {
                       SliverFillRemaining(
                         hasScrollBody: false,
                         child: EmptyOrbit(
-                          icon: Icons.grid_view_rounded,
+                          icon: Icons.view_agenda_rounded,
                           tint: VisualTheme.sky,
-                          title: 'No sheets here',
+                          title: 'No trays here',
                           body:
-                              'A sheet holds one topic — capitals, coastlines, river systems.',
-                          actionLabel: 'Open a sheet',
+                              'A tray holds one topic — camera parts, film stocks, chemistry.',
+                          actionLabel: 'Open a tray',
                           onAction: () async {
                             final r = await Navigator.push(context,
                                 MaterialPageRoute(builder: (_) => const ContainerFormView()));
@@ -182,7 +182,7 @@ class _ContainerListViewState extends State<ContainerListView> {
                       )
                     else
                       SliverPadding(
-                        padding: const EdgeInsets.fromLTRB(18, 0, 18, 24),
+                        padding: const EdgeInsets.fromLTRB(18, 0, 18, 100),
                         sliver: SliverGrid(
                           gridDelegate:
                               const SliverGridDelegateWithFixedCrossAxisCount(
@@ -221,14 +221,14 @@ class _ContainerListViewState extends State<ContainerListView> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         key: const ValueKey('fab_add_container'),
-        heroTag: 'fab_sheets',
+        heroTag: 'fab_trays',
         onPressed: () async {
           final r = await Navigator.push(
               context, MaterialPageRoute(builder: (_) => const ContainerFormView()));
           if (r == true) _load();
         },
         icon: const Icon(Icons.add_rounded),
-        label: const Text('Sheet'),
+        label: const Text('Tray'),
       ),
     );
   }
